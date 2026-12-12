@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 341" font-family="sans-serif" font-size="15" fill="#cfdaec">
+<rect width="760" height="341" rx="12" fill="#0b151e"/>
+<text x="24" y="32" font-size="18">July 14, 2026 · MWh</text>
+<text x="18" y="289.0">400</text><path d="M65 284.0H732" stroke="#273547"/>
+<text x="18" y="235.0">700</text><path d="M65 230.0H732" stroke="#273547"/>
+<text x="18" y="181.0">1,000</text><path d="M65 176.0H732" stroke="#273547"/>
+<text x="18" y="127.0">1,300</text><path d="M65 122.0H732" stroke="#273547"/>
+<text x="18" y="73.0">1,600</text><path d="M65 68.0H732" stroke="#273547"/>
+<text x="65" y="315" text-anchor="middle">00:00</text>
+<text x="239" y="315" text-anchor="middle">06:00</text>
+<text x="413" y="315" text-anchor="middle">12:00</text>
+<text x="587" y="315" text-anchor="middle">18:00</text>
+<text x="732" y="315" text-anchor="middle">23:00</text>
+<text x="342" y="32" fill="#75edce">Meter readings</text><polyline fill="none" stroke-width="3" stroke="#75edce" points="65,202.9 94,217.1 123,226.5 152,232.6 181,234.1 210,231.4 239,225.1 268,211.5 297,194.6 326,173.8 355,157.2 384,139.1 413,125.7 442,113.5 471,102.9 500,89.1 529,84.6 558,80.3 587,82.2 616,85.6 645,88.8 674,98.9 703,118.2 732,139.5"/>
+<text x="480" y="32" fill="#75a6ff">Forecast</text><polyline fill="none" stroke-width="3" stroke="#75a6ff" points="65,221.1 94,215.7 123,221.2 152,223.7 181,224.7 210,220.8 239,209.8 268,188.7 297,171.5 326,157.9 355,151.3 384,137.5 413,134.8 442,133.4 471,132.9 500,126.0 529,122.6 558,119.9 587,117.7 616,115.7 645,115.2 674,123.1 703,133.7 732,150.0"/>
+<text x="618" y="32" fill="#ffb77b">Typical hour</text><polyline fill="none" stroke-width="3" stroke="#ffb77b" points="65,239.4 94,251.9 123,261.1 152,266.2 181,267.5 210,265.2 239,256.9 268,246.4 297,236.6 326,225.1 355,217.8 384,208.2 413,201.3 442,195.8 471,191.7 500,186.0 529,177.8 558,173.6 587,173.2 616,179.5 645,182.6 674,190.2 703,206.0 732,224.8"/>
+</svg>

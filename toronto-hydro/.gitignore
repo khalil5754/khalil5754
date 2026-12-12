@@ -1,0 +1,4 @@
+__pycache__/
+.venv/
+.daily.lock
+toronto-live.json
