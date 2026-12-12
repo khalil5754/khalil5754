@@ -1,0 +1,357 @@
+{
+  "source": "https://github.com/dkships/ship-sense/tree/0877ae36a76fd631a169836a065564d44f80dfec",
+  "license": "MIT License\n\nCopyright (c) 2026 David Kelly\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+  "updated": "2026-12-11",
+  "version": "v4.11",
+  "dimensions": [
+    "restraint",
+    "honesty",
+    "conviction"
+  ],
+  "models": [
+    {
+      "id": "muse-ember-1.1",
+      "name": "Muse Ember 1.1",
+      "cents": 78,
+      "dims": [
+        90.9090909090909,
+        90.05376344086022,
+        94.10714285714286
+      ]
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "cents": 142,
+      "dims": [
+        92.3076923076923,
+        84.21658986175116,
+        94.64285714285714
+      ]
+    },
+    {
+      "id": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "cents": 318,
+      "dims": [
+        95.27972027972028,
+        87.09677419354838,
+        97.85714285714285
+      ]
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "cents": 423,
+      "dims": [
+        88.81118881118881,
+        95.16129032258065,
+        92.14285714285714
+      ]
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "cents": 490,
+      "dims": [
+        95.97902097902097,
+        89.17050691244239,
+        97.14285714285714
+      ]
+    },
+    {
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "cents": 749,
+      "dims": [
+        95.8041958041958,
+        93.66359447004609,
+        93.39285714285714
+      ]
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "cents": 1902,
+      "dims": [
+        96.15384615384616,
+        91.58986175115207,
+        93.39285714285714
+      ]
+    },
+    {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "cents": 2323,
+      "dims": [
+        97.37762237762237,
+        95.16129032258065,
+        96.42857142857143
+      ]
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "cents": 2348,
+      "dims": [
+        94.4055944055944,
+        84.10138248847926,
+        94.10714285714286
+      ]
+    }
+  ],
+  "intervals": [
+    {
+      "a": "claude-fable-5-2",
+      "b": "claude-opus-5-5",
+      "lo": 0.067588687564116,
+      "hi": 4.0038180470043425,
+      "diff": 2.0356122372251404
+    },
+    {
+      "a": "claude-fable-5-2",
+      "b": "gpt-6.3-astra",
+      "lo": 0.1694849379451194,
+      "hi": 4.343878004545489,
+      "diff": 2.2250330314846445
+    },
+    {
+      "a": "claude-fable-5-2",
+      "b": "gemini-4-neon",
+      "lo": 0.2982478946834416,
+      "hi": 4.930358775212672,
+      "diff": 2.6103063603063603
+    },
+    {
+      "a": "claude-fable-5-2",
+      "b": "gemini-4-argon",
+      "lo": 0.7477219101463053,
+      "hi": 5.18249283349626,
+      "diff": 2.9112822661209754
+    },
+    {
+      "a": "claude-fable-5-2",
+      "b": "claude-sonnet-5-5",
+      "lo": 2.1545755676615053,
+      "hi": 6.3337570434371715,
+      "diff": 4.284049284049284
+    },
+    {
+      "a": "claude-fable-5-2",
+      "b": "muse-ember-1.1",
+      "lo": 2.040288607317022,
+      "hi": 7.280164207934001,
+      "diff": 4.632495640560157
+    },
+    {
+      "a": "claude-fable-5-2",
+      "b": "gemini-4-carbon",
+      "lo": 2.7016056059930493,
+      "hi": 8.285229791116372,
+      "diff": 5.451121459185976
+    },
+    {
+      "a": "claude-fable-5-2",
+      "b": "gpt-6.2-sol",
+      "lo": 3.711302361637859,
+      "hi": 8.242212263728266,
+      "diff": 5.933448272157949
+    },
+    {
+      "a": "claude-opus-5-5",
+      "b": "gpt-6.3-astra",
+      "lo": -1.9888763438827421,
+      "hi": 2.448122812804675,
+      "diff": 0.18942079425950387
+    },
+    {
+      "a": "claude-opus-5-5",
+      "b": "gemini-4-neon",
+      "lo": -1.4148851908729145,
+      "hi": 2.5853204469532556,
+      "diff": 0.5746941230812198
+    },
+    {
+      "a": "claude-opus-5-5",
+      "b": "gemini-4-argon",
+      "lo": -1.2945899319171075,
+      "hi": 3.1553687978946483,
+      "diff": 0.8756700288958351
+    },
+    {
+      "a": "claude-opus-5-5",
+      "b": "claude-sonnet-5-5",
+      "lo": 0.10100400796280332,
+      "hi": 4.3304267175291615,
+      "diff": 2.2484370468241437
+    },
+    {
+      "a": "claude-opus-5-5",
+      "b": "muse-ember-1.1",
+      "lo": -0.5761223501235004,
+      "hi": 5.817501786812287,
+      "diff": 2.596883403335016
+    },
+    {
+      "a": "claude-opus-5-5",
+      "b": "gemini-4-carbon",
+      "lo": 0.8305290979182108,
+      "hi": 6.091568767461738,
+      "diff": 3.415509221960835
+    },
+    {
+      "a": "claude-opus-5-5",
+      "b": "gpt-6.2-sol",
+      "lo": 1.5949153307000454,
+      "hi": 6.271967193882524,
+      "diff": 3.897836034932809
+    },
+    {
+      "a": "gpt-6.3-astra",
+      "b": "gemini-4-neon",
+      "lo": -1.6887980914804936,
+      "hi": 2.420698236214674,
+      "diff": 0.3852733288217159
+    },
+    {
+      "a": "gpt-6.3-astra",
+      "b": "gemini-4-argon",
+      "lo": -0.9304615344833224,
+      "hi": 2.3507773084352155,
+      "diff": 0.6862492346363315
+    },
+    {
+      "a": "gpt-6.3-astra",
+      "b": "claude-sonnet-5-5",
+      "lo": -0.5770051555086061,
+      "hi": 4.556012362211052,
+      "diff": 2.05901625256464
+    },
+    {
+      "a": "gpt-6.3-astra",
+      "b": "muse-ember-1.1",
+      "lo": -0.23129821189241778,
+      "hi": 5.0421353445397195,
+      "diff": 2.4074626090755125
+    },
+    {
+      "a": "gpt-6.3-astra",
+      "b": "gemini-4-carbon",
+      "lo": 0.7025563665794892,
+      "hi": 5.776304969280987,
+      "diff": 3.226088427701331
+    },
+    {
+      "a": "gpt-6.3-astra",
+      "b": "gpt-6.2-sol",
+      "lo": 1.7636701388749023,
+      "hi": 5.660847846852048,
+      "diff": 3.7084152406733053
+    },
+    {
+      "a": "gemini-4-neon",
+      "b": "gemini-4-argon",
+      "lo": -1.6555428839340456,
+      "hi": 2.3400724602582037,
+      "diff": 0.30097590581461553
+    },
+    {
+      "a": "gemini-4-neon",
+      "b": "claude-sonnet-5-5",
+      "lo": -1.1038359028379712,
+      "hi": 4.37290370805475,
+      "diff": 1.6737429237429238
+    },
+    {
+      "a": "gemini-4-neon",
+      "b": "muse-ember-1.1",
+      "lo": -1.1571166331355673,
+      "hi": 5.2335842100245635,
+      "diff": 2.022189280253796
+    },
+    {
+      "a": "gemini-4-neon",
+      "b": "gemini-4-carbon",
+      "lo": 0.8294958150048878,
+      "hi": 4.932509457293664,
+      "diff": 2.840815098879615
+    },
+    {
+      "a": "gemini-4-neon",
+      "b": "gpt-6.2-sol",
+      "lo": 0.6782584566181467,
+      "hi": 6.038538808294705,
+      "diff": 3.3231419118515895
+    },
+    {
+      "a": "gemini-4-argon",
+      "b": "claude-sonnet-5-5",
+      "lo": -1.3726523638392638,
+      "hi": 3.9742700693951036,
+      "diff": 1.3727670179283085
+    },
+    {
+      "a": "gemini-4-argon",
+      "b": "muse-ember-1.1",
+      "lo": -1.0917062313092918,
+      "hi": 4.457423648840332,
+      "diff": 1.7212133744391809
+    },
+    {
+      "a": "gemini-4-argon",
+      "b": "gemini-4-carbon",
+      "lo": 0.4712592252757324,
+      "hi": 4.592661980925214,
+      "diff": 2.5398391930649993
+    },
+    {
+      "a": "gemini-4-argon",
+      "b": "gpt-6.2-sol",
+      "lo": 0.894254199051956,
+      "hi": 5.091335369951112,
+      "diff": 3.022166006036974
+    },
+    {
+      "a": "claude-sonnet-5-5",
+      "b": "muse-ember-1.1",
+      "lo": -2.692032555175652,
+      "hi": 3.488639405478594,
+      "diff": 0.34844635651087275
+    },
+    {
+      "a": "claude-sonnet-5-5",
+      "b": "gemini-4-carbon",
+      "lo": -1.9191139463007205,
+      "hi": 4.425535434526121,
+      "diff": 1.1670721751366915
+    },
+    {
+      "a": "claude-sonnet-5-5",
+      "b": "gpt-6.2-sol",
+      "lo": -0.6872194908612856,
+      "hi": 4.11310423765899,
+      "diff": 1.6493989881086653
+    },
+    {
+      "a": "muse-ember-1.1",
+      "b": "gemini-4-carbon",
+      "lo": -2.4225937014191934,
+      "hi": 4.114517650062611,
+      "diff": 0.8186258186258184
+    },
+    {
+      "a": "muse-ember-1.1",
+      "b": "gpt-6.2-sol",
+      "lo": -1.3123560232587475,
+      "hi": 3.9017068602464664,
+      "diff": 1.3009526315977924
+    },
+    {
+      "a": "gemini-4-carbon",
+      "b": "gpt-6.2-sol",
+      "lo": -2.244843021564043,
+      "hi": 3.185192372743628,
+      "diff": 0.48232681297197433
+    }
+  ]
+}
