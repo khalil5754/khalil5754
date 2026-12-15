@@ -8,19 +8,21 @@ The question is whether the wording of the April statement gave that away. To fi
 
 Make a call immediately after each announcement. Predict the direction of the next decision, ignoring the size of the move.
 
-| Rule | Correct calls, March 2022 through December 2025 |
-| --- | ---: |
-| Always guess hold | 12 of 31 |
-| Repeat the last move | 23 of 31 |
+| Rule | Apr 2018 – Dec 2025 | Mar 2022 – Dec 2025 |
+| --- | ---: | ---: |
+| Always guess hold | 40 of 64 | 12 of 31 |
+| Repeat the last move | 50 of 64 | 23 of 31 |
 
-The second rule gets 74% right and misses all eight switches by construction. A model that spotted the June cut but called for cuts throughout the spring could easily do worse. I’ll count false alarms alongside the switches it catches.
+The starting date matters. In the first 33 calls, guessing hold won 28 to 27. In the last 31, repeating the last move won 23 to 12. A single accuracy number hides how much the result depends on the mix of quiet stretches and rate changes.
 
-This short stretch includes long runs of hikes and cuts. It’s a starting point for checking the scoring code. The model comparison needs a longer history and chronological evaluation.
+Repeating the last move misses all 14 switches by construction. A model that spotted the June 2024 cut but called for cuts throughout the spring could easily do worse. I’ll count false alarms alongside the switches it catches.
 
 ## Replay the calls
 
 Run `python baseline.py` here with Python 3.10 or newer. Each row shows when the guess was made, which meeting it covers, the guess and the outcome.
 
-[decisions.csv](decisions.csv) records the announced overnight rate target in basis points (500 means 5%). December 2021 supplies the starting level, January 2022 supplies the first move, and March is the first scored meeting.
+[decisions.csv](decisions.csv) records the announced overnight rate target in basis points (500 means 5%). January 2018 supplies the starting level, March supplies the first move, and April is the first scored decision.
 
-Source: Bank of Canada [rate announcements](https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/). To open a statement, substitute its date into `https://www.bankofcanada.ca/YYYY/MM/fad-press-release-YYYY-MM-DD/`. Targets were checked against the first observation after each announcement in [series V39079](https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2021-12-08&end_date=2025-12-15).
+The target is the next announcement, including unscheduled decisions. March 2020 has three cuts. The [March 13](https://www.bankofcanada.ca/2020/03/bank-of-canada-lowers-overnight-rate-target-to-%C2%BE-percent/) and [March 27](https://www.bankofcanada.ca/2020/03/press-release-2020-03-27/) statements have special URLs. For the other statements, substitute the announcement date into `https://www.bankofcanada.ca/YYYY/MM/fad-press-release-YYYY-MM-DD/`.
+
+Run `python verify_rates.py` online to check each target against the first daily observation after the announcement in the Bank of Canada’s [V39079 series](https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2018-01-17&end_date=2025-12-17). The March 13 cut, for example, took effect on March 16. This check verifies levels only. A missing hold would leave the daily rate unchanged.
