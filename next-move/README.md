@@ -26,3 +26,7 @@ Run `python baseline.py` here with Python 3.10 or newer. Each row shows when the
 The target is the next announcement, including unscheduled decisions. March 2020 has three cuts. The [March 13](https://www.bankofcanada.ca/2020/03/bank-of-canada-lowers-overnight-rate-target-to-%C2%BE-percent/) and [March 27](https://www.bankofcanada.ca/2020/03/press-release-2020-03-27/) statements have special URLs. For the other statements, substitute the announcement date into `https://www.bankofcanada.ca/YYYY/MM/fad-press-release-YYYY-MM-DD/`.
 
 Run `python verify_rates.py` online to check each target against the first daily observation after the announcement in the Bank of Canada’s [V39079 series](https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2018-01-17&end_date=2025-12-17). The March 13 cut, for example, took effect on March 16. This check verifies levels only. A missing hold would leave the daily rate unchanged.
+
+## Download the statements
+
+Run `python fetch_releases.py` to save each release in `.cache/` with its source URL, retrieval time in UTC and SHA-256 checksum. Each page must match its announcement date. Rerunning checks existing files and downloads only missing ones. Keep a copy of this directory to replay the same snapshot, since the Bank can update its pages.
