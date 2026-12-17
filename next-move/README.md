@@ -50,3 +50,11 @@ The primary comparison uses two regularized logistic models. Both get the curren
 Score the probability assigned to the actual decision using mean negative natural log probability. Lower is better. Before fitting either model, I chose a 5% relative reduction in this loss as a practical threshold. It’s a judgment call. Report the paired differences and uncertainty, and check whether the gain survives leaving out each calendar year in turn. If the estimate is too imprecise to distinguish a useful improvement from no gain, call it inconclusive.
 
 This is a retrospective comparison. I’ve already examined the simple rules and the spring 2024 statements. Even a weak result here would tell us little about the Bank’s intentions.
+
+## How badly did the rate model miss June?
+
+Using only rates through April 10, 2024, the model gave a June cut a **3.2% chance**. It put 87.2% on another hold. That confident miss is one reason to score probabilities. A model that gave a cut 40% and a hold 60% would also have guessed wrong, but it would have lost fewer points.
+
+Across all 32 decisions the rate model averaged **0.9158 log loss**. The comparison with statement text is still open.
+
+In a Python 3.13 virtual environment, run `python -m pip install -r requirements.txt` and then `python rate_model.py`. The script refits the scaler and logistic regression at each announcement. It uses zero for unavailable early changes and keeps the regularization setting fixed at `C=1`. The table rounds probabilities to three decimals. The score uses full precision.
