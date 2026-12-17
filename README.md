@@ -1,17 +1,23 @@
 # Hi, I’m Khalil.
 
-I’m a data scientist in Toronto.
+I’m a data scientist in the Toronto area. I got into data science through economics.
 
-I got into data science through economics. At Guelph I [wrote a paper](https://doi.org/10.21083/surg.v15i1.7176) on whether stock market volatility could help predict foreign direct investment in Canada.
+Back when I was at the University of Guelph, I wanted to know if a spike in stock market volatility was followed by a drop in foreign direct investment in Canada. In 2023, *SURG Journal* published my paper, [Canada’s Foreign Direct Investment Dependency Problem](https://doi.org/10.21083/surg.v15i1.7176).
 
-Here’s what I’ve been working on lately.
+I’ve since [revisited the question](https://khalilnayef.ca/projects/vix/). Try changing just one thing. Instead of using the highest daily close of the year for the VIX, use the average. How much does your answer change?
+
+### [Can you call the Bank of Canada’s next move?](https://github.com/khalil5754/khalil5754/tree/main/next-move)
+
+My model gave the June 2024 rate cut a 3.2% chance. In its defence, all I gave it was a history of interest rates. I’m testing whether letting it read the Bank’s statements would’ve helped over 32 decisions.
 
 ### [How much electricity will Toronto households use tomorrow?](https://github.com/khalil5754/khalil5754/tree/main/toronto-hydro)
 
-I make a prediction for each hour of the day and keep a copy so I can check how far off I was once the meter readings come in. If you’re looking for a day to try, I’d suggest July 14th. I underestimated demand by about 220 MWh in one hour.
+I used gradient boosting to bring the mean absolute error down from 68 to 41 MWh over 5,088 hours. I can make that sound a lot more impressive if you let me pick the day.
+
+On March 2nd, 2026, I was off by just 0.171 MWh for the entire day. Add up the 24 hourly errors without letting the overestimates cancel out the underestimates and you get 530 MWh.
 
 ### [Which LLM would I use for $5?](https://github.com/khalil5754/khalil5754/tree/main/llm-selection)
 
-I took the results of a benchmark on 100 product decisions and gave myself a $5 budget. Of the five models I could afford, I’m particularly interested in the one that came fourth.
+I gave myself a $5 budget and looked at how nine models handled the same 100 product decisions. With equal weights on the three categories, I’d spend $4.90. If you get to pick the weights after I’ve picked the model, I’d spend 78 cents.
 
-I write about statistics, machine learning and economics at [khalilnayef.ca](https://khalilnayef.ca). You can reach me at [khalil.5754@gmail.com](mailto:khalil.5754@gmail.com).
+I’m interested in data science and machine learning roles in tech. You can [read more of my work](https://khalilnayef.ca/), [find me on LinkedIn](https://www.linkedin.com/in/knayef/) or [email me](mailto:khalil.5754@gmail.com).
