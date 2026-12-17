@@ -32,3 +32,5 @@ Run `python verify_rates.py` online to check each target against the first daily
 Run `python fetch_releases.py` to save each release in `.cache/` with its source URL, retrieval time in UTC and SHA-256 checksum. Each page must match its announcement date. Rerunning checks existing files and downloads only missing ones. Keep a copy of this directory to replay the same snapshot, since the Bank can update its pages.
 
 Run `python statements.py` offline after downloading. Each line of `.cache/statements.jsonl` contains the announcement date, statement text and source metadata. The checksum refers to the original HTML. The parser keeps the decision and discussion up to the information note. This matters because the navigation and related links on an old page can mention events that happened years later. The pages reflect their contents at retrieval time, so edits to the statement itself remain possible.
+
+Run `python check_targets.py` to compare the opening paragraph of every cached statement with the date and rate in the CSV. This gives a second check on the daily series. For example, a cut of 50 basis points to ¾ percent leaves the target at 75 basis points.
