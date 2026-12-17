@@ -34,3 +34,9 @@ Run `python fetch_releases.py` to save each release in `.cache/` with its source
 Run `python statements.py` offline after downloading. Each line of `.cache/statements.jsonl` contains the announcement date, statement text and source metadata. The checksum refers to the original HTML. The parser keeps the decision and discussion up to the information note. This matters because the navigation and related links on an old page can mention events that happened years later. The pages reflect their contents at retrieval time, so edits to the statement itself remain possible.
 
 Run `python check_targets.py` to compare the opening paragraph of every cached statement with the date and rate in the CSV. This gives a second check on the daily series. For example, a cut of 50 basis points to ¾ percent leaves the target at 75 basis points.
+
+## What changed while the rate stayed at 5%?
+
+Run `python edits.py 2024-04-10` to compare April with [March](https://www.bankofcanada.ca/2024/03/fad-press-release-2024-03-06/). Look for “wage pressures may” in the removals and “wage pressures are” in the additions. Both statements described signs of easing wage pressure. Did the shift in wording carry any extra information about June? One pair alone can’t tell us.
+
+The script skips the opening paragraph, lowercases the discussion and counts overlapping three-word phrases. Each line shows how much a phrase’s count rose (+) or fell (-) since the previous statement. A single word change can affect three overlapping phrases. Treat these as clues to read in context.
