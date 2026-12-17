@@ -40,3 +40,13 @@ Run `python check_targets.py` to compare the opening paragraph of every cached s
 Run `python edits.py 2024-04-10` to compare April with [March](https://www.bankofcanada.ca/2024/03/fad-press-release-2024-03-06/). Look for “wage pressures may” in the removals and “wage pressures are” in the additions. Both statements described signs of easing wage pressure. Did the shift in wording carry any extra information about June? One pair alone can’t tell us.
 
 The script skips the opening paragraph, lowercases the discussion and counts overlapping three-word phrases. Each line shows how much a phrase’s count rose (+) or fell (-) since the previous statement. A single word change can affect three overlapping phrases. Treat these as clues to read in context.
+
+## What would count as an improvement?
+
+Run `python evaluation.py` to print the dates for 32 forecasts for January 2022 through December 2025. Each forecast starts just after an announcement. At that point the previous forecast has an outcome, so it can join the training set. The target date is for scoring only. Even the time until the next announcement could give away an emergency meeting.
+
+The primary comparison uses two regularized logistic models. Both get the current rate, the latest change in basis points and the previous two changes where available. The second also gets the current discussion and changes in phrasing since the previous release. Fit the vocabulary, weights and scaling from scratch on each training window. Compare both models on the same dates. Keep the simple hold and repeat rules as accuracy benchmarks.
+
+Score the probability assigned to the actual decision using mean negative natural log probability. Lower is better. Before fitting either model, I chose a 5% relative reduction in this loss as a practical threshold. It’s a judgment call. Report the paired differences and uncertainty, and check whether the gain survives leaving out each calendar year in turn. If the estimate is too imprecise to distinguish a useful improvement from no gain, call it inconclusive.
+
+This is a retrospective comparison. I’ve already examined the simple rules and the spring 2024 statements. Even a weak result here would tell us little about the Bank’s intentions.
