@@ -34,6 +34,20 @@ The schedule changes. My December 17 download included 127 weekday northbound 45
 
 I found 172 positive delay reports through October 2026 labelled exactly KIPLING STATION, westbound, on the Bloor–Danforth line. The median reported delay was four minutes. There are other spellings of the station name. More importantly, the incident log doesn’t tell me how many trains arrived on time. Dividing 172 by the number of trips in a different schedule would give me a pretty meaningless probability.
 
-Next I’d compare the cost of holding a bus for 30 seconds with the time saved by riders making the transfer. I’d need passenger counts to decide who benefits.
+## Would you hold the bus for 30 seconds?
+
+For the 6:16 bus at the top of the page, I’d still miss it by five seconds. Try a 6:16:20 arrival at the bus stop instead. A 30-second hold saves me 9½ minutes compared with catching the 6:26. If 30 people are already on board, they lose 15 minutes between them. I need one other person making the transfer for the two of us to come out ahead of that cost.
+
+Run `python hold.py` to replay each delayed train separately. Keep the three-minute walk, the one-minute delay and 30 people on the bus. Only hold a bus if the delay costs the connection and a full 30-second hold restores it before the next departure.
+
+| People transferring | Net time saved | Break-even | Net time lost | Last bus recovered |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 0 | 0 | 18 | 1 |
+| 2 | 17 | 1 | 0 | 1 |
+| 3 | 18 | 0 | 0 | 1 |
+
+Each cell counts trains. Of the 36 misses with a later bus, half were beyond the reach of a 30-second hold. The last bus is separate because there’s no next departure to measure against.
+
+This is a break-even calculation. I assumed passenger counts, treated every minute equally and stopped the clock at Kipling. Before recommending a hold I’d want counts of people transferring, people already aboard and people waiting downstream.
 
 Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/).
