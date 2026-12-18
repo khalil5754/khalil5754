@@ -1,0 +1,39 @@
+# One Minute Late
+
+I get off Line 2 at Kipling at 6:12:35 a.m. It takes me three minutes to walk to the 45A. The bus leaves at 6:16.
+
+If the subway is a minute late, how much later do I leave Kipling?
+
+**Ten minutes.** I get to the stop at 6:16:35 and the next bus leaves at 6:26.
+
+Those are scheduled times for Tuesday, December 22, 2026. The minute of delay and the walk are my assumptions. I tried the same thing with every scheduled westbound arrival at Kipling that day, holding the buses on time.
+
+| Walk | Could connect initially | Had to take a later 45A | Missed the last 45A |
+| --- | ---: | ---: | ---: |
+| 2 min | 376 | 22 | 0 |
+| 3 min | 376 | 36 | 1 |
+| 4 min | 375 | 48 | 0 |
+
+Why does the last column go back to zero? The final subway arrives at 2:16:15 a.m. The last bus leaves at 2:20. With a four-minute walk I’d already missed it before I added the delay.
+
+I count a tie as making the bus. The cost is the difference between two bus departure times. I count each train once, regardless of how many people were on it. Missing the last bus gets its own column because I don’t know what I’d do next.
+
+## Try it
+
+Run `python kipling.py` with Python 3.10+ and no dependencies. [The snapshot](20261222.json) contains only the two sorted lists of times, in seconds since the start of the service day. Keeping hours past 24 avoids putting the last train before the first one. Run `python -m unittest` for boundary cases.
+
+To try another service day, download [TTC Routes and Schedules](https://open.toronto.ca/dataset/ttc-routes-and-schedules/) and [TTC Subway Delay Data](https://open.toronto.ca/dataset/ttc-subway-delay-data/) (the CSV starting in 2025). Use a date covered by your schedule.
+
+```
+python kipling.py schedule.zip 20261222 delay.csv
+```
+
+The schedule changes. My December 17 download included 127 weekday northbound 45A trips. Five didn’t allow pickup at Kipling, leaving 122 departures. I applied service exceptions and excluded stops where passengers couldn’t board or alight.
+
+## What about actual delays?
+
+I found 172 positive delay reports through October 2026 labelled exactly KIPLING STATION, westbound, on the Bloor–Danforth line. The median reported delay was four minutes. There are other spellings of the station name. More importantly, the incident log doesn’t tell me how many trains arrived on time. Dividing 172 by the number of trips in a different schedule would give me a pretty meaningless probability.
+
+Next I’d compare the cost of holding a bus for 30 seconds with the time saved by riders making the transfer. I’d need passenger counts to decide who benefits.
+
+Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/).

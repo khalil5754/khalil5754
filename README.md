@@ -6,6 +6,14 @@ Back when I was at the University of Guelph, I wanted to know if a spike in stoc
 
 I’ve since [revisited the question](https://khalilnayef.ca/projects/vix/). Try changing just one thing. Instead of using the highest daily close of the year for the VIX, use the average. How much does your answer change?
 
+### [One Minute Late](one-minute-late/)
+
+I get off the subway at Kipling at 6:12:35 a.m. It takes me three minutes to walk to the 45A. If the subway is a minute late, I leave Kipling ten minutes later. I tried this with all 376 scheduled arrivals on a Tuesday.
+
+### [The Revision Tax](revision-tax/)
+
+I let my GDP model cheat by using revisions that came out years later. Its average error dropped. Take out May 2020 and the answer flips.
+
 ### [Can you call the Bank of Canada’s next move?](https://github.com/khalil5754/khalil5754/tree/main/next-move)
 
 My model gave the June 2024 rate cut a 3.2% chance. I let it read the Bank’s statement and it went down to 3.0%. Over 32 decisions, both models got 20 right. Repeating the last move got 24.
