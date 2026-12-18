@@ -8,7 +8,7 @@ I’ve since [revisited the question](https://khalilnayef.ca/projects/vix/). Try
 
 ### [Can you call the Bank of Canada’s next move?](https://github.com/khalil5754/khalil5754/tree/main/next-move)
 
-My model gave the June 2024 rate cut a 3.2% chance. In its defence, all I gave it was a history of interest rates. I’m testing whether letting it read the Bank’s statements would’ve helped over 32 decisions.
+My model gave the June 2024 rate cut a 3.2% chance. I let it read the Bank’s statement and it went down to 3.0%. Over 32 decisions, both models got 20 right. Repeating the last move got 24.
 
 ### [How much electricity will Toronto households use tomorrow?](https://github.com/khalil5754/khalil5754/tree/main/toronto-hydro)
 
