@@ -1,0 +1,77 @@
+"""Compare two identical GDP forecasts, changing only the vintage of the inputs."""
+
+import csv
+import sys
+from collections import defaultdict
+from datetime import datetime
+from itertools import pairwise
+from statistics import mean
+from zipfile import ZipFile
+
+
+def vintages(lines):
+    data = defaultdict(dict)
+    industry = "North American Industry Classification System (NAICS)"
+    # Filter before CSV parsing. The complete table expands to almost 10 GB.
+    header = next(lines).decode("utf-8-sig")
+    rows = (line.decode() for line in lines if b'"All industries [T001]"' in line)
+    for r in csv.DictReader(rows, fieldnames=next(csv.reader([header]))):
+        if (r[industry] != "All industries [T001]" or not r["VALUE"]
+                or r["Prices"] != "Chained (2017) dollars"
+                or r["Seasonal adjustment"] != "Seasonally adjusted at annual rates"):
+            continue
+        day = datetime.strptime(r["Release"], "%B %d, %Y").date()
+        month = r["REF_DATE"]
+        if month in data[day]:
+            raise ValueError(f"Duplicate {month} for {day}")
+        data[day][month] = int(r["VALUE"])
+    return data
+
+
+def growth(series, month):
+    year, m = map(int, month.split("-"))
+    previous = f"{year}-{m-1:02}" if m > 1 else f"{year-1}-12"
+    return 100 * (series[month] / series[previous] - 1)
+
+
+def predict(series, months):
+    # AR(1) with an intercept. Never use levels beyond the forecast origin.
+    values = [growth(series, m) for m in months]
+    x, y = values[:-1], values[1:]
+    mx, my = mean(x), mean(y)
+    slope = sum((a-mx)*(b-my) for a, b in zip(x, y)) / sum((a-mx)**2 for a in x)
+    return my + slope * (values[-1] - mx)
+
+
+def replay(data):
+    latest = data[max(data)]
+    for issued, released in pairwise(sorted(data)):
+        seen, truth = data[issued], data[released]
+        target = max(truth)
+        if target <= max(seen):
+            continue
+        months = sorted(seen)[-61:]
+        if len(months) != 61 or sorted(truth)[-2] != max(seen):
+            raise ValueError(f"Check reference months at {issued}")
+        yield (issued, target, growth(truth, target), predict(seen, months),
+               predict(latest, months), growth(seen, months[-1]), growth(latest, months[-1]))
+
+
+if __name__ == "__main__":
+    with ZipFile(sys.argv[1]) as z, z.open("36100491.csv") as f:
+        data = vintages(f)
+    rows = list(replay(data))
+    print("Releases", len(data), min(data), max(data))
+    print("Forecasts", len(rows), rows[0][1], rows[-1][1])
+    for name, index in [("As released", 3), ("Revised inputs", 4)]:
+        print(name, "MAE in percentage points", mean(abs(r[index]-r[2]) for r in rows))
+    print("Opposite signs in the latest available growth rate",
+          sum(r[5]*r[6] < 0 for r in rows))
+    def saved(r):
+        return abs(r[3]-r[2]) - abs(r[4]-r[2])
+
+    best = max(rows, key=saved)
+    print("Error saved per forecast", mean(map(saved, rows)))
+    print("Excluding largest saving", mean(saved(r) for r in rows if r != best))
+    for r in (best, min(rows, key=saved)):
+        print(r[0], r[1], "actual / original / revised / inputs", *r[2:])
