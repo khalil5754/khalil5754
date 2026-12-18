@@ -1,5 +1,7 @@
 # Can you call the Bank of Canada’s next move?
 
+**Study complete.** Giving the model the Bank’s statements made its probability forecasts 1.53% worse by log loss. Both models called 20 of 32 decisions correctly. Simply repeating the last move got 24.
+
 On [April 10, 2024](https://www.bankofcanada.ca/2024/04/fad-press-release-2024-04-10/), the Bank held its rate at 5% for the sixth meeting in a row. Would you have guessed another hold? [June brought a cut](https://www.bankofcanada.ca/2024/06/fad-press-release-2024-06-05/).
 
 The question is whether the wording of the April statement gave that away. I compared two models that see the same rate history. Only one got to read the statement. [Skip to the results](#did-reading-the-statements-help).
@@ -80,7 +82,15 @@ The mean paired difference in loss (rates minus text) was **−0.0140**. That’
 
 I resampled the 32 pairs of losses in consecutive blocks of four meetings, wrapping at the end, 10,000 times. The middle 95% of relative improvements ran from −4.54% to +1.32%. With blocks of eight, it was −4.45% to +1.49%. Both ranges include zero and fall short of the 5% I wanted. With just four years and a run of hikes followed by a run of cuts, I’d be careful about treating these ranges as a guide to another cycle.
 
-I’d keep the simpler model for probability forecasts. This particular way of counting phrases didn’t earn its keep. I haven’t tested whether a human reading the same statements could do better.
+### Did one bad call sink the model?
+
+I let the text model throw out its worst meeting relative to the rate model, June 1, 2022. I removed that same meeting from both scores and left the training data alone. Text still lost by 0.94%. Across all 32 ways of leaving out one decision, the deterioration ranged from 0.94% to 2.69%.
+
+### Why I stopped
+
+I thought a change in wording might signal a change in policy. I wanted at least a 5% improvement to justify collecting and processing every release. Even the favourable ends of both resampling ranges fell well short. I’d stick with rates alone for probabilities. Trying more ways of splitting up the text on these same 32 decisions would make it too easy to fit a story to meetings I already knew.
+
+A small benefit is still plausible. This test can’t tell me whether a person reading the statements would do better, or whether the Bank deliberately kept its intentions vague.
 
 ### Reproduce the comparison
 

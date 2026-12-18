@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 
 from baseline import read_rates
-from compare import compare, documents, gain, interval
+from compare import compare, documents, gain, interval, omit_one
 from fetch_releases import ROOT
 
 
@@ -35,3 +35,9 @@ class ComparisonTest(unittest.TestCase):
         losses = np.array([[1, .9], [4, 3.6], [2, 1.8]])
         self.assertAlmostEqual(gain(losses), 10)
         np.testing.assert_allclose(interval(losses, 2), [10, 10])
+
+    def test_omit_both_scores_for_one_meeting(self):
+        losses = np.array([[1, 2], [3, 1], [1, 1]])
+        np.testing.assert_allclose(omit_one(losses), [50, -50, 25])
+        with self.assertRaises(ValueError):
+            omit_one(losses[:1])

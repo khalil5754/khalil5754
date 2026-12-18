@@ -54,6 +54,13 @@ def gain(losses):
     return 100 * (1 - text / base)
 
 
+def omit_one(losses):
+    """Rescore the original forecasts without each meeting in turn."""
+    if len(losses) < 2:
+        raise ValueError("Need at least two meetings")
+    return np.array([gain(np.delete(losses, i, axis=0)) for i in range(len(losses))])
+
+
 def interval(losses, block):
     # Resample consecutive pairs of losses together, wrapping at the last meeting.
     n = len(losses)
@@ -88,3 +95,6 @@ if __name__ == "__main__":
     years = np.array([day.year for day, *_ in calls])
     for year in np.unique(years):
         print("Omit", year, gain(losses[years != year]))
+    sensitivity = omit_one(losses)
+    for i in (sensitivity.argmin(), sensitivity.argmax()):
+        print(f"Omit {calls[i][0]} from scoring: {sensitivity[i]:+.2f}%")
