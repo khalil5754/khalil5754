@@ -1,6 +1,6 @@
 # Hi, I’m Khalil.
 
-I’m a data scientist in the Toronto area. I got into data science through economics.
+I’m a data scientist in the Toronto area. I got into this through economics, which probably explains why I keep asking how much a bad prediction costs.
 
 Back when I was at the University of Guelph, I wanted to know if a spike in stock market volatility was followed by a drop in foreign direct investment in Canada. In 2023, *SURG Journal* published my paper, [Canada’s Foreign Direct Investment Dependency Problem](https://doi.org/10.21083/surg.v15i1.7176).
 
@@ -8,7 +8,7 @@ I’ve since [revisited the question](https://khalilnayef.ca/projects/vix/). Try
 
 ### [One Minute Late](one-minute-late/)
 
-I get off the subway at Kipling at 6:12:35 a.m. It takes me three minutes to walk to the 45A. If the subway is a minute late, I leave Kipling ten minutes later. I tried this with all 376 scheduled arrivals on a Tuesday.
+Say I get off the subway at Kipling at 6:12:35 a.m. and give myself three minutes to walk to the 45A. If the subway is a minute late, I leave Kipling ten minutes later. I tried this with all 376 scheduled arrivals on a Tuesday.
 
 ### [The Revision Tax](revision-tax/)
 
@@ -28,4 +28,4 @@ On March 2nd, 2026, I was off by just 0.171 MWh for the entire day. Add up the 2
 
 I gave myself a $5 budget and looked at how nine models handled the same 100 product decisions. With equal weights on the three categories, I’d spend $4.90. If you get to pick the weights after I’ve picked the model, I’d spend 78 cents.
 
-I’m interested in data science and machine learning roles in tech. You can [read more of my work](https://khalilnayef.ca/), [find me on LinkedIn](https://www.linkedin.com/in/knayef/) or [email me](mailto:khalil.5754@gmail.com).
+You can [read more of my work](https://khalilnayef.ca/), [find me on LinkedIn](https://www.linkedin.com/in/knayef/) or [email me](mailto:khalil.5754@gmail.com).
