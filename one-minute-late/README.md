@@ -60,4 +60,22 @@ The second table from `python hold.py` uses the same 18 connections with later s
 
 Both comparisons assume the driver knows who will make it within 30 seconds. I’ve also allowed zero time to board. That makes this an optimistic benchmark.
 
+## What if my three-minute walk takes three minutes and ten seconds?
+
+Two people are transferring together. The driver expects them within 30 seconds, waits until they board or the clock runs out, and leaves. If they’re already there, the bus leaves on time.
+
+I kept the same 18 predicted connections and changed the walk **after** deciding which buses to hold. Otherwise I’d quietly drop the cases where the driver waited for nothing. Run `python uncertainty.py` to reproduce the totals.
+
+| Actual walk | Already aboard | Caught during hold | Timed out | Net passenger-minutes saved |
+| --- | ---: | ---: | ---: | ---: |
+| 2:45 | 7 | 11 | 0 | +162.4 |
+| 3:00 | 0 | 18 | 0 | +172.5 |
+| 3:05 | 0 | 12 | 6 | +16.9 |
+| 3:10 | 0 | 8 | 10 | −84.7 |
+| 3:15 | 0 | 7 | 11 | −122.9 |
+
+At 3:10 the driver still saves eight transfers. The other ten holds cost 15 passenger-minutes each and wipe out the gain. I’d measure how often riders actually reach the bus within the wait limit before recommending this rule.
+
+These are sums across separate scenarios, each with 30 people aboard. I applied the same timing error to every walk to test for systematic bias. The schedule alone can’t tell me how often any of these scenarios occurs.
+
 Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/).
