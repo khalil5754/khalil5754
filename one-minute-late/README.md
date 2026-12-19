@@ -50,4 +50,14 @@ Each cell counts trains. Of the 36 misses with a later bus, half were beyond the
 
 This is a break-even calculation. I assumed passenger counts, treated every minute equally and stopped the clock at Kipling. Before recommending a hold I’d want counts of people transferring, people already aboard and people waiting downstream.
 
+## What if the driver leaves as soon as I board?
+
+I gave the driver permission to wait up to 30 seconds. Why spend all 30 if I show up after ten?
+
+With ten minutes between buses and 30 people aboard, waiting ten seconds costs them five passenger-minutes. I save nine minutes and 50 seconds. In fact, the longest whole-second hold that saves time for one rider and the group combined is 19 seconds. Each extra second costs the 30 people aboard a second apiece and cuts my saving by another second.
+
+The second table from `python hold.py` uses the same 18 connections with later service. For a single transferring rider, leaving on arrival turns **8 of 18** losses into gains. With two riders transferring together, all 18 save time. The last bus stays separate.
+
+Both comparisons assume the driver knows who will make it within 30 seconds. I’ve also allowed zero time to board. That makes this an optimistic benchmark.
+
 Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/).
