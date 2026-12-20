@@ -78,4 +78,12 @@ At 3:10 the driver still saves eight transfers. The other ten holds cost 15 pass
 
 These are sums across separate scenarios, each with 30 people aboard. I applied the same timing error to every walk to test for systematic bias. The schedule alone can’t tell me how often any of these scenarios occurs.
 
+## How much room do I have to be wrong?
+
+If the walk could run 15 seconds long, I’d only ask the driver to wait when we’d still save time at that limit. Two people transferring, 30 on board, leave as soon as we get there.
+
+That cuts the list from 18 possible holds to seven. With a three-minute walk I give up 74.4 passenger-minutes of savings. With a 3:15 walk I save 42.1 instead of losing 122.9.
+
+Run `python guard.py` to try different buffers. For each connection I check both the driver’s 30-second limit and the cost to people aboard. With eight minutes between buses, waiting the full 30 seconds breaks even. I’d want us there by second 29.
+
 Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/).
