@@ -6,13 +6,17 @@ Back when I was at the University of Guelph, I wanted to know if a spike in stoc
 
 I’ve since [revisited the question](https://khalilnayef.ca/projects/vix/). Try changing just one thing. Instead of using the highest daily close of the year for the VIX, use the average. How much does your answer change?
 
-### [The missing arm](snowflake/)
+### [Ten seconds on King](king-street/)
 
-If I broke an arm off a snowflake, how much of it could you draw back in? I built a [simulator](https://www.khalilnayef.ca/projects/snowflake/) where you can draw the weather, turn up the randomness and see when it pays to ignore the order of the branches.
+I [simulated the 504](https://www.khalilnayef.ca/projects/king-street/) from Spadina to Bay. At 5:00:48 I could hold a green for ten seconds and save the passengers nothing. Leave seven seconds later and two one-second holds save them 80 seconds each.
+
+### [Cross-validating a snowflake](snowflake/)
+
+I hid one arm of a [snowflake](https://www.khalilnayef.ca/projects/snowflake/) and used the other five to guess how long its branches were. At the point where my two guesses tie on average, combining them cuts the expected error by about 8%.
 
 ### [Finding a planet in 41 numbers](transit-search/)
 
-I trained a neural network to spot the dip in brightness when a planet passes in front of a star. It caught 233 of 252 transits when I told it exactly when to look. Three hours late, it caught four. I changed how I made the training examples and tried again.
+My neural network caught 233 of 252 transits. When I started each set of readings three hours late, it caught four. I’d only shifted the simulated transits by up to 24 minutes in training.
 
 ### [Kepler’s blind spot](kepler-blind-spot/)
 

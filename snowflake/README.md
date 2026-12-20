@@ -1,8 +1,8 @@
-# The missing arm
+# Cross-validating a snowflake
 
 [Grow a snowflake in your browser](https://www.khalilnayef.ca/projects/snowflake/)
 
-I broke an arm off a simulated snowflake and tried to draw it back in. At one particular setting two guesses have exactly the same expected error. Averaging them beats both.
+I hid one arm of a simulated snowflake. To draw in its fourth pair of branches, do I measure the fourth pair on each of the other five arms or average everything I can see?
 
 I give six arms the same weather for 18 rounds. Each round adds a pair of branches to each arm. The weather controls part of the length and a fresh random draw supplies the rest. Try drawing a spike in the weather graph and watch where it turns up on the crystal.
 
@@ -29,7 +29,7 @@ Here’s the default run at the crossing, about 72.2% randomness.
 | 10,000 seeds | 0.05220 | 0.05217 | 0.04808 |
 | Expected | 0.05214 | 0.05214 | 0.04803 |
 
-If I only showed you seed 1948, you’d be right to wonder why I bothered averaging the guesses.
+On the first snowflake I’d have picked the pooled average. Over 10,000 snowflakes the 50/50 guess cut squared error by about 8%.
 
 ## Why it works
 

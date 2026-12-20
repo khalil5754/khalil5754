@@ -1,8 +1,6 @@
 # Finding a planet in 41 numbers
 
-Give me 20 hours of brightness readings, one every half hour. Can I tell whether a planet crossed in front of the star?
-
-My first try was to average the middle seven numbers. My second was a convolutional neural network. I’d much rather have the first one if my clock is three hours off.
+I took a brightness reading every half hour for 20 hours, including both endpoints. That gives me 41 numbers. I tried to spot a planet passing in front of the star by averaging the middle seven. Then I trained a convolutional neural network on all 41.
 
 ![Three hours late, the original neural network catches four transits, the seven-point mean catches 109 and the retrained network catches 229.](timing.svg)
 
@@ -16,7 +14,7 @@ The two time ranges on the right describe how far I let a synthetic transit move
 
 I trained on 8,192 windows of real stellar noise and a copy of each with a trapezoidal dip added. I used 16 stars for training, four more to set each cutoff at the 99th percentile, and 20 different stars with confirmed planets for the test. Within each pair of runs I held the initial weights, noise, depths, durations and batch order fixed.
 
-The table uses seed 444. With two other seeds the last column of the graph went from one to 228 and one to 230. I picked the wider range after seeing the first results. I’d want fresh stars before quoting a recall estimate for a new survey.
+The table uses seed 444. Three hours late, the network caught one transit with each of two other seeds. After retraining, it caught 228 and 230. I picked the wider range after seeing the first results. I’d want fresh stars before quoting a recall estimate for a new survey.
 
 ## What if I have to find the orbit too?
 
