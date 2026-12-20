@@ -94,4 +94,18 @@ The 2:13 bus already has a 13-minute gap ahead of it and ten minutes behind. The
 
 Run `python downstream.py` for the original 18 transfers with the three-minute walk. At five arrivals per minute across all later stops combined, the estimated saving drops from 172.5 to 154.3 passenger-minutes. I assumed everyone could board, the same gaps at every stop and no time made up along the way. I’d need actual stop arrivals and bus loads to price this properly.
 
+## Why not just move every bus back a minute?
+
+Say every train runs a minute late. I move the whole 45A schedule a minute later to match. That fixes all 37 missed connections from the three-minute walk example. I’d still hesitate.
+
+| Effect on the transfer | Trains | Total change in departure time |
+| --- | ---: | ---: |
+| Leave on an earlier bus | 36 | 322 minutes saved |
+| Same bus, one minute later | 339 | 339 minutes lost |
+| Get the last bus back | 1 | Unknown |
+
+With one person transferring per train, that’s **17 minutes lost** across the 375 trips I can price. Getting the last rider home might be worth that on its own.
+
+Run `python offset.py` for shifts in both directions, with on-time and delayed trains. I used the same train arrival times in each pair of schedules and counted everyone who could transfer, including people who never had a close call. This comparison only covers transfers at Kipling. It leaves out through riders, later stops and whether the revised timetable would work for the rest of the route.
+
 Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/).
