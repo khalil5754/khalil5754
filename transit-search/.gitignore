@@ -1,0 +1,5 @@
+__pycache__/
+fits/
+transit-results.json
+transit-curves.json
+transit-timing.json

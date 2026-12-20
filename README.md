@@ -6,6 +6,14 @@ Back when I was at the University of Guelph, I wanted to know if a spike in stoc
 
 I’ve since [revisited the question](https://khalilnayef.ca/projects/vix/). Try changing just one thing. Instead of using the highest daily close of the year for the VIX, use the average. How much does your answer change?
 
+### [Finding a planet in 41 numbers](transit-search/)
+
+I trained a neural network to spot the dip in brightness when a planet passes in front of a star. It caught 233 of 252 transits when I told it exactly when to look. Three hours late, it caught four. I changed how I made the training examples and tried again.
+
+### [Kepler’s blind spot](kepler-blind-spot/)
+
+I gave a made-up planet a 365-day orbit around a real star. Start on day 444 and Kepler was watching for all four transits. Start a day earlier and it missed all four. I had to go through 1,460 possible starts to find that example.
+
 ### [One Minute Late](one-minute-late/)
 
 Say I get off the subway at Kipling at 6:12:35 a.m. and give myself three minutes to walk to the 45A. If the subway is a minute late, I leave Kipling ten minutes later. I tried this with all 376 scheduled arrivals on a Tuesday.

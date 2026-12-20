@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 408" width="800" height="408">
+<title>Transits recovered as the viewing window shifts, seed 444</title>
+<rect width="800" height="408" rx="14" fill="#101e30"/>
+<g font-family="Arial,sans-serif" font-size="16" fill="#c6d6e7">
+<text x="32" y="38" fill="white" font-size="21">Transits caught out of 252</text>
+<path d="M62 330H630" stroke="#344458"/>
+<text x="49" y="335" text-anchor="end">0</text>
+<path d="M62 280H630" stroke="#344458"/>
+<text x="49" y="285" text-anchor="end">50</text>
+<path d="M62 230H630" stroke="#344458"/>
+<text x="49" y="235" text-anchor="end">100</text>
+<path d="M62 180H630" stroke="#344458"/>
+<text x="49" y="185" text-anchor="end">150</text>
+<path d="M62 130H630" stroke="#344458"/>
+<text x="49" y="135" text-anchor="end">200</text>
+<path d="M62 80H630" stroke="#344458"/>
+<text x="49" y="85" text-anchor="end">250</text>
+<text x="74.0" y="369" text-anchor="middle">-3h</text>
+<text x="166.0" y="369" text-anchor="middle">-2h</text>
+<text x="258.0" y="369" text-anchor="middle">-1h</text>
+<text x="350.0" y="369" text-anchor="middle">On time</text>
+<text x="442.0" y="369" text-anchor="middle">+1h</text>
+<text x="534.0" y="369" text-anchor="middle">+2h</text>
+<text x="626.0" y="369" text-anchor="middle">+3h</text>
+<polyline points="74.0,223 120.0,159 166.0,125 212.0,117 258.0,110 304.0,107 350.0,105 396.0,104 442.0,102 488.0,111 534.0,122 580.0,165 626.0,221" fill="none" stroke="#f7c76b" stroke-width="3"/>
+<circle cx="74.0" cy="223" r="4" fill="#f7c76b"/>
+<circle cx="120.0" cy="159" r="4" fill="#f7c76b"/>
+<circle cx="166.0" cy="125" r="4" fill="#f7c76b"/>
+<circle cx="212.0" cy="117" r="4" fill="#f7c76b"/>
+<circle cx="258.0" cy="110" r="4" fill="#f7c76b"/>
+<circle cx="304.0" cy="107" r="4" fill="#f7c76b"/>
+<circle cx="350.0" cy="105" r="4" fill="#f7c76b"/>
+<circle cx="396.0" cy="104" r="4" fill="#f7c76b"/>
+<circle cx="442.0" cy="102" r="4" fill="#f7c76b"/>
+<circle cx="488.0" cy="111" r="4" fill="#f7c76b"/>
+<circle cx="534.0" cy="122" r="4" fill="#f7c76b"/>
+<circle cx="580.0" cy="165" r="4" fill="#f7c76b"/>
+<circle cx="626.0" cy="221" r="4" fill="#f7c76b"/>
+<text x="643" y="226" fill="#f7c76b">109 · Mean</text>
+<polyline points="74.0,328 120.0,295 166.0,232 212.0,127 258.0,104 304.0,100 350.0,97 396.0,96 442.0,98 488.0,117 534.0,216 580.0,279 626.0,326" fill="none" stroke="#ff907d" stroke-width="3"/>
+<circle cx="74.0" cy="328" r="4" fill="#ff907d"/>
+<circle cx="120.0" cy="295" r="4" fill="#ff907d"/>
+<circle cx="166.0" cy="232" r="4" fill="#ff907d"/>
+<circle cx="212.0" cy="127" r="4" fill="#ff907d"/>
+<circle cx="258.0" cy="104" r="4" fill="#ff907d"/>
+<circle cx="304.0" cy="100" r="4" fill="#ff907d"/>
+<circle cx="350.0" cy="97" r="4" fill="#ff907d"/>
+<circle cx="396.0" cy="96" r="4" fill="#ff907d"/>
+<circle cx="442.0" cy="98" r="4" fill="#ff907d"/>
+<circle cx="488.0" cy="117" r="4" fill="#ff907d"/>
+<circle cx="534.0" cy="216" r="4" fill="#ff907d"/>
+<circle cx="580.0" cy="279" r="4" fill="#ff907d"/>
+<circle cx="626.0" cy="326" r="4" fill="#ff907d"/>
+<text x="643" y="331" fill="#ff907d">4 · ±24 min</text>
+<polyline points="74.0,103 120.0,101 166.0,101 212.0,99 258.0,100 304.0,97 350.0,100 396.0,98 442.0,99 488.0,99 534.0,100 580.0,99 626.0,101" fill="none" stroke="#64dfc4" stroke-width="3"/>
+<circle cx="74.0" cy="103" r="4" fill="#64dfc4"/>
+<circle cx="120.0" cy="101" r="4" fill="#64dfc4"/>
+<circle cx="166.0" cy="101" r="4" fill="#64dfc4"/>
+<circle cx="212.0" cy="99" r="4" fill="#64dfc4"/>
+<circle cx="258.0" cy="100" r="4" fill="#64dfc4"/>
+<circle cx="304.0" cy="97" r="4" fill="#64dfc4"/>
+<circle cx="350.0" cy="100" r="4" fill="#64dfc4"/>
+<circle cx="396.0" cy="98" r="4" fill="#64dfc4"/>
+<circle cx="442.0" cy="99" r="4" fill="#64dfc4"/>
+<circle cx="488.0" cy="99" r="4" fill="#64dfc4"/>
+<circle cx="534.0" cy="100" r="4" fill="#64dfc4"/>
+<circle cx="580.0" cy="99" r="4" fill="#64dfc4"/>
+<circle cx="626.0" cy="101" r="4" fill="#64dfc4"/>
+<text x="643" y="106" fill="#64dfc4">229 · ±3 hrs</text>
+</g></svg>
