@@ -6,6 +6,10 @@ Back when I was at the University of Guelph, I wanted to know if a spike in stoc
 
 I’ve since [revisited the question](https://khalilnayef.ca/projects/vix/). Try changing just one thing. Instead of using the highest daily close of the year for the VIX, use the average. How much does your answer change?
 
+### [The missing arm](snowflake/)
+
+If I broke an arm off a snowflake, how much of it could you draw back in? I built a [simulator](https://www.khalilnayef.ca/projects/snowflake/) where you can draw the weather, turn up the randomness and see when it pays to ignore the order of the branches.
+
 ### [Finding a planet in 41 numbers](transit-search/)
 
 I trained a neural network to spot the dip in brightness when a planet passes in front of a star. It caught 233 of 252 transits when I told it exactly when to look. Three hours late, it caught four. I changed how I made the training examples and tried again.
