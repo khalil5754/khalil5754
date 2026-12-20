@@ -102,3 +102,89 @@ test("A decision at Spadina never sees the eventual stop durations", () => {
       }
   }
 });
+import {
+  rush,
+  arrivalCosts,
+  anchors,
+  audit,
+  clockPlan,
+  sensitivity,
+  origin,
+  scheduled,
+} from "./king-model.ts";
+import { corridor, timetable } from "./king-data.ts";
+
+test("Signal log supports three paired starts. No extra timing observations are imputed", () => {
+  assert.deepEqual(
+    anchors.map((site) => site.map((e) => e.offset)),
+    [[], [], [23, 63], [], [28, 67, 67], [72, 69]],
+  );
+  assert.deepEqual(clockPlan(rush()), [40, 71, 23, 32, 28, 72]);
+  assert.deepEqual(clockPlan(rush(6, true)), [40, 71, 63, 32, 67, 69]);
+  assert.deepEqual(
+    corridor.map((c) => c.transit),
+    [true, true, true, false, true, false],
+  );
+});
+test("Changing Bay reverses which scheduled trip saves the most", () => {
+  for (const [offset, expected] of [
+    [72, [68, 12]],
+    [32, [5, 75]],
+  ] as const) {
+    const results = [6, 7].map((pm) => {
+      const cfg = rush(pm);
+      cfg.offsets![5] = offset;
+      const full = experiment(cfg);
+      assert.equal(full.saved, sensitivity(cfg)[5][offset]);
+      assert.equal(full.cost, arrivalCosts(cfg, 1)[0].cost);
+      return full.saved;
+    });
+    assert.deepEqual(results, expected);
+  }
+});
+test("The City counts are inputs. Queueing shifts the number crossing within a bin", () => {
+  const cfg = rush();
+  const run = experiment(cfg);
+  assert.deepEqual(
+    audit(cfg, run).map((r) => [r.observed, r.model]),
+    [
+      [75, 80],
+      [123, 118],
+      [38, 36],
+      [250, 258],
+      [58, 62],
+      [222, 214],
+    ],
+  );
+  const costs = arrivalCosts(cfg)
+    .map((a) => a.cost)
+    .sort((a, b) => a - b);
+  assert.deepEqual([costs[0], costs[25], costs[50]], [0, 32, 178]);
+});
+test("All scheduled trips retain their local clock, recorded path and paired arrivals", () => {
+  assert.equal(timetable.length, 18);
+  for (const [pm, trip] of timetable.entries()) {
+    const cfg = rush(pm);
+    assert.equal(origin(cfg) + scheduled(pm), trip[0]);
+    const full = experiment(cfg);
+    assert.equal(full.cost, sweep(cfg)[cfg.departure].cost);
+    assert.equal(
+      full.saved,
+      streetcar({ ...cfg, limit: 0 }, 16, 16, false).arrival -
+        streetcar(cfg, 16, 16, false).arrival,
+    );
+    assert(full.priority.holds.every((h) => corridor[h.index].transit));
+    for (const row of full.rows) {
+      assert(row.loss.every((d) => d >= 0));
+      assert(
+        row.before.every(
+          (car, i) =>
+            car.entry === row.after[i].entry &&
+            car.positions.length === car.exit - car.entry + 1,
+        ),
+      );
+    }
+    const off = experiment({ ...cfg, limit: 0 }, false);
+    assert.equal(off.saved + off.cost, 0);
+  }
+});
