@@ -86,4 +86,12 @@ That cuts the list from 18 possible holds to seven. With a three-minute walk I g
 
 Run `python guard.py` to try different buffers. For each connection I check both the driver’s 30-second limit and the cost to people aboard. With eight minutes between buses, waiting the full 30 seconds breaks even. I’d want us there by second 29.
 
+## Who’s waiting farther up Kipling?
+
+Holding the 2:13 p.m. bus for ten seconds costs people at later stops **19 times** as much waiting time as holding the 2:23 bus for ten seconds, under a simple assumption about how people arrive.
+
+The 2:13 bus already has a 13-minute gap ahead of it and ten minutes behind. The 2:23 bus has ten on each side. A hold stretches the first gap and shrinks the second. If people arrive at a steady rate, the longer gap has more people in it to begin with.
+
+Run `python downstream.py` for the original 18 transfers with the three-minute walk. At five arrivals per minute across all later stops combined, the estimated saving drops from 172.5 to 154.3 passenger-minutes. I assumed everyone could board, the same gaps at every stop and no time made up along the way. I’d need actual stop arrivals and bus loads to price this properly.
+
 Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/).
