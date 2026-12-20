@@ -2,6 +2,46 @@
 
 [Follow the 504 from Spadina to Bay](https://www.khalilnayef.ca/projects/king-street/)
 
+## How close did I get?
+
+[Compare the curves](https://www.khalilnayef.ca/projects/king-street/#scorecard) · [Replay December 4](https://www.khalilnayef.ca/projects/king-street/#validation)
+
+I took the [published simulator](https://github.com/khalil5754/khalil5754/tree/10e6a4a11202937a16bd0c422184680fa532dcde/king-street) and started it at the reported departure second of each of 258 eastbound streetcars. I left the clocks, stop times and speeds alone.
+
+| Spadina to Bay | Median | 90th percentile | Mean absolute error | Within 60 s |
+| --- | ---: | ---: | ---: | ---: |
+| Tracked | 8:20 | 11:11 | | |
+| Model with priority | 8:26 | 8:56 | 100.3 s | 116 |
+| Model without priority | 8:37 | 9:07 | 100.6 s | 113 |
+| Schedule in the reports | 8:32 | 8:41 | 99.2 s | 114 |
+
+I got the median within seven seconds. On individual trips I did about as well as the schedule. I resampled 15 whole weekdays with replacement 10,000 times. The middle 95% of the paired differences in mean absolute error ran from −0.9 to +3.1 seconds, model minus schedule. Keeping each day intact lets streetcars travelling together stay together. Fifteen days can’t tell me much about the rest of the year.
+
+### The 6:27:57 car
+
+On December 4 the first 427 metres took 3:30. The next 429 took 26:29. A [service alert](https://www.transsee.ca/routemessagehistory?a=ttc&r=504&startdate=2026-12-04T16%3A00&enddate=2026-12-04T21%3A00&hist=Go) reported a blocked track at 6:50 pm. The next update put the return to regular service near St Andrew at 7:02. The stop times locate the delay only to a stretch of track.
+
+Even with all six lights against it, my slower streetcar takes at most 438 + 6 × 44 = 702 seconds. In the sample, 21 trips exceeded that ceiling. Another 12 were quicker than the fastest possible trip at either pace. Changing the offsets alone can’t fix those misses.
+
+At 6:45:48 two cars had each spent more than 702 seconds on the segment. The rule flags four weekdays. I picked it after seeing the delay. A completed-trip archive can’t tell me how quickly positions reached a tracker, or what happened to cars that never made it to Bay.
+
+### Reproduce the check
+
+I used TransSee Link Times for weekdays from November 30 through December 18, 2026. These are tracking estimates. To repeat the analysis with Python 3.11+ and Node 24+, save the following source pages as HTML in a local folder named reports. Availability can change as the archive ages.
+
+1. [Spadina East Side to Bay East Side](https://www.transsee.ca/linktimes?a=ttc&r=504&s1=11187&s2=11179&date=2026-12-04&starttime=16:00&endtime=19:30&ok=OK), one file per weekday, named YYYY-MM-DD.html. Keep the 4–7:30 pm query window.
+2. For December 4 save the 6–7:30 pm reports from Spadina to [John](https://www.transsee.ca/linktimes?a=ttc&r=504&s1=11187&s2=11183&date=2026-12-04&starttime=18:00&endtime=19:30&ok=OK) and [St Andrew](https://www.transsee.ca/linktimes?a=ttc&r=504&s1=11187&s2=11181&date=2026-12-04&starttime=18:00&endtime=19:30&ok=OK) as split11183.html and split11181.html.
+
+```sh
+python links.py reports > trips.json
+node generate.ts trips.json > king-study.ts
+node --test test.ts score.test.ts
+```
+
+[links.py](links.py) filters to [streetcar numbers 4400–4663](https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Transparency-and-accountability/Service-Summary_2025-08-31.pdf#page=58), removes replacement buses and keeps starts from 4 pm up to 7 pm Toronto time. For 21 duplicate trips with the same ID and end time I used the later start. Taking the earlier start instead changes the model error to 99.7 seconds. No cutoff on long trips.
+
+[score.ts](score.ts) takes the pace from the nearest December 22 timetable departure and sets the signal phase using the observed start. I compare two priority scenarios because the archive doesn’t tell me which requests were granted. Neither score estimates the benefit of priority.
+
 ## The 5:06:32 green
 
 I picked two streetcars ten minutes apart in the [TTC timetable](https://open.toronto.ca/dataset/ttc-routes-and-schedules/). How much time does each rider save if I let the 504 ask for a longer green? Everything in this table is simulated.

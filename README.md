@@ -8,7 +8,7 @@ I’ve since [revisited the question](https://khalilnayef.ca/projects/vix/). Try
 
 ### [Ten seconds on King](king-street/)
 
-I [simulated the 504](https://www.khalilnayef.ca/projects/king-street/) from Spadina to Bay. At 5:00:48 I could hold a green for ten seconds and save the passengers nothing. Leave seven seconds later and two one-second holds save them 80 seconds each.
+I [tested my traffic model](https://www.khalilnayef.ca/projects/king-street/#validation) against 258 trips on the 504. It got the median within seven seconds. Then I found a streetcar that took 26 minutes to go 429 metres.
 
 ### [Cross-validating a snowflake](snowflake/)
 
