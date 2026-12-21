@@ -94,6 +94,10 @@ The 2:13 bus already has a 13-minute gap ahead of it and ten minutes behind. The
 
 Run `python downstream.py` for the original 18 transfers with the three-minute walk. At five arrivals per minute across all later stops combined, the estimated saving drops from 172.5 to 154.3 passenger-minutes. I assumed everyone could board, the same gaps at every stop and no time made up along the way. I’d need actual stop arrivals and bus loads to price this properly.
 
+Would I still hold all seven buses with that 15-second buffer? At a 3:15 walk, **the 2:13 and 2:33 p.m. holds lose time** once I count the people waiting up the road. Both transfers still make it.
+
+The second table in `python downstream.py` counts five arrivals per minute when scoring both rules. If I also use that rate to decide when to wait, I’d hold five buses. At a 3:15 walk, savings rise from 21.4 to 24.2 passenger-minutes. At 3:00 they fall from 91.3 to 70.4. I’d want to know how often the walk actually runs long before giving up those two holds.
+
 ## Why not just move every bus back a minute?
 
 Say every train runs a minute late. I move the whole 45A schedule a minute later to match. That fixes all 37 missed connections from the three-minute walk example. I’d still hesitate.
