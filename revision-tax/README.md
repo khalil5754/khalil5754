@@ -1,8 +1,8 @@
 # The Revision Tax
 
-I gave my GDP forecast information it couldn’t possibly have had at the time. It did a little better.
+[Data source](https://doi.org/10.25318/3610049101-eng) · [Methods](#how-i-ran-it) · [Run locally](#reproduce-it)
 
-Then I took out May 2020.
+I compared 141 Canadian GDP forecasts using the figures available on each release date and their later revisions. The revised inputs slightly reduced average error. Excluding May 2020 reversed the result.
 
 | Mean absolute error in monthly growth, percentage points | As published | With revised inputs |
 | --- | ---: | ---: |

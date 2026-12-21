@@ -1,6 +1,10 @@
 # Finding a planet in 41 numbers
 
-I took a brightness reading every half hour for 20 hours, including both endpoints. That gives me 41 numbers. I tried to spot a planet passing in front of the star by averaging the middle seven. Then I trained a convolutional neural network on all 41.
+[Interactive study](https://www.khalilnayef.ca/projects/transit-search/) · [Methods](https://www.khalilnayef.ca/projects/transit-search/#methods) · [Read the experiment](https://www.khalilnayef.ca/blog/kepler-neural-network/) · [Run locally](#run-it)
+
+A three-hour shift in the observation window reduced my neural network’s detections from 233 of 252 transits to four. After I varied the timing of simulated transits during training, it detected 229 at the same offset.
+
+Each input contains 41 brightness readings spaced half an hour apart. I compared a convolutional neural network using all 41 with a simple average of the middle seven.
 
 ![Three hours late, the original neural network catches four transits, the seven-point mean catches 109 and the retrained network catches 229.](timing.svg)
 
@@ -20,7 +24,7 @@ The table uses seed 444. Three hours late, the network caught one transit with e
 
 I fitted a repeating box-shaped dip to the first quarter of data I used (Q5) and took those dates into Q6. I got within 1% of the catalogue period for 14 of 20 planets. For Kepler-461 b I estimated 10.287 days instead of 8.314. Given the catalogue times, my original network caught eight of eight. Given my times it caught zero of eight.
 
-[Try the search](https://khalilnayef.ca/projects/transit-search/) · [Read the experiment](https://khalilnayef.ca/blog/kepler-neural-network/) · [Explore gaps in the data](../kepler-blind-spot/)
+[Kepler’s blind spot](../kepler-blind-spot/) examines how gaps in the observation schedule affect the search.
 
 ## Run it
 

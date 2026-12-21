@@ -1,6 +1,8 @@
 # Kepler’s blind spot
 
-I made up a planet that passes in front of [KIC 10031470](https://archive.stsci.edu/pub/kepler/lightcurves/0100/010031470/) every 365 days. Here’s how many good readings Kepler took during each six-hour crossing.
+[Interactive study](https://www.khalilnayef.ca/projects/kepler/) · [Methods](https://www.khalilnayef.ca/projects/kepler/#methods) · [Read the analysis](https://www.khalilnayef.ca/blog/kepler-transits/) · [Run locally](#change-the-rules)
+
+I placed a simulated planet on a 365-day orbit around [KIC 10031470](https://archive.stsci.edu/pub/kepler/lightcurves/0100/010031470/). Moving its first transit back by one day changed how many of the four crossings had enough observations to count. The table shows the number of usable Kepler readings in each six-hour window.
 
 | First crossing | Year 1 | Year 2 | Year 3 | Year 4 |
 | --- | ---: | ---: | ---: | ---: |
@@ -10,8 +12,6 @@ I made up a planet that passes in front of [KIC 10031470](https://archive.stsci.
 I decided I needed six readings in the same crossing for it to count. Day 443 gives me six if I’m allowed to spread them over four years.
 
 **How often does moving back a day cost me all four crossings?** Once in 1,460 starts. I checked every six-hour starting time in a year before I picked day 444.
-
-[Move the planet yourself](https://khalilnayef.ca/projects/kepler/) · [Read the analysis](https://khalilnayef.ca/blog/kepler-transits/)
 
 ## Change the rules
 

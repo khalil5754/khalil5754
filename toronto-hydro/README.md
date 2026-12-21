@@ -1,6 +1,10 @@
-# How much electricity will Toronto households use tomorrow?
+# Toronto’s electricity forecast
 
-On July 14 at 5 p.m. EST, my model predicted 1,312 MWh. The meter readings came in at 1,532. This was the busiest hour in the seven months I tested.
+[Daily forecast](https://www.khalilnayef.ca/projects/toronto-hydro/) · [Methods](https://www.khalilnayef.ca/projects/toronto-hydro/#methods) · [Hourly errors](https://www.khalilnayef.ca/blog/adding-up-forecast-errors/) · [Run locally](#run-it-locally)
+
+I forecast residential electricity use one day ahead. Across 5,088 hours, a gradient boosting model with weather forecasts reduced mean absolute error by 40.3% relative to the historical median for comparable hours.
+
+The largest demand of the test period came on July 14 at 5 p.m. EST. I predicted 1,312 MWh. The meters recorded 1,532 MWh.
 
 ![July 14 hourly residential use peaked well above the forecast. The historical median was lower still.](july-14.svg)
 

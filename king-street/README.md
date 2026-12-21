@@ -1,12 +1,12 @@
 # Ten seconds on King
 
-[Follow the 504 from Spadina to Bay](https://www.khalilnayef.ca/projects/king-street/)
+[Streetcar simulation](https://www.khalilnayef.ca/projects/king-street/) · [Validation](https://www.khalilnayef.ca/projects/king-street/#scorecard) · [Replay December 4](https://www.khalilnayef.ca/projects/king-street/#validation) · [Reproduce the check](#reproduce-the-check)
 
-## How close did I get?
+I simulated 258 eastbound trips on Toronto’s 504 King streetcar from Spadina to Bay. The median trip took 8 minutes 20 seconds in the tracking reports and 8 minutes 26 seconds in the simulation. On individual trips, the timetable was just as accurate.
 
-[Compare the curves](https://www.khalilnayef.ca/projects/king-street/#scorecard) · [Replay December 4](https://www.khalilnayef.ca/projects/king-street/#validation)
+## Rush-hour validation
 
-I took the [published simulator](https://github.com/khalil5754/khalil5754/tree/10e6a4a11202937a16bd0c422184680fa532dcde/king-street) and started it at the reported departure second of each of 258 eastbound streetcars. I left the clocks, stop times and speeds alone.
+I started the [published simulator](https://github.com/khalil5754/khalil5754/tree/10e6a4a11202937a16bd0c422184680fa532dcde/king-street) at each recorded departure time and kept the signal timings, stop durations and speeds fixed.
 
 | Spadina to Bay | Median | 90th percentile | Mean absolute error | Within 60 s |
 | --- | ---: | ---: | ---: | ---: |

@@ -1,10 +1,10 @@
 # Cross-validating a snowflake
 
-[Grow a snowflake in your browser](https://www.khalilnayef.ca/projects/snowflake/)
+[Grow a crystal](https://www.khalilnayef.ca/projects/snowflake/) · [Model assumptions](https://www.khalilnayef.ca/projects/snowflake/#methods) · [Derivation](#why-it-works) · [Run locally](#run-it-with-node-24)
 
-I hid one arm of a simulated snowflake. To draw in its fourth pair of branches, do I measure the fourth pair on each of the other five arms or average everything I can see?
+I simulated six arms growing in the same weather and used five to predict the sixth. At the noise level where two predictors had equal expected error, a 50/50 blend reduced expected squared error by about 8%. I checked the calculation across 10,000 simulated crystals.
 
-I give six arms the same weather for 18 rounds. Each round adds a pair of branches to each arm. The weather controls part of the length and a fresh random draw supplies the rest. Try drawing a spike in the weather graph and watch where it turns up on the crystal.
+Each arm grows a pair of branches in each of 18 rounds. To predict the fourth pair on a hidden arm, should I average the fourth pair on the five visible arms or use all 90 pairs?
 
 ## Run it with Node 24
 

@@ -1,6 +1,8 @@
-# Can you call the Bank of Canada’s next move?
+# The Bank of Canada’s next move
 
-**Study complete.** Giving the model the Bank’s statements made its probability forecasts 1.53% worse by log loss. Both models called 20 of 32 decisions correctly. Simply repeating the last move got 24.
+[Read the analysis](https://www.khalilnayef.ca/blog/bank-of-canada-next-move/) · [Decisions](decisions.csv) · [Results](#did-reading-the-statements-help) · [Run locally](#replay-the-calls)
+
+I tested whether the Bank’s statements helped predict its next rate decision. Adding the text increased log loss by 1.53%. Both models called 20 of 32 decisions correctly. Repeating the previous move got 24.
 
 On [April 10, 2024](https://www.bankofcanada.ca/2024/04/fad-press-release-2024-04-10/), the Bank held its rate at 5% for the sixth meeting in a row. Would you have guessed another hold? [June brought a cut](https://www.bankofcanada.ca/2024/06/fad-press-release-2024-06-05/).
 

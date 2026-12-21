@@ -1,10 +1,10 @@
 # One Minute Late
 
-I get off Line 2 at Kipling at 6:12:35 a.m. It takes me three minutes to walk to the 45A. The bus leaves at 6:16.
+[Schedule snapshot](20261222.json) · [Run locally](#try-it) · [Limits](#what-about-actual-delays)
 
-If the subway is a minute late, how much later do I leave Kipling?
+I tested a one-minute subway delay against 376 scheduled westbound arrivals at Kipling Station. With a three-minute walk, 36 arrivals required a later 45A bus and one missed the last bus.
 
-**Ten minutes.** I get to the stop at 6:16:35 and the next bus leaves at 6:26.
+For example, the 6:12:35 a.m. arrival leaves 25 seconds to spare before the 6:16 bus. A minute late, I reach the stop at 6:16:35. The next bus leaves at 6:26.
 
 Those are scheduled times for Tuesday, December 22, 2026. The minute of delay and the walk are my assumptions. I tried the same thing with every scheduled westbound arrival at Kipling that day, holding the buses on time.
 

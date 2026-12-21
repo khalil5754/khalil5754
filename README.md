@@ -1,25 +1,32 @@
-# Hi, I’m Khalil.
+# Khalil Nayef
 
-I’m a data scientist in the Toronto area. I studied economics at Guelph, which probably explains why I keep asking how much a bad prediction costs.
-
-## Around Toronto
-
-- [Ten seconds on King](king-street/) · My simulation came within seven seconds of the median trip on the 504. [Replay the trip I missed by 24 minutes.](https://www.khalilnayef.ca/projects/king-street/#validation)
-- [One Minute Late](one-minute-late/) · At Kipling, a one-minute subway delay can cost me ten minutes on the 45A. I checked all 376 scheduled arrivals on a Tuesday.
-- [Toronto’s electricity forecast](toronto-hydro/) · On my best day, I missed by 0.171 MWh. [Add up the hourly misses](https://www.khalilnayef.ca/blog/adding-up-forecast-errors/) before they cancel out and you get 530 MWh.
-
-## Snowflakes and planets
-
-- [Cross-validating a snowflake](snowflake/) · I hid one arm and predicted its branches from the other five. [Draw your own weather](https://www.khalilnayef.ca/projects/snowflake/) and see where it shows up on the crystal.
-- [Kepler’s blind spot](kepler-blind-spot/) · I [moved an imaginary planet’s orbit back one day](https://www.khalilnayef.ca/projects/kepler/). Kepler went from catching all four transits to missing every one.
-- [Finding a planet in 41 numbers](transit-search/) · My network caught 233 of 252 transits. Three hours late, it caught four. [A change to the training data brought that back to 229.](https://www.khalilnayef.ca/blog/kepler-neural-network/)
-
-## Forecasts and decisions
-
-- [The Revision Tax](revision-tax/) · Letting my GDP model see later revisions improved its score. Take out May 2020 and the result flips.
-- [The Bank of Canada’s next move](next-move/) · My models called 20 of 32 decisions correctly. Repeating the last move got 24.
-- [Comparing LLMs on a $5 budget](llm-selection/) · I’d spend $4.90 on 100 product decisions. If you can [change the scoring rules](https://www.khalilnayef.ca/projects/llm-benchmark/) after I pick, I’d spend 78 cents.
-
-In 2023, *SURG Journal* published my paper on [foreign direct investment in Canada](https://doi.org/10.21083/surg.v15i1.7176). I [revisited it with four more years of data](https://www.khalilnayef.ca/projects/vix/).
+I’m a data scientist in Toronto. I studied economics at the University of Guelph and earned my master’s in data science at the University of Calgary.
 
 [Portfolio](https://www.khalilnayef.ca/) · [Writing](https://www.khalilnayef.ca/blog/) · [LinkedIn](https://www.linkedin.com/in/knayef/) · [Email](mailto:khalil.5754@gmail.com)
+
+## Selected projects
+
+**[Finding a planet in 41 numbers](transit-search/)** · Python, PyTorch · [Interactive study](https://www.khalilnayef.ca/projects/transit-search/)<br>
+My network detected 233 of 252 Kepler transits. Starting the observations three hours late cut that to four. [Varying the timing during training](https://www.khalilnayef.ca/blog/kepler-neural-network/) brought it back to 229.
+
+**[Toronto’s electricity forecast](toronto-hydro/)** · Python, scikit-learn · [Daily forecast](https://www.khalilnayef.ca/projects/toronto-hydro/)<br>
+I tested 5,088 hourly forecasts against residential meter readings. Mean absolute error fell from 67.8 MWh for a calendar baseline to 40.5 MWh with gradient boosting and weather forecasts.
+
+**[Ten seconds on King](king-street/)** · TypeScript, Python · [Replay the 504](https://www.khalilnayef.ca/projects/king-street/#validation)<br>
+Across 258 rush-hour trips, my simulation came within seven seconds of the median. On individual trips, its average absolute error was 100 seconds. The timetable’s was 99.
+
+**[Cross-validating a snowflake](snowflake/)** · TypeScript · [Grow a crystal](https://www.khalilnayef.ca/projects/snowflake/)<br>
+I used five arms of a simulated crystal to predict the sixth. At the noise level where two estimates tied, averaging them cut expected squared error by about 8%.
+
+## Research
+
+[Canada’s Foreign Direct Investment Dependency Problem](https://doi.org/10.21083/surg.v15i1.7176)<br>
+Khalil Nayef · *SURG Journal*, 15(1), University of Guelph, 2023 · [Follow-up analysis](https://www.khalilnayef.ca/projects/vix/)
+
+## More studies
+
+- [The Bank of Canada’s next move](next-move/) · Forecasting rate decisions from policy statements
+- [The Revision Tax](revision-tax/) · How revised data changes a GDP backtest
+- [Comparing language models on a $5 budget](llm-selection/)
+- [One Minute Late](one-minute-late/) · Missed connections at Kipling Station
+- [Kepler’s blind spot](kepler-blind-spot/) · Gaps in the observation schedule

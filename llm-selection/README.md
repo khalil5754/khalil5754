@@ -1,6 +1,8 @@
-# Which LLM would I use for $5?
+# Comparing LLMs on a $5 budget
 
-I wanted to see how much my choice of model would change if I changed the weights on a benchmark. I used [David Kelly’s Ship Sense results](https://github.com/dkships/ship-sense/tree/0877ae36a76fd631a169836a065564d44f80dfec) from December 11, 2026. I picked nine models with cost estimates for the same 100 product decisions. Five came in under $5 USD.
+[Compare models](https://www.khalilnayef.ca/projects/llm-benchmark/) · [Methods](https://www.khalilnayef.ca/projects/llm-benchmark/#methods) · [Read the analysis](https://www.khalilnayef.ca/blog/choosing-an-llm/) · [Run locally](#try-another-budget)
+
+I compared nine language models on 100 product decisions using [David Kelly’s Ship Sense results](https://github.com/dkships/ship-sense/tree/0877ae36a76fd631a169836a065564d44f80dfec) from December 11, 2026. Five fit a $5 USD budget. I tested how the choice changed as I varied the weights on three scoring criteria.
 
 ![Three models lead in different parts of the triangle. GPT-6.3 Astra leads at the centre.](budget-500.svg)
 
