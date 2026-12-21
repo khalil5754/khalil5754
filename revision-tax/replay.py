@@ -8,6 +8,8 @@ from itertools import pairwise
 from statistics import mean
 from zipfile import ZipFile
 
+from direction import report_direction
+
 
 def vintages(lines):
     data = defaultdict(dict)
@@ -75,3 +77,4 @@ if __name__ == "__main__":
     print("Excluding largest saving", mean(saved(r) for r in rows if r != best))
     for r in (best, min(rows, key=saved)):
         print(r[0], r[1], "actual / original / revised / inputs", *r[2:])
+    report_direction(rows)

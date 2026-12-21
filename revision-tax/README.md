@@ -27,7 +27,20 @@ I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/1
 
 In 19 of the 141 comparisons the most recent growth rate even changed sign. I excluded exact zeros from that count.
 
-This is a small autoregressive benchmark. My next question is whether the result changes if I predict the direction of growth instead of its size.
+## Did I at least get the direction right?
+
+Both versions got **103 of 141** months right. Calling growth every month would have got me 102. Each model caught just two of the 39 declines.
+
+The forecasts disagreed twice. Here’s monthly growth in percent, rounded after scoring.
+
+| Month | As published | With revised inputs | First estimate |
+| --- | ---: | ---: | ---: |
+| April 2020 | −1.273 | +0.173 | −11.638 |
+| June 2025 | +0.063 | −0.031 | −0.079 |
+
+Revisions cost me April 2020 and gave me June 2025. Both versions got 102 months right together and missed the same 37. I counted exactly zero as a separate direction. No first estimate was flat.
+
+I resampled the monthly differences in correct calls together in six-month blocks, wrapping around at the end and trimming each draw to 141 months. The middle 95% of 10,000 draws ran from −2.13 to +2.13 percentage points in accuracy (revised minus original). Three- and twelve-month blocks gave the same endpoints. With only two disagreements, that range tells me little about how often revisions might matter in another sample.
 
 ## Reproduce it
 
