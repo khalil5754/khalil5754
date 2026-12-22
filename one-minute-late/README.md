@@ -96,7 +96,21 @@ Run `python downstream.py` for the original 18 transfers with the three-minute w
 
 Would I still hold all seven buses with that 15-second buffer? At a 3:15 walk, **the 2:13 and 2:33 p.m. holds lose time** once I count the people waiting up the road. Both transfers still make it.
 
-The second table in `python downstream.py` counts five arrivals per minute when scoring both rules. If I also use that rate to decide when to wait, I’d hold five buses. At a 3:15 walk, savings rise from 21.4 to 24.2 passenger-minutes. At 3:00 they fall from 91.3 to 70.4. I’d want to know how often the walk actually runs long before giving up those two holds.
+The second table in `python downstream.py` counts five arrivals per minute when scoring both rules. If I also use that rate to decide when to wait, I’d hold five buses. At a 3:15 walk, savings rise from 21.4 to 24.2 passenger-minutes. At 3:00 they fall from 91.3 to 70.4.
+
+## What’s one more second worth?
+
+Say the walk takes three minutes 60% of the time and 3:20 the rest. I’d hold seven buses. Change that 3:20 to **3:21** and I’d hold five. On the two extra buses, the riders go from arriving right at the 30-second limit to watching the bus leave.
+
+I kept the same hold decisions and varied how often the longer walk happens. Each row assumes the same mix at every connection. Read across for the rule that saves the most passenger time among the three options.
+
+| Longer walk | Hold seven | Hold five | Always leave on time |
+| --- | ---: | ---: | ---: |
+| 3:15 | Below 88.1% | Above 88.1% | Never |
+| 3:20 | Below 65.5% | 65.5% to 87.3% | Above 87.3% |
+| 3:21 | Below 31.7% | 31.7% to 44.9% | Above 44.9% |
+
+Run `python walk_mix.py` for the pairwise comparisons. The cutoffs are rounded ties. The schedule can’t tell me how often riders actually make that last second.
 
 ## Why not just move every bus back a minute?
 
