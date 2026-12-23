@@ -9,6 +9,7 @@ from statistics import mean
 from zipfile import ZipFile
 
 from direction import report_direction
+from ranking import report_ranking
 
 
 def vintages(lines):
@@ -78,3 +79,4 @@ if __name__ == "__main__":
     for r in (best, min(rows, key=saved)):
         print(r[0], r[1], "actual / original / revised / inputs", *r[2:])
     report_direction(rows)
+    report_ranking(rows)

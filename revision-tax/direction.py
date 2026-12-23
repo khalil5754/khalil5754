@@ -16,8 +16,8 @@ def paired_hits(actual, original, revised):
     return sign(original) == target, sign(revised) == target
 
 
-def block_interval(changes, length, draws=10000, seed=491):
-    """95% percentile interval for the accuracy change in percentage points."""
+def block_interval(changes, length, draws=10000, seed=491, *, scale=100):
+    """95% percentile interval for a paired mean. Scale hits to percent by default."""
     n = len(changes)
     if not 1 <= length <= n:
         raise ValueError("Block length must fit the sample")
@@ -32,7 +32,7 @@ def block_interval(changes, length, draws=10000, seed=491):
             start = rng.randrange(n)
             size = min(length, n - offset)
             total += sum(doubled[start:start + size])
-        totals.append(100 * total / n)
+        totals.append(scale * total / n)
     cuts = quantiles(totals, n=40, method="inclusive")
     return cuts[0], cuts[-1]
 

@@ -42,6 +42,21 @@ Revisions cost me April 2020 and gave me June 2025. Both versions got 102 months
 
 I resampled the monthly differences in correct calls together in six-month blocks, wrapping around at the end and trimming each draw to 141 months. The middle 95% of 10,000 draws ran from −2.13 to +2.13 percentage points in accuracy (revised minus original). Three- and twelve-month blocks gave the same endpoints. With only two disagreements, that range tells me little about how often revisions might matter in another sample.
 
+## Would I have picked a different model?
+
+Yes, by a hair. I compared the fitted model with a rule that simply repeats the last monthly growth rate. I used the same 141 cutoffs and first estimates for both.
+
+| Mean absolute error in percentage points | As published | With revised inputs |
+| --- | ---: | ---: |
+| Fitted AR(1) | **0.55348** | 0.54564 |
+| Repeat last month | 0.55621 | **0.54195** |
+
+Both errors fell. The simpler rule gained enough to turn a 0.00273-point loss into a 0.00369-point win.
+
+I dropped each month from scoring in turn, keeping the forecasts fixed. The ranking still flipped in 126 of 141 runs. Dropping May 2020 alone gave the fitted model both wins. So did dropping all of 2020.
+
+Those runs share almost all their data. To gauge uncertainty, I calculated each month’s error gap (fitted minus simple) and resampled the **change in that gap** in six-month blocks. The average change was +0.00642 points, with a 95% bootstrap interval of −0.02547 to +0.03918. Both individual gaps also had intervals spanning zero. The ranking flipped in this sample, but I can’t say which rule forecasts better.
+
 ## Reproduce it
 
 Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/36100491-eng.zip). Keep it compressed. The script reads the roughly 10 GB CSV in a single pass. Use Python 3.10+ with an English locale.
