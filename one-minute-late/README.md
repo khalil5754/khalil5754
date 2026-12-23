@@ -112,6 +112,16 @@ I kept the same hold decisions and varied how often the longer walk happens. Eac
 
 Run `python walk_mix.py` for the pairwise comparisons. The cutoffs are rounded ties. The schedule can’t tell me how often riders actually make that last second.
 
+**Does boarding count toward the 30 seconds?** Give the two riders three seconds in total to board. If the bus has to leave by second 30, the driver stops waiting at second 27. Now five holds beat seven for both walks. If riders can start boarding at second 30 and leave at second 33, that one second of walking still changes the winner.
+
+| Deadline | Longer walk | Seven holds | Five holds |
+| --- | --- | ---: | ---: |
+| Finish boarding by 30 s | 3:20 or 3:21 | −0.33 | +6.03 |
+| Start boarding by 30 s | 3:20 | +32.93 | +29.57 |
+| Start boarding by 30 s | 3:21 | −5.90 | +2.35 |
+
+These are passenger-minutes saved versus leaving on time, with the same 60/40 mix and the same buses held. Both deadlines and the boarding time are assumptions. Run `python boarding.py` to vary boarding time from zero to ten seconds.
+
 ## Why not just move every bus back a minute?
 
 Say every train runs a minute late. I move the whole 45A schedule a minute later to match. That fixes all 37 missed connections from the three-minute walk example. I’d still hesitate.
