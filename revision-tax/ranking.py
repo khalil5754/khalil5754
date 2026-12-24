@@ -1,16 +1,20 @@
-"""Compare the fitted AR(1) with repeating last month's growth."""
+"""Compare three GDP rules on the same first releases."""
 
 from collections import Counter
+from itertools import combinations
 from statistics import mean
 
 from direction import block_interval, sign
 
 
-def gaps(row):
-    """Absolute error of AR minus persistence, in growth percentage points."""
-    _, _, actual, original, revised, last, last_revised = row
-    return (abs(original - actual) - abs(last - actual),
-            abs(revised - actual) - abs(last_revised - actual))
+# First column of each (as published, revised) forecast pair in a replay row.
+MODELS = {"AR": 3, "repeat": 5, "median": 7}
+
+
+def gaps(row, left="AR", right="repeat"):
+    """Left minus right absolute error, once per vintage in percentage points."""
+    a, b = MODELS[left], MODELS[right]
+    return tuple(abs(row[a+i] - row[2]) - abs(row[b+i] - row[2]) for i in (0, 1))
 
 
 def omissions(pairs):
@@ -21,14 +25,19 @@ def omissions(pairs):
 
 
 def report_ranking(rows):
-    pairs = [gaps(r) for r in rows]
+    print("Mean absolute error in percentage points", *MODELS)
+    for i, label in enumerate(("As published", "Revised")):
+        print(label, *(round(mean(abs(r[k+i] - r[2]) for r in rows), 5)
+                       for k in MODELS.values()))
+    for left, right in combinations(MODELS, 2):
+        report_pair(rows, left, right)
+
+
+def report_pair(rows, left, right):
+    pairs = [gaps(r, left, right) for r in rows]
     original, revised = zip(*pairs)
     shift = [b - a for a, b in pairs]
-    print("Mean absolute error in percentage points: AR / repeat last month")
-    for label, i, j in (("As published", 3, 5), ("Revised", 4, 6)):
-        print(label, *(round(mean(abs(r[k] - r[2]) for r in rows), 5) for k in (i, j)))
-
-    print("AR minus repeat, then change in gap (revised minus published)")
+    print(left, "minus", right, "then change in gap (revised minus published)")
     for label, values in (("Published gap", original), ("Revised gap", revised),
                           ("Change", shift)):
         print(label, round(mean(values), 5))
@@ -38,7 +47,7 @@ def report_ranking(rows):
                 print(length, "month blocks, 95% interval", *(round(x, 5) for x in bounds))
 
     if len(rows) > 1:
-        print("Omit one month, winner in each vintage (-1 AR, 0 tie, 1 repeat)",
+        print(f"Omit one month, winner in each vintage (-1 {left}, 0 tie, 1 {right})",
               dict(Counter(omissions(pairs))))
         for label in ("2020-05", "2020"):
             kept = [p for r, p in zip(rows, pairs) if not r[1].startswith(label)]

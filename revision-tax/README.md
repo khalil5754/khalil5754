@@ -42,9 +42,9 @@ Revisions cost me April 2020 and gave me June 2025. Both versions got 102 months
 
 I resampled the monthly differences in correct calls together in six-month blocks, wrapping around at the end and trimming each draw to 141 months. The middle 95% of 10,000 draws ran from −2.13 to +2.13 percentage points in accuracy (revised minus original). Three- and twelve-month blocks gave the same endpoints. With only two disagreements, that range tells me little about how often revisions might matter in another sample.
 
-## Would I have picked a different model?
+## Would I pick the fitted model over repeating last month?
 
-Yes, by a hair. I compared the fitted model with a rule that simply repeats the last monthly growth rate. I used the same 141 cutoffs and first estimates for both.
+With the original data, yes. With revised inputs, no. I used the same 141 cutoffs and first estimates for both.
 
 | Mean absolute error in percentage points | As published | With revised inputs |
 | --- | ---: | ---: |
@@ -56,6 +56,20 @@ Both errors fell. The simpler rule gained enough to turn a 0.00273-point loss in
 I dropped each month from scoring in turn, keeping the forecasts fixed. The ranking still flipped in 126 of 141 runs. Dropping May 2020 alone gave the fitted model both wins. So did dropping all of 2020.
 
 Those runs share almost all their data. To gauge uncertainty, I calculated each month’s error gap (fitted minus simple) and resampled the **change in that gap** in six-month blocks. The average change was +0.00642 points, with a 95% bootstrap interval of −0.02547 to +0.03918. Both individual gaps also had intervals spanning zero. The ranking flipped in this sample, but I can’t say which rule forecasts better.
+
+## What if I just take the median?
+
+For May 2020 the fitted model predicted a 16.97% drop. The median of the same 61 monthly growth rates predicted a **0.19% rise**. It missed most of the rebound, but that one forecast saved 17.16 percentage points of absolute error.
+
+| Median’s lead over AR(1) in mean absolute error, percentage points | As published | With revised inputs |
+| --- | ---: | ---: |
+| All 141 forecasts | +0.08630 | +0.07556 |
+| Excluding May 2020 | −0.03565 | −0.02585 |
+| Excluding all of 2020 | −0.00169 | −0.00216 |
+
+Once I added the median, revisions no longer changed which rule came first. The median won with both vintages in the full sample and in 140 of the 141 runs dropping one month. The exception was May 2020. Leave it out and the fitted model wins both times.
+
+The median’s average error actually rose from 0.46717 to 0.47008 points with revised inputs. The 95% six-month block bootstrap intervals for both full-sample leads included zero. I’d be wary of picking a winner when one month has that much say.
 
 ## Reproduce it
 

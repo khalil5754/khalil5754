@@ -1,11 +1,11 @@
-"""Compare two identical GDP forecasts, changing only the vintage of the inputs."""
+"""Compare GDP forecasting rules, changing only the vintage of their inputs."""
 
 import csv
 import sys
 from collections import defaultdict
 from datetime import datetime
 from itertools import pairwise
-from statistics import mean
+from statistics import mean, median
 from zipfile import ZipFile
 
 from direction import report_direction
@@ -37,13 +37,13 @@ def growth(series, month):
     return 100 * (series[month] / series[previous] - 1)
 
 
-def predict(series, months):
-    # AR(1) with an intercept. Never use levels beyond the forecast origin.
+def forecasts(series, months):
+    """AR(1), persistence and median, all using the same historical cutoff."""
     values = [growth(series, m) for m in months]
     x, y = values[:-1], values[1:]
     mx, my = mean(x), mean(y)
     slope = sum((a-mx)*(b-my) for a, b in zip(x, y)) / sum((a-mx)**2 for a in x)
-    return my + slope * (values[-1] - mx)
+    return my + slope * (values[-1] - mx), values[-1], median(values)
 
 
 def replay(data):
@@ -56,8 +56,10 @@ def replay(data):
         months = sorted(seen)[-61:]
         if len(months) != 61 or sorted(truth)[-2] != max(seen):
             raise ValueError(f"Check reference months at {issued}")
-        yield (issued, target, growth(truth, target), predict(seen, months),
-               predict(latest, months), growth(seen, months[-1]), growth(latest, months[-1]))
+        original = forecasts(seen, months)
+        revised = forecasts(latest, months)
+        paired = [v for pair in zip(original, revised) for v in pair]
+        yield (issued, target, growth(truth, target), *paired)
 
 
 if __name__ == "__main__":
@@ -77,6 +79,6 @@ if __name__ == "__main__":
     print("Error saved per forecast", mean(map(saved, rows)))
     print("Excluding largest saving", mean(saved(r) for r in rows if r != best))
     for r in (best, min(rows, key=saved)):
-        print(r[0], r[1], "actual / original / revised / inputs", *r[2:])
+        print(r[0], r[1], "actual / AR pair / last pair / median pair", *r[2:])
     report_direction(rows)
     report_ranking(rows)
