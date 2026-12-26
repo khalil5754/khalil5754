@@ -71,6 +71,21 @@ Once I added the median, revisions no longer changed which rule came first. The 
 
 The median’s average error actually rose from 0.46717 to 0.47008 points with revised inputs. The 95% six-month block bootstrap intervals for both full-sample leads included zero. I’d be wary of picking a winner when one month has that much say.
 
+## How soon did the ranking flip?
+
+One release was enough for the two original rules to switch places. I took the next release, cut the input history back to the original 61 months and ran both rules again. Even though the file now contained the answer, I used that first estimate only for scoring.
+
+The table shows the fitted model’s mean absolute error minus the error from repeating last month, in percentage points. Positive numbers favour repeating last month.
+
+| Targets | Original inputs | One release later | Six later | Twelve later |
+| --- | ---: | ---: | ---: | ---: |
+| All 141 | −0.00273 | +0.01398 | — | — |
+| First 130, through October 2025 | +0.00119 | +0.01942 | +0.03927 | +0.02022 |
+
+Only 130 targets had twelve later releases. On those same months, repeating last month won at every step, including the starting point. The fitted model led by 0.04902 points over the eleven months I had to drop. Removing them alone changed the winner.
+
+Across all 141 targets the first revision moved the gap by +0.01671 points. Its 95% six-month block bootstrap interval ran from −0.00765 to +0.05245. The script prints each release separately. These are retrospective comparisons, and the intervals apply to each step individually.
+
 ## Reproduce it
 
 Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/36100491-eng.zip). Keep it compressed. The script reads the roughly 10 GB CSV in a single pass. Use Python 3.10+ with an English locale.

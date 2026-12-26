@@ -9,7 +9,7 @@ from statistics import mean, median
 from zipfile import ZipFile
 
 from direction import report_direction
-from ranking import report_ranking
+from ranking import report_paths, report_ranking
 
 
 def vintages(lines):
@@ -62,6 +62,23 @@ def replay(data):
         yield (issued, target, growth(truth, target), *paired)
 
 
+def revision_paths(data, rows, horizon=12):
+    """AR minus repeat absolute error by release count, keeping the target fixed."""
+    if horizon < 1:
+        raise ValueError("Need at least one later release")
+    dates = sorted(data)
+    positions = {day: i for i, day in enumerate(dates)}
+    for issued, target, actual, *_ in rows:
+        start = positions[issued]
+        months = sorted(data[issued])[-61:]
+        # Even when the later file contains the target, stop at the original month.
+        path = []
+        for day in dates[start:start + horizon + 1]:
+            ar, repeat, _ = forecasts(data[day], months)
+            path.append(abs(ar - actual) - abs(repeat - actual))
+        yield target, path
+
+
 if __name__ == "__main__":
     with ZipFile(sys.argv[1]) as z, z.open("36100491.csv") as f:
         data = vintages(f)
@@ -82,3 +99,4 @@ if __name__ == "__main__":
         print(r[0], r[1], "actual / AR pair / last pair / median pair", *r[2:])
     report_direction(rows)
     report_ranking(rows)
+    report_paths(list(revision_paths(data, rows)))

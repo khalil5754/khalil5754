@@ -24,6 +24,27 @@ def omissions(pairs):
         yield tuple(sign(mean(series)) for series in zip(*kept))
 
 
+def report_paths(paths, horizon=12):
+    """Hold the evaluation sample fixed within each comparison."""
+    complete = [(m, p) for m, p in paths if len(p) > horizon]
+    recent = [p[0] for _, p in paths if len(p) <= horizon]
+    if recent:
+        print("Original gap on", len(recent), "excluded targets", round(mean(recent), 5))
+    for label, sample, limit in (("All", paths, 1), ("Common", complete, horizon)):
+        if not sample:
+            continue
+        print(label, len(sample), "targets", sample[0][0], "through", sample[-1][0])
+        print("Releases later / AR minus repeat / change / 95% interval for change")
+        for age in range(limit + 1):
+            gap = mean(p[age] for _, p in sample)
+            changes = [p[age] - p[0] for _, p in sample]
+            bounds = ()
+            if age and len(sample) >= 6:
+                bounds = block_interval(changes, 6, scale=1)
+            print(age, round(gap, 5), round(mean(changes), 5),
+                  *(round(b, 5) for b in bounds))
+
+
 def report_ranking(rows):
     print("Mean absolute error in percentage points", *MODELS)
     for i, label in enumerate(("As published", "Revised")):
