@@ -140,6 +140,14 @@ At a three-minute walk the delay cost one last bus on Tuesday and none on the ot
 
 Run `python service_days.py` for the [additional schedules](other_days.json). The [Toronto feed](https://open.toronto.ca/dataset/ttc-routes-and-schedules/) dated Dec 24 covers Dec 20, 2026 through Jan 2, 2027. I matched all 14 days to five distinct pairs of train and bus timetables, including an exact match to Tuesday. These are scheduled connections. Actual arrivals remain unknown. Verify with `python service_days.py schedule.zip` (SHA-256 `ea7dbd9ecb2ed7371cf11146c3cb24aae90654511036ca49ea43d8324e589adb`).
 
+## How full is the bus?
+
+With 35 people aboard, Tuesday’s five holds cost **1.77 passenger-minutes** between them. Three still save time individually. Keeping just those three saves 1.03 minutes versus leaving on time. At 40 aboard I’d skip all five.
+
+I kept the hold lists above and asked how many riders could be on each bus before the whole list stopped saving time. For the rule that counts later stops, that cutoff ranged from **33 riders on Dec 22 to 81 on Dec 31**. These are mathematical limits. I assumed the same load on every bus and room for both transfers.
+
+Run `python crowding.py` for both lists. The extra check uses the onboard count at departure and averages the gains and costs over both possible walks before deciding whether to cancel a hold. It assumes the same walk mix and boarding time even on busier trips. I don’t have observed loads to check that.
+
 ## Why not just move every bus back a minute?
 
 Say every train runs a minute late. I move the whole 45A schedule a minute later to match. That fixes all 37 missed connections from the three-minute walk example. I’d still hesitate.
