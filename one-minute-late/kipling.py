@@ -5,6 +5,7 @@ import sys
 import json
 from pathlib import Path
 from bisect import bisect_left
+from collections import defaultdict
 from datetime import datetime
 from io import TextIOWrapper
 from statistics import median
@@ -17,40 +18,53 @@ def seconds(clock):
 
 
 def timetable(z, day):
+    return timetables(z, [day])[day]
+
+
+def timetables(z, days):
+    """Read stop times once, then assemble each date from its active services."""
     def rows(name):
         with z.open(name + ".txt") as f:
             yield from csv.DictReader(TextIOWrapper(f, encoding="utf-8-sig"))
 
-    weekday = datetime.strptime(day, "%Y%m%d").strftime("%A").lower()
-    active = {r["service_id"] for r in rows("calendar")
-              if r["start_date"] <= day <= r["end_date"] and r[weekday] == "1"}
+    calendar = list(rows("calendar"))
+    active = {}
+    for day in days:
+        weekday = datetime.strptime(day, "%Y%m%d").strftime("%A").lower()
+        active[day] = {r["service_id"] for r in calendar
+                       if r["start_date"] <= day <= r["end_date"] and r[weekday] == "1"}
     for r in rows("calendar_dates"):
-        if r["date"] == day:
-            change = active.add if r["exception_type"] == "1" else active.discard
+        if r["date"] in active:
+            services = active[r["date"]]
+            change = services.add if r["exception_type"] == "1" else services.discard
             change(r["service_id"])
 
     stops = {r["stop_id"] for r in rows("stops")
              if r["stop_name"].split(" - ")[0] == "Kipling Station"}
-    trains, buses = set(), set()
+    trains, buses = {}, {}
     for r in rows("trips"):
-        if r["service_id"] not in active:
-            continue
         if r["route_id"] == "2" and r["trip_headsign"].endswith("Kipling Station"):
-            trains.add(r["trip_id"])
+            trains[r["trip_id"]] = r["service_id"]
         if r["route_id"] == "45" and "45A Kipling towards Steeles" in r["trip_headsign"]:
-            buses.add(r["trip_id"])
+            buses[r["trip_id"]] = r["service_id"]
 
-    arrivals, departures = [], []
+    arrivals, departures = defaultdict(list), defaultdict(list)
     for r in rows("stop_times"):
         if r["stop_id"] not in stops:
             continue
-        if r["trip_id"] in trains and r["drop_off_type"] != "1":
-            arrivals.append(seconds(r["arrival_time"]))
-        if r["trip_id"] in buses and r["pickup_type"] != "1":
-            departures.append(seconds(r["departure_time"]))
-    if not arrivals or not departures:
-        raise ValueError("Check the date, route names and stops against this feed")
-    return sorted(arrivals), sorted(departures)
+        trip = r["trip_id"]
+        if trip in trains and r["drop_off_type"] != "1":
+            arrivals[trains[trip]].append(seconds(r["arrival_time"]))
+        if trip in buses and r["pickup_type"] != "1":
+            departures[buses[trip]].append(seconds(r["departure_time"]))
+    result = {}
+    for day, services in active.items():
+        a = sorted(t for s in services for t in arrivals[s])
+        b = sorted(t for s in services for t in departures[s])
+        if not a or not b:
+            raise ValueError(f"Check the date, route names and stops for {day}")
+        result[day] = a, b
+    return result
 
 
 def penalty(arrival, departures, walk, delay):

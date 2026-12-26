@@ -122,6 +122,24 @@ Run `python walk_mix.py` for the pairwise comparisons. The cutoffs are rounded t
 
 These are passenger-minutes saved versus leaving on time, with the same 60/40 mix and the same buses held. Both deadlines and the boarding time are assumptions. Run `python boarding.py` to vary boarding time from zero to ten seconds.
 
+## Does Tuesday’s rule travel?
+
+Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.
+
+I kept Tuesday’s 15-second buffer, three seconds to board, a hard departure limit of 30 seconds and the 60/40 mix of 3:00 and 3:20 walks. Both columns count later stops when scoring. Each cell shows holds and passenger-minutes saved versus leaving on time across separate scenarios.
+
+| Service day | Decide at Kipling only | Include later stops |
+| --- | ---: | ---: |
+| Dec 22 (original) | 7 / −0.33 | 5 / +6.03 |
+| Dec 26 | 4 / +32.97 | 4 / +32.97 |
+| Dec 27 | 3 / +15.91 | 3 / +15.91 |
+| Dec 31 | 6 / +79.48 | 6 / +79.48 |
+| Jan 2 | 7 / +24.27 | 5 / +29.94 |
+
+At a three-minute walk the delay cost one last bus on Tuesday and none on the other schedules. On Dec 26 and 27, 17 trains each day already arrived too late for the last 45A. On Jan 2 one did. I left those out of the savings.
+
+Run `python service_days.py` for the [additional schedules](other_days.json). The [Toronto feed](https://open.toronto.ca/dataset/ttc-routes-and-schedules/) dated Dec 24 covers Dec 20, 2026 through Jan 2, 2027. I matched all 14 days to five distinct pairs of train and bus timetables, including an exact match to Tuesday. These are scheduled connections. Actual arrivals remain unknown. Verify with `python service_days.py schedule.zip` (SHA-256 `ea7dbd9ecb2ed7371cf11146c3cb24aae90654511036ca49ea43d8324e589adb`).
+
 ## Why not just move every bus back a minute?
 
 Say every train runs a minute late. I move the whole 45A schedule a minute later to match. That fixes all 37 missed connections from the three-minute walk example. I’d still hesitate.
