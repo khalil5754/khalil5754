@@ -21,35 +21,48 @@ def timetable(z, day):
     return timetables(z, [day])[day]
 
 
-def timetables(z, days):
-    """Read stop times once, then assemble each date from its active services."""
-    def rows(name):
-        with z.open(name + ".txt") as f:
-            yield from csv.DictReader(TextIOWrapper(f, encoding="utf-8-sig"))
+def rows(z, name):
+    with z.open(name + ".txt") as f:
+        yield from csv.DictReader(TextIOWrapper(f, encoding="utf-8-sig"))
 
-    calendar = list(rows("calendar"))
+
+def active_services(z, days):
+    calendar = list(rows(z, "calendar"))
     active = {}
     for day in days:
         weekday = datetime.strptime(day, "%Y%m%d").strftime("%A").lower()
         active[day] = {r["service_id"] for r in calendar
                        if r["start_date"] <= day <= r["end_date"] and r[weekday] == "1"}
-    for r in rows("calendar_dates"):
+    for r in rows(z, "calendar_dates"):
         if r["date"] in active:
             services = active[r["date"]]
             change = services.add if r["exception_type"] == "1" else services.discard
             change(r["service_id"])
+    return active
 
-    stops = {r["stop_id"] for r in rows("stops")
-             if r["stop_name"].split(" - ")[0] == "Kipling Station"}
+
+def station_stops(z):
+    return {r["stop_id"] for r in rows(z, "stops")
+            if r["stop_name"].split(" - ")[0] == "Kipling Station"}
+
+
+def northbound_45a(r):
+    return r["route_id"] == "45" and "45A Kipling towards Steeles" in r["trip_headsign"]
+
+
+def timetables(z, days):
+    """Read stop times once, then assemble each date from its active services."""
+    active = active_services(z, days)
+    stops = station_stops(z)
     trains, buses = {}, {}
-    for r in rows("trips"):
+    for r in rows(z, "trips"):
         if r["route_id"] == "2" and r["trip_headsign"].endswith("Kipling Station"):
             trains[r["trip_id"]] = r["service_id"]
-        if r["route_id"] == "45" and "45A Kipling towards Steeles" in r["trip_headsign"]:
+        if northbound_45a(r):
             buses[r["trip_id"]] = r["service_id"]
 
     arrivals, departures = defaultdict(list), defaultdict(list)
-    for r in rows("stop_times"):
+    for r in rows(z, "stop_times"):
         if r["stop_id"] not in stops:
             continue
         trip = r["trip_id"]

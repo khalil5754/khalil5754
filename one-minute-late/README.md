@@ -148,6 +148,14 @@ I kept the hold lists above and asked how many riders could be on each bus befor
 
 Run `python crowding.py` for both lists. The extra check uses the onboard count at departure and averages the gains and costs over both possible walks before deciding whether to cancel a hold. It assumes the same walk mix and boarding time even on busier trips. I don’t have observed loads to check that.
 
+### Do the gaps at Kipling last all the way up the route?
+
+On January 2 the 12:08 p.m. bus leaves ten minutes behind the previous 45A and twelve minutes ahead of the next one. A short hold evens out those gaps at Kipling. Farther north, the bus can already be closer to the one behind it.
+
+I checked the 23 holds selected by the rule that counts later stops across the five timetables. Using each stop’s own scheduled gaps changed the savings on just two buses. For the 12:08, the largest onboard count that still made waiting worthwhile fell from **53 to 44**. With 45 aboard, a projected gain of 2.74 passenger-minutes became a near tie (−0.02).
+
+Run `python stop_gaps.py schedule.zip` with the Dec 24 feed. I split five arrivals per minute evenly across 45 later stops and included any northbound 45A allowing pickup there, even if it skipped Kipling. I kept the same holds, walks and boarding times. The timetable gives me the gaps. I still have to assume how many people wait at each stop and how much of the hold reaches them.
+
 ## Why not just move every bus back a minute?
 
 Say every train runs a minute late. I move the whole 45A schedule a minute later to match. That fixes all 37 missed connections from the three-minute walk example. I’d still hesitate.

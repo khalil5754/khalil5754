@@ -21,15 +21,19 @@ class Impact(NamedTuple):
         return self.transfer_gain - self.later_cost - onboard * self.delay
 
 
-def expected(hold):
-    """Average over both possible walks before deciding whether to wait."""
+def expected(hold, later_gaps=None):
+    """Split five arrivals per minute evenly across the supplied stop intervals."""
     _, wait, before, after = hold
+    gaps = [(before, after)] if later_gaps is None else list(later_gaps)
+    if not gaps:
+        raise ValueError("Need at least one later stop")
+    rate = Fraction(5, len(gaps))
     gain = cost = elapsed = 0
     for error, probability in ((0, Fraction(3, 5)), (20, Fraction(2, 5))):
         delay, caught = departure(wait + error, boarding=3, deadline="finish")
         if caught:
             gain += probability * 2 * (after - delay)
-        cost += probability * extra_wait(before, after, delay, per_minute=Fraction(5))
+        cost += probability * sum(extra_wait(a, b, delay, rate) for a, b in gaps)
         elapsed += probability * delay
     return Impact(gain, cost, elapsed)
 
