@@ -45,6 +45,24 @@ def report_paths(paths, horizon=12):
                   *(round(b, 5) for b in bounds))
 
 
+def report_sources(rows):
+    """Describe the first revision and check the most influential refit."""
+    largest = max(rows, key=lambda r: abs(r[4]))
+    print("Largest absolute refit contribution", largest[0], round(largest[4], 5))
+    print("Targets / original gap / next gap / last input / refit (percentage points)")
+    for label, sample in (
+        ("All", rows),
+        ("Without " + largest[0], [r for r in rows if r[0] != largest[0]]),
+        ("Without 2020", [r for r in rows if not r[0].startswith("2020-")]),
+    ):
+        if sample:
+            print(label, len(sample), *(round(mean(col), 5) for col in list(zip(*sample))[1:]))
+    if len(rows) >= 6:
+        for name, index in (("Last input", 3), ("Refit", 4)):
+            bounds = block_interval([r[index] for r in rows], 6, scale=1)
+            print(name, "95% interval", *(round(x, 5) for x in bounds))
+
+
 def report_ranking(rows):
     print("Mean absolute error in percentage points", *MODELS)
     for i, label in enumerate(("As published", "Revised")):

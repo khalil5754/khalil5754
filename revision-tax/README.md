@@ -86,6 +86,17 @@ Only 130 targets had twelve later releases. On those same months, repeating last
 
 Across all 141 targets the first revision moved the gap by +0.01671 points. Its 95% six-month block bootstrap interval ran from −0.00765 to +0.05245. The script prints each release separately. These are retrospective comparisons, and the intervals apply to each step individually.
 
+## Why did one release matter?
+
+The last growth rate does two jobs. It helps fit the line, then I plug it into that line to forecast the next month. I changed those two things separately, in both orders, and averaged each step’s contribution to the change in the error gap. When I changed the input, I gave the same rate to the repeat rule.
+
+| Contribution to the first revision’s +0.01671 point shift | Average | 95% interval, six-month blocks |
+| --- | ---: | ---: |
+| Plug in the revised growth rate | +0.00454 | −0.00872 to +0.01809 |
+| Refit the line | +0.01217 | −0.00076 to +0.03755 |
+
+**April 2020 alone accounted for 90% of the net refit contribution.** I picked it after looking for the largest absolute refit effect. Leaving April out of scoring cut that average to +0.00119 points. The fitted model then beat repeating last month with either set of inputs.
+
 ## Reproduce it
 
 Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/36100491-eng.zip). Keep it compressed. The script reads the roughly 10 GB CSV in a single pass. Use Python 3.10+ with an English locale.

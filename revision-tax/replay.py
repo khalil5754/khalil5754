@@ -3,13 +3,14 @@
 import csv
 import sys
 from collections import defaultdict
+from dataclasses import dataclass
 from datetime import datetime
 from itertools import pairwise
 from statistics import mean, median
 from zipfile import ZipFile
 
 from direction import report_direction
-from ranking import report_paths, report_ranking
+from ranking import report_paths, report_ranking, report_sources
 
 
 def vintages(lines):
@@ -37,13 +38,47 @@ def growth(series, month):
     return 100 * (series[month] / series[previous] - 1)
 
 
-def forecasts(series, months):
-    """AR(1), persistence and median, all using the same historical cutoff."""
-    values = [growth(series, m) for m in months]
+@dataclass(frozen=True)
+class Line:
+    mx: float
+    my: float
+    slope: float
+
+    def predict(self, last):
+        return self.my + self.slope * (last - self.mx)
+
+
+def fit(values):
     x, y = values[:-1], values[1:]
     mx, my = mean(x), mean(y)
     slope = sum((a-mx)*(b-my) for a, b in zip(x, y)) / sum((a-mx)**2 for a in x)
-    return my + slope * (values[-1] - mx), values[-1], median(values)
+    return Line(mx, my, slope)
+
+
+def forecasts(series, months):
+    """AR(1), persistence and median, all using the same historical cutoff."""
+    values = [growth(series, m) for m in months]
+    return fit(values).predict(values[-1]), values[-1], median(values)
+
+
+def first_revision_sources(data, rows):
+    """Cross the fitted line and its last input at the first revision only."""
+    following = dict(pairwise(sorted(data)))
+    for issued, target, actual, *_ in rows:
+        months = sorted(data[issued])[-61:]
+        old = [growth(data[issued], m) for m in months]
+        new = [growth(data[following[issued]], m) for m in months]
+        before, after = fit(old), fit(new)
+
+        def gap(line, last):
+            return abs(line.predict(last) - actual) - abs(last - actual)
+
+        start, end = gap(before, old[-1]), gap(after, new[-1])
+        last_only, fit_only = gap(before, new[-1]), gap(after, old[-1])
+        # Average the two update orders so the interaction is split equally.
+        last_change = ((last_only - start) + (end - fit_only)) / 2
+        fit_change = ((fit_only - start) + (end - last_only)) / 2
+        yield target, start, end, last_change, fit_change
 
 
 def replay(data):
@@ -100,3 +135,4 @@ if __name__ == "__main__":
     report_direction(rows)
     report_ranking(rows)
     report_paths(list(revision_paths(data, rows)))
+    report_sources(list(first_revision_sources(data, rows)))
