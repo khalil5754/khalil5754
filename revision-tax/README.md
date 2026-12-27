@@ -97,12 +97,27 @@ The last growth rate does two jobs. It helps fit the line, then I plug it into t
 
 **April 2020 alone accounted for 90% of the net refit contribution.** I picked it after looking for the largest absolute refit effect. Leaving April out of scoring cut that average to +0.00119 points. The fitted model then beat repeating last month with either set of inputs.
 
+## Would a more stable forecast be more accurate?
+
+In April 2020, the least-squares forecast moved 1.53 percentage points when I updated the inputs by one release. A Theil–Sen fit moved just 0.15 points. Its original forecast was **farther** from April’s first estimate, missing by 11.13 points against 10.37.
+
+I used the same 60 pairs for both fits. For Theil–Sen I took the median slope between pairs of points with different horizontal coordinates, then the median of the resulting intercepts. I compared how far each forecast moved in either direction and how far the original forecast missed by.
+
+| Theil–Sen minus least squares, in percentage points | Mean absolute forecast movement | Mean absolute error at issue |
+| --- | ---: | ---: |
+| All 141 months | −0.00628 | −0.09689 |
+| Leave April 2020 out of scoring | +0.00350 | −0.10303 |
+| Leave May 2020 out of scoring | −0.00712 | +0.01228 |
+
+The apparent stability advantage disappears without April. The accuracy advantage disappears without May. I chose those checks after seeing the 2020 results. Paired six-month block bootstrap intervals for the full sample include zero for both movement (−0.02596 to +0.00453) and error (−0.30568 to +0.01229).
+
 ## Reproduce it
 
 Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/36100491-eng.zip). Keep it compressed. The script reads the roughly 10 GB CSV in a single pass. Use Python 3.10+ with an English locale.
 
 ```
 python replay.py 36100491-eng.zip
+python robust.py 36100491-eng.zip
 python -m unittest
 ```
 

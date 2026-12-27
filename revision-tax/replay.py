@@ -61,13 +61,19 @@ def forecasts(series, months):
     return fit(values).predict(values[-1]), values[-1], median(values)
 
 
-def first_revision_sources(data, rows):
-    """Cross the fitted line and its last input at the first revision only."""
+def first_revision_inputs(data, rows):
+    """Read the same 61 months twice, excluding the target from both fits."""
     following = dict(pairwise(sorted(data)))
     for issued, target, actual, *_ in rows:
         months = sorted(data[issued])[-61:]
         old = [growth(data[issued], m) for m in months]
         new = [growth(data[following[issued]], m) for m in months]
+        yield target, actual, old, new
+
+
+def first_revision_sources(data, rows):
+    """Cross the fitted line and its last input at the first revision only."""
+    for target, actual, old, new in first_revision_inputs(data, rows):
         before, after = fit(old), fit(new)
 
         def gap(line, last):
