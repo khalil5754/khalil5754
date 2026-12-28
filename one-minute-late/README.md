@@ -130,7 +130,15 @@ The six calls in the game are handpicked. I also tried all 53 connections across
 
 Giving riders until second 27 saved 120.46 passenger-minutes versus leaving on time. Leaving if nobody showed up by the first predicted arrival saved **179.64**. Choosing the best of those two deadlines or leaving on time for each case saved 262.40. Run `python dispatch.py` to reproduce the totals and the game scores.
 
-That early exit works because I allowed only two walking times. If the first one passes, I know exactly when the pair will appear. A real driver wouldn’t have that luxury.
+**One second of uncertainty reverses that result.** I let each walk finish a second early, exactly on time or a second late, with equal chances. The average walk stayed the same. A driver who leaves at the first predicted arrival now misses a third of the faster pairs.
+
+| Timing error | First predicted arrival | Wait up to 27 s | Game choices | Game choices with 2 s grace |
+| --- | ---: | ---: | ---: | ---: |
+| None | +179.64 | +120.46 | +262.40 | +250.82 |
+| ±1 s | −9.08 | +104.84 | +161.56 | +242.89 |
+| ±2 s | −43.16 | +98.06 | +143.34 | +241.38 |
+
+These are expected passenger-minutes saved across the same 53 cases. I fixed the game’s best choices before adding any timing error. The grace period extends the 26 short waits by two seconds. The other 12 holds and 15 decisions to leave stay put. The last row gives each whole second from −2 to +2 equal weight. These are assumed walks. The sharp reversal comes from setting a deadline exactly where so many riders arrive.
 
 ## Does Tuesday’s rule travel?
 

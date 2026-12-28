@@ -4,7 +4,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from crowding import expected
-from dispatch import decisions, rounds, value
+from dispatch import deadlines, decisions, rounds, sensitivity, value
 
 
 class DispatchTest(unittest.TestCase):
@@ -36,3 +36,32 @@ class DispatchTest(unittest.TestCase):
         self.assertLess(eight[-1], eight[-2])
         with self.assertRaises(ValueError):
             value((600, 8, 600, 600), 28)
+
+    def test_one_second_spread_keeps_the_deadline_inclusive(self):
+        # Two of the three fast arrivals board. All three slow ones miss.
+        hold = (600, 7, 600, 600)
+        def caught(d):
+            return 2 * (600 - d) - 30 * d - Fraction(d*d, 12)
+
+        miss = -30 * 7 - Fraction(49, 12)
+        self.assertEqual(value(hold, 7, 1), (caught(9) + caught(10) + 3 * miss) / 5)
+        self.assertEqual(value(hold, 0, 2), 0)
+        for spread in (-1, 0.5, 7):
+            with self.assertRaises(ValueError):
+                value(hold, 7, spread)
+
+    def test_grace_changes_only_short_holds_and_never_exceeds_the_cap(self):
+        hold = (600, 26, 600, 600)
+        self.assertEqual(deadlines(hold, [0, 0, -1]), (26, 27, 0, 0))
+        self.assertEqual(deadlines(hold, [0, 1, 1]), (26, 27, 26, 27))
+        self.assertEqual(deadlines(hold, [0, 1, 2]), (26, 27, 27, 27))
+
+    def test_compare_same_cases_without_reselecting_for_each_spread(self):
+        cases = list(decisions())
+        results = dict(sensitivity(iter(cases)))
+        self.assertEqual(results[0][2], sum(max(scores) for _, _, scores in cases))
+        self.assertGreater(results[0][0], results[0][1])
+        self.assertLess(results[1][0], 0)
+        self.assertGreater(results[1][1], 0)
+        self.assertLess(results[0][3], results[0][2])
+        self.assertGreater(results[2][3], results[2][2])
