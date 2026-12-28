@@ -183,6 +183,17 @@ Both columns changed sign in all 1,024 comparisons, even after swapping which ol
 
 I averaged across subsets within each month before resampling six-month blocks 50,000 times. The 5% Bonferroni adjustment covers 12 contrasts across both assignments, including the differences between effects. It doesn’t cover the earlier search that suggested this comparison.
 
+**Does the reversal survive a different fit?** I repeated the same swaps with Theil–Sen. Adding June → July increased forecast movement by 0.00135 points without April → May and 0.00143 with it. Movement increased in every subset under both assignments of the older pairs. Neither change in first-release error was distinguishable from zero.
+
+I compared the two models directly. Each interaction below is the effect of adding June → July with April → May present minus its effect with April → May absent.
+
+| Interaction in percentage points | Least squares | Theil–Sen | Theil–Sen minus least squares (adjusted interval) |
+| --- | ---: | ---: | ---: |
+| Forecast movement | +0.01403 | +0.00008 | −0.01395 (−0.02120 to −0.00969) |
+| First-release absolute error | +0.04348 | −0.00030 | −0.04378 (−0.07036 to −0.02423) |
+
+The reversal depends on how I fit the line. This comparison alone can’t tell me which model forecasts better overall. I paired the models by month and subset before the same block bootstrap, adjusting across 16 contrasts including both assignments. The table shows the first assignment.
+
 ## Reproduce it
 
 Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/36100491-eng.zip). Keep it compressed. The script reads the roughly 10 GB CSV in a single pass. Use Python 3.10+ with an English locale.
@@ -194,6 +205,7 @@ python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip
 python restore.py 36100491-eng.zip
 python interaction.py 36100491-eng.zip
+python median_swaps.py 36100491-eng.zip
 python -m unittest
 ```
 

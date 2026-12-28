@@ -41,12 +41,12 @@ def changes(cells):
     return absent, present, [b - a for a, b in zip(absent, present, strict=True)]
 
 
-def compare(data, rows, reverse=False):
+def compare(data, rows, reverse=False, *, predict=subset_forecasts):
     for target, actual, history, old, revised in vintage_inputs(data, rows):
         cells, others = design(history, reverse)
         movement, error = {}, {}
         for key, base in cells.items():
-            before, after = [subset_forecasts(r, r[history[-1]], base, others)
+            before, after = [predict(r, r[history[-1]], base, others)
                              for r in (old, revised)]
             movement[key] = [abs(b - a) for a, b in zip(before, after, strict=True)]
             # Only the forecast made before the release can earn an accuracy score.
