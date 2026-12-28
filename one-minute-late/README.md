@@ -154,6 +154,14 @@ I let the walk take any whole number of seconds from 3:00 to 3:20, keeping the m
 
 Run `python walk_bounds.py` to check every deadline from 0 to 27 seconds. The same savings were possible with just the game’s three options. The worst mix can always be found by checking one or two walk times because expected savings are linear in the probabilities and only their sum and mean are fixed. The bounds depend on the assumed range, loads and bus gaps. They describe averages across scenarios, not a promise to each rider.
 
+## What if the slow walks happen on the buses I hold?
+
+Keep the same 60/40 split across all 53 cases, giving each case equal weight. I can give all 19 holds a 3:20 walk and still have some slow walks left for the other 34 buses. The same deadlines now **lose 23.48 passenger-minutes**. The average walk is still 3:08.
+
+How extreme is that? Even assigning slow walks first where they do the most damage, **85.66%** of walks on the 19 holds have to be slow to erase the gain. That’s a break-even point in the model. I don’t have walk times by departure to say how close Kipling gets.
+
+I reran the choice using only the 3:00–3:20 range. For each bus I picked the deadline that did best on its worst walk. That cuts the list to 11 holds and the original saving from 189.33 to 155.44 minutes. Even giving each bus its worst walk still saves **67.22 passenger-minutes**. Run `python walk_bounds.py` to reproduce both tests.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.

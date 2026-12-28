@@ -25,11 +25,47 @@ def policies(cases):
         # Commit to a single deadline for both riders before their walk is known.
         floors = [worst(curve)[0] for curve in curves]
         safe = floors.index(max(floors))  # Prefer the shortest wait on a tie.
+        range_only = max(range(len(curves)), key=lambda d: min(curves[d]))
         early, full, game, grace = deadlines(hold, scores)
         restricted = max((0, early, full), key=floors.__getitem__)
         yield key, {name: (d, curves[d], floors[d])
                     for name, d in (("Game", game), ("Grace", grace),
-                                    ("Restricted", restricted), ("Maximin", safe))}
+                                    ("Restricted", restricted), ("Maximin", safe),
+                                    ("Range only", range_only))}
+
+
+def pooled_stress(choices, slow_share=Fraction(2, 5)):
+    """Lowest total saving and minimum slow share among holds to erase the gain.
+
+    Keep the two walk times and their pooled frequencies fixed. Each case has
+    equal weight. A fractional allocation is a probability within that case.
+    """
+    held = [curve for deadline, curve, _ in choices if deadline]
+    if not 0 <= slow_share <= 1:
+        raise ValueError("Slow share must be a probability")
+    slow = Fraction(slow_share) * len(choices)
+    # Departures on time score zero at either speed. They can absorb at most
+    # one unit of slow probability each, which may force some onto holds.
+    least = max(0, slow - (len(choices) - len(held)))
+    most = min(len(held), slow)
+    saving = sum(curve[0] for curve in held)
+    # For any fixed mass on holds, swapping slow probability toward a
+    # larger loss can only lower the score. Interpolate the last swap.
+    losses = sorted((curve[0] - curve[-1] for curve in held), reverse=True)
+    saving -= sum(min(1, least - i) * loss for i, loss in enumerate(losses) if i < least)
+    minimum = saving
+    crossing = least if saving <= 0 else None
+    for i, loss in enumerate(losses):
+        if i >= most or loss <= 0:
+            break
+        start, end = max(i, least), min(i + 1, most)
+        if start >= end:
+            continue
+        minimum = saving - (end - start) * loss
+        if crossing is None and minimum <= 0:
+            crossing = start + Fraction(saving, loss)
+        saving = minimum
+    return minimum, Fraction(crossing, len(held)) if held and crossing is not None else None
 
 
 def summary(rows, name):
@@ -50,3 +86,9 @@ if __name__ == "__main__":
     for name in ("Game", "Grace", "Restricted", "Maximin"):
         count, original, common, separate, a, b = summary(rows, name)
         print(name, count, *(round(float(v / 60), 2) for v in (original, common, separate)), a, b)
+    print("Rule / holds / original / worst pooled 60-40 / slow share on holds to break even")
+    for name in ("Maximin", "Range only"):
+        count, original, *_ = summary(rows, name)
+        minimum, crossing = pooled_stress([p[name] for _, p in rows])
+        print(name, count, round(float(original / 60), 2), round(float(minimum / 60), 2),
+              "never" if crossing is None else f"{float(crossing):.2%}")
