@@ -171,6 +171,18 @@ Adding April → May reduced average forecast movement in **all 2,048 comparison
 
 The 12 order averages (Shapley values) sum to −0.05340 percentage points, the change from the isolated pair to the full fit before rounding. The ranges show how much the choice of other pairs matters. All subsets reuse the same 68 forecast dates. Resampling those dates gave an interval of −0.07337 to −0.03523 points for April → May (50,000 six-month block draws, 5% Bonferroni adjustment across 12 contributions). This is exploratory. I picked March → April after seeing the earlier results.
 
+**Why did June → July split exactly in half?** It depended on whether April → May was already in the fit. I gave each pair its own older observation to replace, kept March → April and tried all 1,024 subsets of the remaining ten pairs. I scored accuracy against the first release using the forecast made before it came out.
+
+| Change from adding June → July, percentage points | Mean absolute movement | Mean absolute error (adjusted interval) |
+| --- | ---: | ---: |
+| Without April → May | −0.01250 | −0.04167 (−0.06755 to −0.02147) |
+| With April → May | +0.00153 | +0.00181 (−0.00251 to +0.00480) |
+| Difference between the two effects | +0.01403 | +0.04348 (+0.02439 to +0.06907) |
+
+Both columns changed sign in all 1,024 comparisons, even after swapping which older observations the two pairs replaced. But those are the same 68 months each time. The accuracy gain disappears with April → May in the fit. The evidence for an actual penalty is weak.
+
+I averaged across subsets within each month before resampling six-month blocks 50,000 times. The 5% Bonferroni adjustment covers 12 contrasts across both assignments, including the differences between effects. It doesn’t cover the earlier search that suggested this comparison.
+
 ## Reproduce it
 
 Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/36100491-eng.zip). Keep it compressed. The script reads the roughly 10 GB CSV in a single pass. Use Python 3.10+ with an English locale.
@@ -181,6 +193,7 @@ python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip
 python restore.py 36100491-eng.zip
+python interaction.py 36100491-eng.zip
 python -m unittest
 ```
 
