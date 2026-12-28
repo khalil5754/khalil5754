@@ -32,12 +32,12 @@ def score(model, old, new, actual):
     return Scores(abs(revised - original), abs(original - actual))
 
 
-def compare(data, rows):
-    for month, actual, old, new in first_revision_inputs(data, rows):
+def compare(data, rows, pairs=60):
+    for month, actual, old, new in first_revision_inputs(data, rows, pairs):
         yield month, score(fit, old, new, actual), score(theil_sen, old, new, actual)
 
 
-def report(results):
+def report(results, comparisons=1):
     print("Mean absolute forecast movement and original error (percentage points)")
     print("Least squares / Theil-Sen / difference (Theil-Sen minus LS)")
     for omit in (None, "2020-04", "2020-05", "2020"):
@@ -53,12 +53,26 @@ def report(results):
             if not omit and len(sample) >= 6:
                 bounds = block_interval(changes, 6, scale=1)
                 print("Paired 95% interval", *(round(x, 5) for x in bounds))
+                if comparisons > 1:
+                    adjusted = block_interval(changes, 6, scale=1, comparisons=comparisons)
+                    print("Bonferroni across", comparisons, "comparisons",
+                          *(round(x, 5) for x in adjusted))
     for month, a, b in results:
         if month in ("2020-04", "2020-05"):
             print(month, "movement", a.movement, b.movement, "error", a.error, b.error)
 
 
+def report_windows(data, rows, windows=(36, 60, 120)):
+    """Reuse every first release. Never drop early targets for longer fits."""
+    targets = list(rows)
+    comparisons = len(windows) * len(Scores._fields)
+    for pairs in windows:
+        results = list(compare(data, targets, pairs))
+        print("Monthly lag pairs", pairs)
+        report(results, comparisons)
+
+
 if __name__ == "__main__":
     with ZipFile(sys.argv[1]) as z, z.open("36100491.csv") as f:
         data = vintages(f)
-    report(list(compare(data, replay(data))))
+    report_windows(data, replay(data))

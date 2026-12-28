@@ -109,7 +109,11 @@ I used the same 60 pairs for both fits. For Theil–Sen I took the median slope 
 | Leave April 2020 out of scoring | +0.00350 | −0.10303 |
 | Leave May 2020 out of scoring | −0.00712 | +0.01228 |
 
-The apparent stability advantage disappears without April. The accuracy advantage disappears without May. I chose those checks after seeing the 2020 results. Paired six-month block bootstrap intervals for the full sample include zero for both movement (−0.02596 to +0.00453) and error (−0.30568 to +0.01229).
+With five years of training pairs, the apparent stability advantage disappears without April. The accuracy advantage disappears without May. I chose those checks after seeing the 2020 results. Paired six-month block bootstrap intervals for the full sample include zero for both movement (−0.02596 to +0.00453) and error (−0.30568 to +0.01229).
+
+**Does the length of the training window matter?** I tried 36, 60 and 120 monthly pairs on the same 141 targets. Leave April 2020 out of scoring and Theil–Sen forecasts moved more than least squares with three or five years of history. With ten years they still moved 0.00332 percentage points less on average.
+
+With all months included, the ten-year forecasts moved 0.01531 points for Theil–Sen and 0.02239 for least squares. The difference was small but its bootstrap interval stayed below zero (−0.02126 to −0.00085) after a Bonferroni adjustment across three windows and two measures. All three adjusted intervals for accuracy included zero. This was an exploratory check on the same data.
 
 ## Reproduce it
 

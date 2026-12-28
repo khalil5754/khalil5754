@@ -2,11 +2,41 @@ import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 
-from replay import Line, replay
-from robust import Scores, compare, report, score, theil_sen
+from direction import block_interval
+from replay import Line, first_revision_inputs, replay
+from robust import Scores, compare, report, report_windows, score, theil_sen
 
 
 class RobustForecastTest(unittest.TestCase):
+    def test_windows_share_targets_and_end_at_the_original_cutoff(self):
+        months = [f"{2000+i//12}-{i%12+1:02d}" for i in range(128)]
+        data = {i: {m: 100+j for j, m in enumerate(months[:122+i])} for i in range(7)}
+        rows = list(replay(data))
+        data[1][months[121]] = 211
+        data[1][months[122]] = 999
+        for size in (36, 60, 120):
+            month, actual, old, new = next(first_revision_inputs(data, rows, size))
+            self.assertEqual((month, actual), rows[0][1:3])
+            self.assertEqual(len(old), size + 1)
+            self.assertAlmostEqual(old[0], 100 / (220 - size))
+            self.assertEqual(old[:-1], new[:-1])
+            self.assertAlmostEqual(new[-1], -900 / 220)
+        with self.assertRaises(ValueError):
+            next(first_revision_inputs(data, rows, 121))
+        with redirect_stdout(StringIO()) as output:
+            report_windows(data, iter(rows))
+        self.assertEqual(output.getvalue().count("All 6\n"), 3)
+        self.assertEqual(output.getvalue().count("Bonferroni across 6 comparisons"), 6)
+
+    def test_adjusted_intervals_use_wider_tails_on_the_same_draws(self):
+        values = list(range(20))
+        low, high = block_interval(values, 3, draws=1000)
+        lower, upper = block_interval(values, 3, draws=1000, comparisons=6)
+        self.assertLess(lower, low)
+        self.assertGreater(upper, high)
+        with self.assertRaises(ValueError):
+            block_interval(values, 3, comparisons=0)
+
     def test_one_extreme_response_leaves_six_of_ten_slopes_intact(self):
         line = theil_sen([1, 3, 7, 15, 31, 999])
         self.assertEqual(line, Line(0, 1, 2))
