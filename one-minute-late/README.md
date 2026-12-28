@@ -2,6 +2,8 @@
 
 [Schedule snapshot](20261222.json) · [Run locally](#try-it) · [Limits](#what-about-actual-delays)
 
+**[Hold or go?](dispatch.html)** Download the HTML file and open it in a browser. You get six calls at Kipling. Decide when to close the doors before you know how fast two people can walk.
+
 I tested a one-minute subway delay against 376 scheduled westbound arrivals at Kipling Station. With a three-minute walk, 36 arrivals required a later 45A bus and one missed the last bus.
 
 For example, the 6:12:35 a.m. arrival leaves 25 seconds to spare before the 6:16 bus. A minute late, I reach the stop at 6:16:35. The next bus leaves at 6:26.
@@ -121,6 +123,14 @@ Run `python walk_mix.py` for the pairwise comparisons. The cutoffs are rounded t
 | Start boarding by 30 s | 3:21 | −5.90 | +2.35 |
 
 These are passenger-minutes saved versus leaving on time, with the same 60/40 mix and the same buses held. Both deadlines and the boarding time are assumptions. Run `python boarding.py` to vary boarding time from zero to ten seconds.
+
+## When should I give up waiting?
+
+The six calls in the game are handpicked. I also tried all 53 connections across the five schedules below with both neighbouring buses and enough time for the faster pair to board. Each is a separate one-minute subway delay. I used the same 60/40 walk mix, 30 aboard, three seconds to board and five arrivals per minute at later stops with Kipling’s gaps.
+
+Giving riders until second 27 saved 120.46 passenger-minutes versus leaving on time. Leaving if nobody showed up by the first predicted arrival saved **179.64**. Choosing the best of those two deadlines or leaving on time for each case saved 262.40. Run `python dispatch.py` to reproduce the totals and the game scores.
+
+That early exit works because I allowed only two walking times. If the first one passes, I know exactly when the pair will appear. A real driver wouldn’t have that luxury.
 
 ## Does Tuesday’s rule travel?
 

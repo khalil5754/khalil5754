@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold or go? · One Minute Late</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e32;--paper:#fcf8ec;--gold:#ffbd49;--green:#10644e}
+body{margin:0;background:#e6e8dc;color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+main{max-width:930px;margin:auto;padding:24px 20px 48px}
+header,.strip,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,.strip,small,.label{font:700 13px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+header{margin-bottom:16px}
+header b{display:inline-block;padding:4px 9px;background:var(--ink);color:white;border-radius:5px;margin-right:6px}
+article{background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #15323314}
+.scene{background:#102e32;color:var(--paper);position:relative;isolation:isolate}
+svg{display:block;width:100%}
+h1{font-size:clamp(40px,7vw,72px);line-height:1;letter-spacing:-.06em;margin:0 0 12px}
+.title{position:absolute;left:5%;top:16%}
+.title small{color:var(--gold)}
+.strip{background:#102e32;color:var(--paper);padding:13px 5%}
+#total{color:var(--gold)}
+section{padding:22px 5% 26px}
+.row{flex-wrap:wrap}
+h2{margin:0;font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;line-height:1.2}
+p{margin:12px 0}
+.stats,.options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats{margin:18px 0;border-block:1px solid #c9cfc0;padding:12px 0}
+.stats b{font-size:23px;display:block;font-variant-numeric:tabular-nums}
+.label,small{color:#42605d}
+button{font:inherit;font-weight:700;background:var(--ink);border:2px solid var(--ink);border-radius:10px;color:white;padding:13px;text-align:left;cursor:pointer}
+button span{display:block;font-weight:400;font-size:14px;color:#e2eae2}
+button:hover,button:focus-visible,#next{background:var(--gold);color:var(--ink)}
+button:is(:hover,:focus-visible) span{color:var(--ink)}
+button:focus-visible,summary:focus-visible{outline:3px solid #b24327;outline-offset:3px}
+button:disabled{cursor:default;color:var(--ink);background:transparent;border-color:#c9cfc0}
+button:disabled span{color:inherit}
+button.best:disabled{color:white;background:var(--green);border-color:var(--green)}
+button.chosen:disabled{outline:2px solid var(--ink);outline-offset:2px}
+#next{padding:10px 24px;margin-top:6px}
+#next:hover{background:#ffd381}
+#feedback{margin-top:20px}
+details{font-size:15px;padding:16px 5%;border-top:1px solid #d2d6c8}
+summary{cursor:pointer;font-weight:650}
+footer{font-size:13px;margin-top:14px;color:#46605b}
+@media(max-width:620px){
+ main{padding:14px 10px}header,.strip,small,.label{font-size:11px}
+ .scene{padding-top:76px}.title{top:15px}.title h1{margin-bottom:3px}
+ .scene svg{width:145%;margin-left:-45%}
+ .stats{gap:4px}.stats b{font-size:18px}
+ .options{grid-template-columns:1fr;gap:9px}
+ button{padding:10px 12px}button span{float:right;margin-top:3px}
+ section{padding-block:17px}body{font-size:16px}
+}
+</style>
+<main>
+  <header><span><b>45A</b> Kipling Station</span><span>One Minute Late</span></header>
+  <article>
+    <div class="scene">
+      <div class="title"><h1>Hold or go?</h1><small>Northbound · Steeles</small></div>
+      <svg viewBox="0 0 900 210" aria-hidden="true">
+        <defs>
+          <linearGradient id="dusk" x2="0" y2="1">
+            <stop stop-color="#102e32"/><stop offset="1" stop-color="#418077"/>
+          </linearGradient>
+          <pattern id="lights" width="25" height="20" patternUnits="userSpaceOnUse">
+            <path fill="#f8be57" d="M5 5h6v4H5zM16 14h4v3h-4z"/>
+          </pattern>
+          <g id="wheel"><circle r="20" fill="#0b2228"/><circle r="11" fill="#b7c5b8"/><circle r="6" fill="#32494c"/></g>
+        </defs>
+        <rect width="900" height="210" fill="url(#dusk)"/>
+        <circle cx="728" cy="76" r="54" fill="#ffca67"/>
+        <path fill="#184449" d="M0 163h193v-26h47v13h49v-27h70v16h44V98h46v18h33V69h43v23h65V45h45v42h24v37h119V63h55V38h32v44h35v104H0Z"/>
+        <path fill="url(#lights)" opacity=".7" d="M410 105h32v44h-32zM490 79h30v45h-30zM600 49h28v25h-28zM842 43h22v116h-22z"/>
+        <path fill="#0f2b31" d="M0 171h139v-20h75v19h136v-15h90v17h460v38H0Z"/>
+        <path stroke="#91b0a4" stroke-width="3" d="M0 181H900"/>
+        <path stroke="#ffcf79" stroke-width="3" stroke-dasharray="65 47" d="M0 201H900"/>
+        <g transform="translate(505 80)">
+          <path fill="#c8cdc1" d="M23 0v-8h98v8h36v-5h77v5z"/>
+          <path fill="#fcf3d7" d="M0 12Q0 0 14 0h270q17 0 20 13l9 47v32H0Z"/>
+          <path fill="#ee6549" d="M0 53h312v30H0z"/>
+          <path fill="#10282e" d="M0 8h302l9 42H0z"/>
+          <path fill="#467677" d="M10 13h45v29H10zM61 13h46v29H61zM158 13h40v29h-40zM204 13h36v29h-36zM293 14h6l6 28h-12z"/>
+          <path fill="#10282e" d="M113 13h39v79h-39zM246 12h42v80h-42z"/>
+          <path stroke="#88aba0" stroke-width="3" d="M132 13v75M267 13v75"/>
+          <path stroke="#ffbf4a" stroke-width="3" d="M120 27v42m23-42v42m111-42v42m26-42v42"/>
+          <text x="15" y="34" fill="#ffcf79" font-family="monospace" font-size="19" font-weight="bold">45A</text>
+          <path fill="#fff2b7" d="M297 61h16v9h-16zM0 56h7v13H0z"/>
+          <use href="#wheel" x="58" y="88"/><use href="#wheel" x="208" y="88"/>
+        </g>
+        <path stroke="#dce1cd" stroke-width="4" d="M471 95v86"/>
+        <circle cx="471" cy="89" r="16" fill="#f36b4b" stroke="#fff4d5" stroke-width="4"/>
+        <path stroke="#fff4d5" stroke-width="4" d="M462 89h18"/>
+      </svg>
+    </div>
+    <div class="strip"><span id="step"></span><span id="total"></span></div>
+    <section>
+      <h2 id="heading" tabindex="-1"></h2>
+      <div id="play">
+        <p>Two people are running from the subway. You have 30 riders aboard. Leave now or give the pair a chance?</p>
+        <div class="stats">
+          <div><small>Previous bus</small><b id="before"></b></div>
+          <div><small>Next bus</small><b id="after"></b></div>
+          <div><small>Must leave</small><b>By 30 s</b></div>
+        </div>
+        <p id="arrival"></p>
+        <div class="options" id="options"></div>
+      </div>
+      <div id="feedback" aria-live="polite"></div>
+      <button id="next" hidden>Next call →</button>
+    </section>
+    <details><summary>How the score works</summary>
+      <p>Maximize expected passenger-minutes saved compared with leaving on time. Each call is separate. Both riders arrive together and take three seconds to board. They can start exactly at the deadline. Leave as soon as they board, or when the deadline passes without them.</p>
+      <p>Each rider who connects saves the time until the next bus, less your delay. The 30 aboard each lose the delay. Five people per minute arrive across later stops. I assume the same gaps there as at Kipling and no recovery. Evening out the gaps can save them time.</p>
+      <p>For a delay of d seconds, the extra wait downstream in passenger-seconds is 5 × d × (previous gap − next gap + d) / 60. Each score averages both walks, then rounds to hundredths. The total adds the displayed scores.</p>
+    </details>
+  </article>
+  <footer>Six selected departures from Toronto’s December 2026 TTC schedule feed. Walk times, probabilities and loads are assumptions. No observed trips. Contains information licensed under the Open Government Licence – Toronto.</footer>
+</main>
+<script id="cases" type="application/json">
+[["20261226",33780,7,600,600,0.0,7.29,9.82],["20261227",33180,8,600,600,0.0,6.74,2.57],
+ ["20261222",32160,23,600,600,0.0,-1.78,-2.69],["20261226",26760,19,1200,1200,0.0,12.56,10.75],
+ ["20270102",54660,5,600,540,0.0,6.61,7.64],["20270102",74760,15,540,300,0.0,-8.76,-13.04]]
+</script>
+<script>
+const el = id => document.getElementById(id);
+const cases = JSON.parse(el("cases").textContent);
+const lessons = [
+  "The slower pair gets there at second 27. They finish boarding exactly at 30.",
+  "One second changes the call. At second 28 the slower pair cannot board in time. If nobody shows at eight seconds, leave.",
+  "Even the faster pair needs 26 seconds including boarding. The 30 people aboard pay for every second.",
+  "The next bus is 20 minutes away. That makes a 19-second wait worthwhile, but the slower pair has no chance.",
+  "Both walks fit. Even with just nine minutes to the next bus, waiting for the slower pair pays off on average.",
+  "The next bus comes in five minutes. Holding also stretches an already longer gap behind the previous bus."
+];
+const fmt = n => (n > 0 ? "+" : "") + n.toFixed(2);
+const ceiling = cases.reduce((sum, row) => sum + Math.max(...row.slice(5)), 0);
+let index = 0, total = 0, hits = 0;
+function update() {
+  el("total").textContent = fmt(total) + " passenger-min";
+}
+function show() {
+  const [day, bus, wait, before, after, ...scores] = cases[index];
+  const time = [Math.floor(bus / 3600), bus / 60 % 60].map(x => String(x).padStart(2, "0"));
+  el("step").textContent = "Call " + (index + 1) + " / " + cases.length;
+  el("heading").textContent = (day.startsWith("2026") ? "Dec " : "Jan ") +
+    Number(day.slice(-2)) + "  ·  " + time.join(":") + " departure";
+  el("before").textContent = before / 60 + " min ago";
+  el("after").textContent = "In " + after / 60 + " min";
+  el("arrival").innerHTML = "They reach the doors in <b>" + wait + " seconds (60%)</b> or <b>" +
+    (wait + 20) + " seconds (40%)</b>. Boarding takes three more seconds. How long will you wait?";
+  el("options").replaceChildren();
+  const names = ["Go now", "Wait " + wait + " s", "Wait up to 27 s"];
+  const notes = ["Leave on time", "First chance only", "Use the full limit"];
+  names.forEach((name, i) => {
+    const button = document.createElement("button");
+    button.innerHTML = name + "<span>" + notes[i] + "</span>";
+    button.onclick = () => reveal(i, scores, names);
+    el("options").append(button);
+  });
+  update();
+}
+function reveal(choice, scores, names) {
+  const best = Math.max(...scores);
+  const right = scores[choice] === best;
+  total += scores[choice];
+  if (right) hits++;
+  update();
+  Array.from(el("options").children).forEach((button, i) => {
+    button.disabled = true;
+    button.classList.toggle("best", scores[i] === best);
+    button.classList.toggle("chosen", i === choice);
+    button.querySelector("span").textContent = (choice === i ? "You · " : "") + fmt(scores[i]) + " min";
+  });
+  el("feedback").innerHTML = "<strong>" + (right ? "Best call." : "Best call — " + names[scores.indexOf(best)] + ".") +
+    "</strong> " + lessons[index];
+  el("next").hidden = false;
+  el("next").textContent = index === cases.length - 1 ? "See results →" : "Next call →";
+  el("next").focus();
+}
+el("next").onclick = () => {
+  index++;
+  if (index === cases.length) {
+    el("play").hidden = true;
+    el("step").textContent = "Shift complete";
+    el("heading").textContent = hits + " of " + cases.length + " best calls";
+    el("feedback").textContent = "You scored " + fmt(total) + " expected passenger-minutes. The best choices average over both walks and save " +
+      ceiling.toFixed(2) + " in total. Always leaving scores zero. Always using the full limit scores " +
+      fmt(cases.reduce((sum, r) => sum + r[7], 0)) + ".";
+    el("next").textContent = "Play again";
+  } else {
+    if (index > cases.length) index = total = hits = 0;
+    el("play").hidden = false;
+    el("feedback").textContent = "";
+    el("next").hidden = true;
+    show();
+  }
+  el("heading").focus();
+};
+show();
+</script>
+</html>
