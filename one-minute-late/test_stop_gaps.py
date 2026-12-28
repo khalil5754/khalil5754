@@ -4,10 +4,44 @@ from itertools import product
 from unittest.mock import patch
 
 from crowding import expected, last_profitable_load
-from stop_gaps import demand_bounds, hold_gaps, intervals, schedules
+from dispatch import payoff
+from downstream import extra_wait
+from stop_gaps import demand_bounds, hold_gaps, intervals, safe_load, schedules, walk_impacts
 
 
 class StopGapTest(unittest.TestCase):
+    def test_walk_screen_matches_dispatch_with_station_gaps(self):
+        hold = (94500, 23, 720, 1200)
+        fixed = list(walk_impacts(hold, 27, [hold[2:]], min_rate=5))
+        self.assertEqual([i.net(30) for i in fixed],
+                         [payoff(hold, 27, t) for t in range(23, 44)])
+        self.assertEqual(safe_load(fixed), 37)
+        self.assertGreater(fixed[4].transfer_gain, 0)
+        self.assertEqual(fixed[5].transfer_gain, 0)
+        self.assertGreater(fixed[5].net(30), 0)
+        self.assertLess(fixed[5].net(38), 0)
+        variable = list(walk_impacts(hold, 27, [hold[2:]]))
+        self.assertIsNone(safe_load(variable))
+        self.assertEqual(variable[5].net(30), -810)
+        # At the break-even rate, a timeout saves exactly zero.
+        rate = Fraction(30 * 60, 1200 - 720 - 27)
+        self.assertEqual(safe_load(walk_impacts(hold, 27, [hold[2:]], rate)), 29)
+
+    def test_worst_demand_matches_exhaustive_integer_splits_for_every_walk(self):
+        hold = (600, 7, 600, 840)
+        for gaps in ([(600, 660), (600, 620)], [(600, 660), (720, 600)]):
+            for lower in (0, 3, 5):
+                impacts = list(walk_impacts(hold, 27, gaps, lower))
+                for item in impacts:
+                    costs = [sum(extra_wait(a, b, item.delay, Fraction(n))
+                                 for (a, b), n in zip(gaps, split))
+                             for split in product(range(6), repeat=2)
+                             if lower <= sum(split) <= 5]
+                    self.assertEqual(item.later_cost, max(costs))
+        for deadline, gaps, rate in ((28, gaps, 0), (27, [], 0), (27, gaps, 6)):
+            with self.assertRaises(ValueError):
+                list(walk_impacts(hold, deadline, gaps, rate))
+
     def test_neighbours_can_skip_station_and_change_between_stops(self):
         tables = {
             "trips": [dict(route_id="45", trip_id=t, service_id=s,

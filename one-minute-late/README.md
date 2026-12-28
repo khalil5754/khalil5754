@@ -162,6 +162,10 @@ How extreme is that? Even assigning slow walks first where they do the most dama
 
 I reran the choice using only the 3:00–3:20 range. For each bus I picked the deadline that did best on its worst walk. That cuts the list to 11 holds and the original saving from 189.33 to 155.44 minutes. Even giving each bus its worst walk still saves **67.22 passenger-minutes**. Run `python walk_bounds.py` to reproduce both tests.
 
+**Why wait if we miss the bus anyway?** At 2:15 a.m. on January 1 (26:15 on the December 31 schedule), the previous bus left 12 minutes ago and the next one is 20 minutes away. Those gaps persist at all 45 later stops. If we miss the 27-second deadline, 30 people aboard lose 13.50 passenger-minutes. At five arrivals per minute across later stops, evening out the gaps saves 16.99. The hold breaks even at about **3.97 arrivals per minute**. I don’t know how busy those stops are at 2 a.m.
+
+I let demand range from zero to five arrivals per minute, split any way across the stops. I kept each deadline and cancelled a hold at departure if any walk or demand pattern could wipe out its gain. With 30 aboard, only the 2:15 fails. With 40 aboard, keeping eight of the 11 turns a worst-case loss of 9.93 passenger-minutes into a saving of 12.57. The last table from `python stop_gaps.py schedule.zip` uses each stop’s scheduled gaps and assumes the delay lasts the whole trip.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.

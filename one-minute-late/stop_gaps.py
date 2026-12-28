@@ -3,12 +3,15 @@
 import sys
 from bisect import bisect_left
 from collections import defaultdict
+from fractions import Fraction
 from zipfile import ZipFile
 
-from crowding import expected, last_profitable_load
-from downstream import CAP, connections, select
+from crowding import Impact, expected, last_profitable_load
+from dispatch import decisions
+from downstream import CAP, connections, extra_wait, select
 from kipling import active_services, northbound_45a, rows, seconds, station_stops
 from service_days import snapshots
+from walk_bounds import policies
 
 
 def schedules(z, samples):
@@ -98,13 +101,62 @@ def report_bounds(cases):
     print("Sensitive to where people wait", varied, "of", len(cases))
 
 
+def walk_impacts(hold, deadline, gaps, min_rate=0):
+    """Keep the deadline fixed. Allow any split of min_rate to five arrivals/min."""
+    if not gaps or not 0 < deadline <= CAP - 3 or not 0 <= min_rate <= 5:
+        raise ValueError("Check later stops, door deadline and demand range")
+    _, wait, _, after = hold
+    # Cost is linear in demand. Put all riders at the costliest stop.
+    # When even that stop benefits from a hold, fewer arrivals are worse.
+    before_stop, after_stop = max(gaps, key=lambda pair: pair[0] - pair[1])
+    for ready in range(wait, wait + 21):
+        caught = ready <= deadline
+        delay = ready + 3 if caught else deadline
+        gain = 2 * (after - delay) if caught else 0
+        unit = extra_wait(before_stop, after_stop, delay, Fraction(1))
+        yield Impact(gain, max(min_rate * unit, 5 * unit), delay)
+
+
+def safe_load(impacts):
+    """Each walk must pay for itself. Averaging could hide a failed transfer."""
+    limits = [last_profitable_load([item]) for item in impacts]
+    return None if None in limits else min(limits)
+
+
+def report_screen(trips):
+    print("Range-only holds / later stops / last profitable load at 5 and at 0-5"
+          " arrivals per minute / worst passenger-minutes at 30 aboard")
+    screens = []
+    for day, hold, deadline, gaps in trips:
+        fixed = list(walk_impacts(hold, deadline, gaps, min_rate=5))
+        variable = list(walk_impacts(hold, deadline, gaps))
+        screens.append(variable)
+        print(day, clock(hold[0]), len(gaps), safe_load(fixed), safe_load(variable),
+              *(round(float(min(i.net(30) for i in group) / 60), 2)
+                for group in (fixed, variable)))
+    print("Aboard / fixed holds / worst minutes / kept after load check / worst minutes")
+    for n in (30, 35, 40):
+        floors = [min(i.net(n) for i in group) for group in screens]
+        kept = [f for f in floors if f > 0]
+        print(n, len(floors), round(float(sum(floors) / 60), 2),
+              len(kept), round(float(sum(kept) / 60), 2))
+
+
 if __name__ == "__main__":
     samples = snapshots()
     cases = []
+    candidates = list(decisions())
+    holds = {key: hold for key, hold, _ in candidates}
+    planned = {key: rules["Range only"][0] for key, rules in policies(candidates)
+               if rules["Range only"][0]}
+    trips = []
     print("Date / departure / stops / minutes saved at 30 and 45 aboard"
           " / last profitable load (station then stop gaps for each)")
     with ZipFile(sys.argv[1]) as archive:
         for day, buses, times in schedules(archive, samples):
+            for (date, bus), deadline in planned.items():
+                if day == date:
+                    trips.append((day, holds[day, bus], deadline, list(intervals(buses[bus], times))))
             for hold, gaps in hold_gaps(samples[day], buses, times):
                 cases.append((day, hold, gaps))
                 original, local = expected(hold), expected(hold, gaps)
@@ -113,3 +165,6 @@ if __name__ == "__main__":
                 print(day, clock(hold[0]), len(gaps), *scores, last_profitable_load([original]),
                       last_profitable_load([local]))
     report_bounds(cases)
+    if len(trips) != len(planned):
+        raise ValueError("Incomplete coverage of planned holds")
+    report_screen(trips)
