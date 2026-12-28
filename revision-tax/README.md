@@ -129,6 +129,17 @@ Both models became more stable. Least squares gained enough to switch places wit
 
 Replacing the pairs shifted the stability gap by +0.00838 points (Theil–Sen minus least squares). The paired six-month block bootstrap interval was +0.00574 to +0.01175. For the change in the accuracy gap it was −0.01835 to +0.00631. These are separate exploratory 95% intervals. I can see a difference in sensitivity to revisions here, with little evidence of a payoff in accuracy.
 
+**Would replacing any year do that?** I repeated the swap for every other complete calendar year with all 13 pairs in every training window. At each cutoff I used the same 13 older pairs for all four swaps.
+
+| Year replaced | Average forecast movement, Theil–Sen minus least squares (percentage points) |
+| --- | ---: |
+| 2017 | −0.00419 |
+| 2018 | −0.00201 |
+| 2019 | −0.00321 |
+| 2020 | +0.00602 |
+
+Only 2020 flipped the ranking. The closest comparison was 2018. The gap differed by 0.00803 points, with a paired interval of 0.00535 to 0.01176. I resampled the monthly contrasts in six-month blocks and used a Bonferroni adjustment across the three comparisons at the 5% level. These years share most of their training data. This checks sensitivity to the year I picked and can’t establish why 2020 differed.
+
 ## Reproduce it
 
 Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/36100491-eng.zip). Keep it compressed. The script reads the roughly 10 GB CSV in a single pass. Use Python 3.10+ with an English locale.
