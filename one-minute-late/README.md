@@ -166,6 +166,10 @@ I reran the choice using only the 3:00–3:20 range. For each bus I picked the d
 
 I let demand range from zero to five arrivals per minute, split any way across the stops. I kept each deadline and cancelled a hold at departure if any walk or demand pattern could wipe out its gain. With 30 aboard, only the 2:15 fails. With 40 aboard, keeping eight of the 11 turns a worst-case loss of 9.93 passenger-minutes into a saving of 12.57. The last table from `python stop_gaps.py schedule.zip` uses each stop’s scheduled gaps and assumes the delay lasts the whole trip.
 
+**Can making up time hurt?** On that same 2:15, suppose we miss the bus, one rider gets off at each of the first 30 stops and the driver starts making up the 27 seconds after Taber Road. Getting back on schedule by Farr Avenue **costs 0.24 passenger-minutes** versus leaving Kipling on time. Recovering more slowly, by Steeles, **saves 0.73**. Everyone who was aboard has already paid for the hold. Catching up sooner cuts the benefit for people still waiting.
+
+Run `python recovery.py schedule.zip` for both scenarios. I split five arrivals per minute evenly across 45 stops and reduced the delay in proportion to scheduled travel time. I count delay at each original rider’s exit and waiting time for later riders. With exits spread evenly too, no steadily shrinking delay can produce a loss. The script checks all 46 ways to go from the full delay to zero in one step. Those bound gradual recovery because the net saving is concave in the delays. The timetable supplies stop times. Exits and recovery are hypothetical.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.
