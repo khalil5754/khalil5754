@@ -81,7 +81,7 @@ def check_neighbours(buses, bus, gaps):
                 raise ValueError("Expected the same neighbouring trips at every stop")
 
 
-def report(archive):
+def timeout_trip(archive):
     day, bus = "20261231", 26 * 3600 + 15 * 60
     case, = [row for row in decisions() if row[0] == (day, bus)]
     _, rules = next(policies([case]))
@@ -96,6 +96,11 @@ def report(archive):
     check_neighbours(buses, bus, gaps)
     names = {r["stop_id"]: r["stop_name"] for r in rows(archive, "stops")}
     times = [t for _, _, t in calls]
+    return hold, gaps, times, [names[stop] for _, stop, _ in calls]
+
+
+def report(archive):
+    hold, gaps, times, stops = timeout_trip(archive)
     # Steeles is the last call even though the feed permits pickup there.
     arrivals = [Fraction(5, 44)] * 44 + [0]
     early = [1] * 30 + [0] * 15
@@ -104,7 +109,7 @@ def report(archive):
     for label, exits in (("Even", [Fraction(30, 45)] * 45), ("Early", early)):
         totals = prefix_totals(gaps, arrivals, exits, hold)
         print(label, float(totals[-1] / 60), float(min(totals) / 60), totals.index(min(totals)))
-    print("Early exits, recovery starts after", names[calls[29][1]])
+    print("Early exits, recovery starts after", stops[29])
     print("Arrivals per origin / back on time at / wait only / destination min and max (minutes)")
     for rate in (Fraction(5, 44), Fraction(5, 45)):
         rates = [rate] * 44 + [0]
@@ -114,7 +119,7 @@ def report(archive):
             net = sum(savings(gaps, rates, early, delays))
             scores = destination_scores(gaps, rates, early, delays)
             profiles.append(scores)
-            print(rate, names[calls[end][1]],
+            print(rate, stops[end],
                   *(round(float(x / 60), 3) for x in (net, *bounds(*scores))))
         original, changes = paired_change(*profiles)
         one_stop = original + sum(row[0] for row in changes)

@@ -179,6 +179,18 @@ My earlier estimate of a 0.24-minute loss at Farr disappears. Even keeping the o
 
 If everyone boarding along the way rides one stop, the slower recovery saves another minute. Switch **12.66%** of riders at each stop before Farr to a trip ending at Farr and the two plans tie. Above that share the faster recovery wins. Run `python recovery.py schedule.zip` to compare both plans with the same destinations. I checked the adjacent buses serve the same stops. Demand, exits, room to board and recovery are assumptions.
 
+**What if the bus fills up?** Keep the missed transfer and early exits. Give the 2:15 a hypothetical capacity of 54 people. If everyone boarding before Farr rides to Farr and the bus recovers by then, holding saves **3.72 passenger-minutes on average but loses time 52.47% of the time**.
+
+The original riders lose 13½ minutes between them. Getting one extra person to Farr saves 20 minutes. When both departures fill up, someone boarding early just takes a spot someone farther up Kipling would have used.
+
+| Capacity on the 2:15 | Mean minutes saved by recovering at Farr | Chance of a net saving at Farr | Mean minutes saved by recovering at Steeles |
+| ---: | ---: | ---: | ---: |
+| 53 | −0.87 | 36.35% | −8.44 |
+| 54 | +3.72 | 47.53% | −3.79 |
+| 55 | +8.34 | 58.02% | +0.93 |
+
+Run `python capacity.py schedule.zip`. To get five arrivals per minute across 44 stops, I put one rider at each stop every 528 seconds with an independent, uniformly random start. Both departures face the same arrivals and capacity. From Farr onward, everyone rides one stop. I assume the next bus has room for anyone left behind and boarding takes no extra time. The probabilities describe that arrival model. I don’t have observed queues or vehicle capacities.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.
