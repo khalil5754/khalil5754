@@ -140,6 +140,20 @@ Giving riders until second 27 saved 120.46 passenger-minutes versus leaving on t
 
 These are expected passenger-minutes saved across the same 53 cases. I fixed the game’s best choices before adding any timing error. The grace period extends the 26 short waits by two seconds. The other 12 holds and 15 decisions to leave stay put. The last row gives each whole second from −2 to +2 equal weight. These are assumed walks. The sharp reversal comes from setting a deadline exactly where so many riders arrive.
 
+## What if I only know the average walk and its range?
+
+Both of these walks average 3:08. The two-second grace rule saves **250.82 passenger-minutes** if 60% take 3:00 and 40% take 3:20. It loses **77.10** if 80% take 3:05 and 20% take 3:20.
+
+I let the walk take any whole number of seconds from 3:00 to 3:20, keeping the mean at 3:08 for each connection. For each bus I chose the deadline with the highest worst-case expected saving, including the option to leave immediately.
+
+| Same 53 cases, passenger-minutes saved | Holds | Original mix | Worst common mix | Worst mix per connection |
+| --- | ---: | ---: | ---: | ---: |
+| Game choices | 38 | +262.40 | −48.15 | −49.07 |
+| Two seconds of grace | 38 | +250.82 | −77.10 | −78.02 |
+| Maximize the minimum | 19 | +189.33 | +187.15 | +157.79 |
+
+Run `python walk_bounds.py` to check every deadline from 0 to 27 seconds. The same savings were possible with just the game’s three options. The worst mix can always be found by checking one or two walk times because expected savings are linear in the probabilities and only their sum and mean are fixed. The bounds depend on the assumed range, loads and bus gaps. They describe averages across scenarios, not a promise to each rider.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.

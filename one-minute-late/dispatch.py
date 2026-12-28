@@ -12,21 +12,28 @@ ROUNDS = (("20261226", 33780), ("20261227", 33180), ("20261222", 32160),
           ("20261226", 26760), ("20270102", 54660), ("20270102", 74760))
 
 
+def payoff(hold, deadline, ready):
+    """Net passenger-seconds if the pair reaches the door at second ready."""
+    _, _, before, after = hold
+    if not 0 <= deadline <= 27 or ready <= 0:
+        raise ValueError("Check the door deadline and arrival time")
+    caught = ready <= deadline
+    delay = ready + 3 if caught else deadline
+    gain = 2 * (after - delay) if caught else 0
+    return gain - 30 * delay - extra_wait(before, after, delay, Fraction(5))
+
+
 def value(hold, deadline, spread=0):
     """Average over both walks and equally likely whole-second timing errors."""
-    _, wait, before, after = hold
-    if not 0 <= deadline <= 27 or not 0 < wait <= 27:
+    wait = hold[1]
+    if not 0 < wait <= 27:
         raise ValueError("Reserve three seconds to board")
     if not isinstance(spread, int) or not 0 <= spread < wait:
         raise ValueError("All arrivals must remain after the scheduled departure")
     total = 0
     for center, chance in ((wait, Fraction(3, 5)), (wait + 20, Fraction(2, 5))):
         for ready in range(center - spread, center + spread + 1):
-            caught = ready <= deadline
-            delay = ready + 3 if caught else deadline
-            gain = 2 * (after - delay) if caught else 0
-            cost = 30 * delay + extra_wait(before, after, delay, Fraction(5))
-            total += chance * (gain - cost)
+            total += chance * payoff(hold, deadline, ready)
     return total / (2 * spread + 1)
 
 
