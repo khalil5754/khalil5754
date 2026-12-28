@@ -156,6 +156,10 @@ I checked the 23 holds selected by the rule that counts later stops across the f
 
 Run `python stop_gaps.py schedule.zip` with the Dec 24 feed. I split five arrivals per minute evenly across 45 later stops and included any northbound 45A allowing pickup there, even if it skipped Kipling. I kept the same holds, walks and boarding times. The timetable gives me the gaps. I still have to assume how many people wait at each stop and how much of the hold reaches them.
 
+**Where would I count riders first?** On the January 2 trip. Keep five arrivals per minute in total and suppose no stop gets more than 10% of them. With 45 aboard, holding the 12:08 could cost **3.41 passenger-minutes** or save **1.68**. With 34 or fewer aboard it saves time however those riders are spread out. With 51 or more it never saves time.
+
+The second table from `stop_gaps.py` gives the extremes. Each stop’s waiting cost scales with its share of arrivals. I put 10% at each of the ten costliest stops, then did the same at the ten cheapest. The cap is hypothetical. On 21 of the 23 trips, moving riders between stops made no difference at all.
+
 ## Why not just move every bus back a minute?
 
 Say every train runs a minute late. I move the whole 45A schedule a minute later to match. That fixes all 37 missed connections from the three-minute walk example. I’d still hesitate.

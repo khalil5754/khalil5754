@@ -1,9 +1,10 @@
 import unittest
 from fractions import Fraction
+from itertools import product
 from unittest.mock import patch
 
 from crowding import expected, last_profitable_load
-from stop_gaps import intervals, schedules
+from stop_gaps import demand_bounds, hold_gaps, intervals, schedules
 
 
 class StopGapTest(unittest.TestCase):
@@ -53,3 +54,41 @@ class StopGapTest(unittest.TestCase):
                 list(intervals([(1, "X", 600)], {"X": times}))
         with self.assertRaises(ValueError):
             expected((600, 10, 600, 720), [])
+
+    def test_bounds_match_all_quarter_shares_with_half_share_cap(self):
+        hold = (600, 10, 600, 720)
+        gaps = [(480, 360), (600, 720), (540, 540), (420, 600)]
+        # Assign four equal groups, at most two per stop. Include mixtures
+        # across three or four stops as well as the extreme allocations.
+        scores = []
+        for counts in product(range(3), repeat=4):
+            if sum(counts) == 4:
+                allocation = [gap for gap, n in zip(gaps, counts) for _ in range(n)]
+                scores.append(expected(hold, allocation).net(45))
+        low, high = demand_bounds(hold, gaps, 2)
+        self.assertEqual((low.net(45), high.net(45)), (min(scores), max(scores)))
+        self.assertLess(low.net(45), 0)
+        self.assertGreater(high.net(45), 0)
+
+    def test_tighter_caps_nest_and_end_at_uniform_demand(self):
+        hold = (600, 7, 600, 840)
+        gaps = [(600, 840), (660, 840), (720, 840)]
+        low, high = demand_bounds(hold, gaps, 1)
+        self.assertEqual(low, expected(hold, [gaps[-1]]))
+        self.assertEqual(high, expected(hold, [gaps[0]]))
+        for k in (2, 3):
+            new_low, new_high = demand_bounds(hold, gaps, k)
+            self.assertLessEqual(low.net(45), new_low.net(45))
+            self.assertGreaterEqual(high.net(45), new_high.net(45))
+            low, high = new_low, new_high
+        self.assertEqual(low, high)
+        self.assertEqual(low, expected(hold, gaps))
+        for k in (0, 1.5, 4):
+            with self.assertRaises(ValueError):
+                demand_bounds(hold, gaps, k)
+
+    def test_one_stop_cannot_take_two_shares_on_a_loop(self):
+        sample = {"arrivals": [370], "departures": [0, 600, 1320]}
+        buses = {600: [(2, "X", 700), (3, "X", 800)]}
+        with self.assertRaisesRegex(ValueError, "repeated visits"):
+            list(hold_gaps(sample, buses, {}))
