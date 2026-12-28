@@ -166,9 +166,18 @@ I reran the choice using only the 3:00–3:20 range. For each bus I picked the d
 
 I let demand range from zero to five arrivals per minute, split any way across the stops. I kept each deadline and cancelled a hold at departure if any walk or demand pattern could wipe out its gain. With 30 aboard, only the 2:15 fails. With 40 aboard, keeping eight of the 11 turns a worst-case loss of 9.93 passenger-minutes into a saving of 12.57. The last table from `python stop_gaps.py schedule.zip` uses each stop’s scheduled gaps and assumes the delay lasts the whole trip.
 
-**Can making up time hurt?** On that same 2:15, suppose we miss the bus, one rider gets off at each of the first 30 stops and the driver starts making up the 27 seconds after Taber Road. Getting back on schedule by Farr Avenue **costs 0.24 passenger-minutes** versus leaving Kipling on time. Recovering more slowly, by Steeles, **saves 0.73**. Everyone who was aboard has already paid for the hold. Catching up sooner cuts the benefit for people still waiting.
+**Where are people getting off?** On that same 2:15, suppose we miss the bus and one rider gets off at each of the first 30 stops. The driver starts making up the 27 seconds after Taber Road, recovering evenly in scheduled travel time. Should the bus be back on time by Farr Avenue or by Steeles?
 
-Run `python recovery.py schedule.zip` for both scenarios. I split five arrivals per minute evenly across 45 stops and reduced the delay in proportion to scheduled travel time. I count delay at each original rider’s exit and waiting time for later riders. With exits spread evenly too, no steadily shrinking delay can produce a loss. The script checks all 46 ways to go from the full delay to zero in one step. Those bound gradual recovery because the net saving is concave in the delays. The timetable supplies stop times. Exits and recovery are hypothetical.
+I’d previously counted only waiting time for later riders and split five arrivals per minute across all 45 stops. Steeles is the last stop. I redistributed those arrivals over the 44 places you can still board and go somewhere. I also followed riders to their destinations. Anyone who catches the bus during the hold would otherwise have taken the next one.
+
+| Passenger-minutes saved versus leaving on time | Later riders’ wait only | Including their ride, across all destination mixes |
+| --- | ---: | ---: |
+| Back on time by Farr | +0.06 | +0.69 to +22.33 |
+| Back on time by Steeles | +1.06 | +1.68 to +24.92 |
+
+My earlier estimate of a 0.24-minute loss at Farr disappears. Even keeping the old arrival rate at each of the 44 stops, the smallest saving including ride time is 0.37 minutes.
+
+If everyone boarding along the way rides one stop, the slower recovery saves another minute. Switch **12.66%** of riders at each stop before Farr to a trip ending at Farr and the two plans tie. Above that share the faster recovery wins. Run `python recovery.py schedule.zip` to compare both plans with the same destinations. I checked the adjacent buses serve the same stops. Demand, exits, room to board and recovery are assumptions.
 
 ## Does Tuesday’s rule travel?
 
