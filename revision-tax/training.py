@@ -46,7 +46,24 @@ def matched_sets(history):
     return samples
 
 
-def compare_training(data, rows, *, controls=False):
+def monthly_sets(history):
+    """Remove or restore the two adjacent lag pairs touching each growth rate."""
+    samples = training_sets(history)
+    full = samples["Original"]
+    backfill = samples["Replace"][:13]
+    if len(samples["Drop"]) != 107:
+        raise ValueError("Need all 13 pairs touching 2020")
+    for number in range(1, 13):
+        month = f"2020-{number:02d}"
+        samples["Remove", month] = backfill[-2:] + [p for p in full if month not in p]
+        # Keep the 11 most recent replacements and restore the two pairs
+        # in their original order. Never join observations across the gap.
+        kept = [p for p in full if month in p or p in samples["Drop"]]
+        samples["Restore", month] = backfill[-11:] + kept
+    return samples
+
+
+def compare_training(data, rows, *, controls=False, monthly=False):
     following = dict(pairwise(sorted(data)))
     for issued, month, actual, *_ in rows:
         # From February onward, the forecast input is a growth rate dated after 2020.
@@ -55,6 +72,8 @@ def compare_training(data, rows, *, controls=False):
         history = sorted(data[issued])[-135:]  # 120 pairs, up to 13 replacements, two levels
         samples = (matched_sets(history) if controls and month <= LAST_TARGET
                    else training_sets(history))
+        if monthly and month <= LAST_TARGET:
+            samples.update(monthly_sets(history))
         inputs = [{m: growth(data[day], m) for m in history[1:]}
                   for day in (issued, following[issued])]
         result = {}
@@ -113,9 +132,35 @@ def report_controls(results):
     print(2020, round(mean(gaps[2020]), 5))
 
 
+def monthly_contrasts(results):
+    """Pair both refits with the appropriate baseline on identical targets."""
+    scores = [s for month, s in results if month <= LAST_TARGET]
+
+    def gaps(key):
+        return [s[key][1].movement - s[key][0].movement for s in scores]
+
+    for action, reference in (("Remove", "Original"), ("Restore", "Replace")):
+        baseline = gaps(reference)
+        for number in range(1, 13):
+            month = f"2020-{number:02d}"
+            gap = gaps((action, month))
+            shifts = [new - old for new, old in zip(gap, baseline, strict=True)]
+            yield action, month, mean(gap), shifts
+
+
+def report_months(results):
+    contrasts = list(monthly_contrasts(results))
+    print("Action / growth month / stability gap / shift / adjusted interval for shift")
+    for action, month, gap, shifts in contrasts:
+        bounds = block_interval(shifts, 6, draws=50000, scale=1, comparisons=len(contrasts))
+        print(action, month, round(gap, 5), round(mean(shifts), 5),
+              *(round(x, 5) for x in bounds))
+
+
 if __name__ == "__main__":
     with ZipFile(sys.argv[1]) as z, z.open("36100491.csv") as f:
         data = vintages(f)
-    results = list(compare_training(data, replay(data), controls=True))
+    results = list(compare_training(data, replay(data), controls=True, monthly=True))
     report(results)
     report_controls(results)
+    report_months(results)

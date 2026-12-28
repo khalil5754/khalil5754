@@ -2,7 +2,8 @@ import unittest
 
 from replay import replay
 from robust import Scores, compare
-from training import CONTROLS, compare_training, matched_sets, stability_gaps, training_sets
+from training import (CONTROLS, compare_training, matched_sets, monthly_contrasts,
+                      monthly_sets, stability_gaps, training_sets)
 
 
 class TrainingTest(unittest.TestCase):
@@ -74,3 +75,47 @@ class TrainingTest(unittest.TestCase):
         gaps = stability_gaps([("2026-08", scores), ("2026-09", later), ("2026-10", {})])
         self.assertEqual(gaps[2020], [4, -4])
         self.assertEqual(gaps[2017], [-2, 2])
+
+    def test_monthly_swaps_preserve_size_and_only_change_the_two_lags(self):
+        samples = monthly_sets(self.months[:135])
+        original = set(samples["Original"])
+        replaced = set(samples["Replace"])
+        for number in range(1, 13):
+            month = f"2020-{number:02d}"
+            adjacent = {p for p in original if month in p}
+            self.assertEqual(len(adjacent), 2)
+            removed = samples["Remove", month]
+            restored = samples["Restore", month]
+            for pairs in (removed, restored):
+                self.assertEqual(len(pairs), 120)
+                self.assertEqual(pairs, sorted(set(pairs)))
+            self.assertEqual(original - set(removed), adjacent)
+            self.assertEqual(set(restored) - replaced, adjacent)
+            self.assertEqual(removed[:2], samples["Replace"][11:13])
+            self.assertEqual(restored[:11], samples["Replace"][2:13])
+
+    def test_monthly_shifts_use_different_baselines_and_ignore_new_targets(self):
+        def scores(gap):
+            return Scores(10, 0), Scores(10 + gap, 0)
+
+        sample = {"Original": scores(-2), "Replace": scores(4)}
+        for number in range(1, 13):
+            month = f"2020-{number:02d}"
+            sample["Remove", month] = scores(3)
+            sample["Restore", month] = scores(-1)
+        results = [("2026-08", sample), ("2026-09", dict(sample, Original=scores(1))),
+                   ("2026-10", {})]
+        shifts = list(monthly_contrasts(results))
+        self.assertEqual(len(shifts), 24)
+        self.assertEqual(shifts[0], ("Remove", "2020-01", 3, [5, 2]))
+        self.assertEqual(shifts[-1], ("Restore", "2020-12", -1, [-5, -5]))
+
+    def test_revising_a_level_can_affect_the_next_growth_rate(self):
+        rows = list(replay(self.data))
+        self.data[1]["2020-03"] += 300
+        # Changing the March level changes March and April growth. Removing
+        # March alone must still allow the April-to-May pair to change.
+        _, scores = next(compare_training(self.data, rows, monthly=True))
+        self.assertGreater(scores["Remove", "2020-03"][0].movement, 0)
+        self.assertEqual(scores["Restore", "2020-09"][0].movement, 0)
+        self.assertGreater(scores["Restore", "2020-03"][0].movement, 0)

@@ -140,6 +140,12 @@ Replacing the pairs shifted the stability gap by +0.00838 points (Theil–Sen mi
 
 Only 2020 flipped the ranking. The closest comparison was 2018. The gap differed by 0.00803 points, with a paired interval of 0.00535 to 0.01176. I resampled the monthly contrasts in six-month blocks and used a Bonferroni adjustment across the three comparisons at the 5% level. These years share most of their training data. This checks sensitivity to the year I picked and can’t establish why 2020 differed.
 
+**Which part of 2020 matters?** March and June were the only months whose removal flipped the stability ranking. For March I swapped out February → March and March → April, then filled both places with older pairs. The gap went from −0.00236 to +0.01366 points. Doing the same for May pushed it the other way, to −0.03976.
+
+I also ran the experiment backwards. Starting with all 13 pairs replaced, I restored just the two touching March and gave up two older pairs. The gap went from +0.00602 to −0.06038. That shift was −0.06640 points, with an adjusted interval of −0.10035 to −0.04626.
+
+I checked all twelve months in both directions on the same 68 targets. The intervals cover changes in the gap using 50,000 six-month block draws with a Bonferroni adjustment across 24 checks. Adjacent months share a pair, so their effects overlap. Removing March growth also removes a pair containing April’s collapse.
+
 ## Reproduce it
 
 Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/36100491-eng.zip). Keep it compressed. The script reads the roughly 10 GB CSV in a single pass. Use Python 3.10+ with an English locale.
