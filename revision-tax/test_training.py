@@ -1,5 +1,6 @@
 import unittest
 
+from leverage import compare_swaps, diagnose, swaps
 from replay import replay
 from robust import Scores, compare
 from training import (CONTROLS, compare_training, matched_sets, monthly_contrasts,
@@ -12,6 +13,43 @@ class TrainingTest(unittest.TestCase):
         self.months = [f"{2009+i//12}-{i%12+1:02d}" for i in range(10, 147)]
         self.data = {i: {m: 1000+j*2+(j % 5) for j, m in enumerate(self.months[:135+i])}
                      for i in range(3)}
+
+    def test_single_pair_swaps_have_the_same_119_observations(self):
+        history = self.months[:135]
+        samples = training_sets(history)
+        fits = dict(swaps(history))
+        base = fits.pop("Backfill")
+        self.assertEqual(sorted(base), samples["Replace"])
+        self.assertEqual(base[-1], samples["Replace"][0])
+        self.assertEqual(len(fits), 13)
+        self.assertEqual({pairs[-1] for pairs in fits.values()},
+                         set(samples["Original"]) - set(samples["Drop"]))
+        for pairs in fits.values():
+            self.assertEqual(pairs[:-1], base[:-1])
+            self.assertEqual(len(set(pairs)), 120)
+        with self.assertRaisesRegex(ValueError, "13 pairs"):
+            # A window ending in March 2030 no longer covers January 2020.
+            list(swaps([f"{2019+i//12}-{i%12+1:02d}" for i in range(135)]))
+
+    def test_frozen_line_only_updates_the_last_input(self):
+        old = [(0, 0), (1, 2), (2, 4)]
+        new = [(0, 0), (1, -1), (2, -2)]
+        score = diagnose(old, new, 2, 3, 5)
+        self.assertAlmostEqual(score.leverage, 5 / 6)
+        self.assertEqual(score.slope, 2)
+        self.assertEqual((score.frozen, score.movement, score.error), (2, 7, 1))
+
+    def test_swaps_match_backfill_and_exclude_target_and_future_data(self):
+        self.data[1]["2021-01"] += 3
+        rows = list(replay(self.data))
+        month, scores = next(compare_swaps(self.data, rows))
+        base = next(compare_training(self.data, rows))[1]["Replace"][0]
+        self.assertAlmostEqual(scores["Backfill"].movement, base.movement)
+        self.assertAlmostEqual(scores["Backfill"].error, base.error)
+        self.data[1]["2021-02"] *= 2
+        self.data[2]["2020-03"] *= 2
+        self.assertEqual(next(compare_swaps(self.data, rows)), (month, scores))
+        self.assertEqual(list(compare_swaps(self.data, [(0, "2026-10", 0)])), [])
 
     def test_remove_both_ends_of_each_lag_without_bridging_the_gap(self):
         samples = training_sets(self.months[:135])

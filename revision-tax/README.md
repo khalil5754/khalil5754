@@ -146,6 +146,19 @@ I also ran the experiment backwards. Starting with all 13 pairs replaced, I rest
 
 I checked all twelve months in both directions on the same 68 targets. The intervals cover changes in the gap using 50,000 six-month block draws with a Bonferroni adjustment across 24 checks. Adjacent months share a pair, so their effects overlap. Removing March growth also removes a pair containing April’s collapse.
 
+**Which side of March?** At each cutoff I kept 119 training pairs fixed and tried each of the 13 pairs touching 2020 in the last spot. With February → March, raising the latest growth rate by 0.10 percentage points would raise the fitted least-squares forecast by 0.003 points on average. With March → April, it would raise it by **0.120**. Only that pair pushed the slope above one, at all 68 cutoffs.
+
+| Pair in the last spot | Mean slope | Movement with fit frozen | Movement with refit | First-release error |
+| --- | ---: | ---: | ---: | ---: |
+| Older replacement | 0.050 | 0.00301 | 0.00443 | 0.23341 |
+| February → March | 0.028 | 0.00214 | 0.00381 | 0.21950 |
+| March → April | 1.202 | 0.07357 | 0.07332 | 0.36396 |
+| April → May | −0.355 | 0.02137 | 0.02040 | 0.25089 |
+
+Movement and error are mean absolute values in percentage points. With March → April, freezing the original line and updating only the latest input gave nearly the same average movement as refitting. April → May had even higher average leverage (0.911 versus 0.834), yet the slope went the other way.
+
+Against the older replacement, March → April increased movement by 0.06889 points (0.04778 to 0.10463) and error by 0.13054 (0.05355 to 0.22848). I used 50,000 paired six-month block draws with a 5% Bonferroni adjustment across 13 swaps and two outcomes. This isolates one pair with the rest of 2020 excluded. The full ten-year fit moved just 0.01991 points on average.
+
 ## Reproduce it
 
 Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/36100491-eng.zip). Keep it compressed. The script reads the roughly 10 GB CSV in a single pass. Use Python 3.10+ with an English locale.
@@ -154,6 +167,7 @@ Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/
 python replay.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
+python leverage.py 36100491-eng.zip
 python -m unittest
 ```
 
