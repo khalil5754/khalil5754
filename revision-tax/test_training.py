@@ -2,6 +2,7 @@ import unittest
 
 from leverage import compare_swaps, diagnose, swaps
 from replay import replay
+from restore import ANCHOR, movements, shapley
 from robust import Scores, compare
 from training import (CONTROLS, compare_training, matched_sets, monthly_contrasts,
                       monthly_sets, stability_gaps, training_sets)
@@ -13,6 +14,21 @@ class TrainingTest(unittest.TestCase):
         self.months = [f"{2009+i//12}-{i%12+1:02d}" for i in range(10, 147)]
         self.data = {i: {m: 1000+j*2+(j % 5) for j, m in enumerate(self.months[:135+i])}
                      for i in range(3)}
+
+    def test_restoration_matches_both_endpoints_and_ignores_future_growth(self):
+        self.data[1]["2021-01"] += 3
+        rows = list(replay(self.data))
+        month, labels, values = next(movements(self.data, rows))
+        self.assertEqual((month, len(labels), len(values)), ("2021-02", 12, 4096))
+        self.assertNotIn(ANCHOR, labels)
+        single = next(compare_swaps(self.data, rows))[1]["2020-03 -> 2020-04"]
+        full = next(compare_training(self.data, rows))[1]["Original"][0]
+        self.assertAlmostEqual(values[0], single.movement)
+        self.assertAlmostEqual(values[-1], full.movement)
+        self.assertAlmostEqual(sum(shapley(values)), full.movement - single.movement)
+        self.data[1]["2021-02"] *= 2
+        self.data[2]["2020-03"] *= 2
+        self.assertEqual(next(movements(self.data, rows)), (month, labels, values))
 
     def test_single_pair_swaps_have_the_same_119_observations(self):
         history = self.months[:135]

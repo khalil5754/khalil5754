@@ -159,6 +159,18 @@ Movement and error are mean absolute values in percentage points. With March →
 
 Against the older replacement, March → April increased movement by 0.06889 points (0.04778 to 0.10463) and error by 0.13054 (0.05355 to 0.22848). I used 50,000 paired six-month block draws with a 5% Bonferroni adjustment across 13 swaps and two outcomes. This isolates one pair with the rest of 2020 excluded. The full ten-year fit moved just 0.01991 points on average.
 
+**What cancels out the crash?** I kept March → April in every fit and tried all 4,096 subsets of the other 12 pairs. Each time I put a pair back, I took out the oldest replacement to keep 120 observations.
+
+Adding April → May reduced average forecast movement in **all 2,048 comparisons** with the other pairs held fixed. Adding May → June increased it in every comparison. June → July went each way exactly half the time.
+
+| Pair restored | Change averaged over all restoration orders | Smallest to largest change across subsets |
+| --- | ---: | ---: |
+| April → May | −0.04957 | −0.06075 to −0.04018 |
+| May → June | +0.00379 | +0.00125 to +0.00632 |
+| June → July | −0.00593 | −0.01477 to +0.00223 |
+
+The 12 order averages (Shapley values) sum to −0.05340 percentage points, the change from the isolated pair to the full fit before rounding. The ranges show how much the choice of other pairs matters. All subsets reuse the same 68 forecast dates. Resampling those dates gave an interval of −0.07337 to −0.03523 points for April → May (50,000 six-month block draws, 5% Bonferroni adjustment across 12 contributions). This is exploratory. I picked March → April after seeing the earlier results.
+
 ## Reproduce it
 
 Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/36100491-eng.zip). Keep it compressed. The script reads the roughly 10 GB CSV in a single pass. Use Python 3.10+ with an English locale.
@@ -168,6 +180,7 @@ python replay.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip
+python restore.py 36100491-eng.zip
 python -m unittest
 ```
 

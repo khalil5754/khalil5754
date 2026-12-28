@@ -43,7 +43,7 @@ def diagnose(old, new, last, revised_last, actual):
                       abs(forecast - actual))
 
 
-def compare_swaps(data, rows):
+def vintage_inputs(data, rows):
     following = dict(pairwise(sorted(data)))
     for issued, target, actual, *_ in rows:
         if not "2021-02" <= target <= LAST_TARGET:
@@ -55,6 +55,11 @@ def compare_swaps(data, rows):
         # used for prediction. The new target level is never a regressor.
         a, b = [{m: growth(data[day], m) for m in history[1:]}
                 for day in (issued, following[issued])]
+        yield target, actual, history, a, b
+
+
+def compare_swaps(data, rows):
+    for target, actual, history, a, b in vintage_inputs(data, rows):
         scores = {}
         for label, dates in swaps(history):
             old, new = [[(r[x], r[y]) for x, y in dates] for r in (a, b)]
