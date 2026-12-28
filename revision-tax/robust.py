@@ -11,7 +11,10 @@ from replay import Line, first_revision_inputs, fit, replay, vintages
 
 
 def theil_sen(values):
-    pairs = list(pairwise(values))
+    return median_line(list(pairwise(values)))
+
+
+def median_line(pairs):
     slopes = [(d - b) / (c - a) for (a, b), (c, d) in combinations(pairs, 2)
               if a != c]
     # With no variation in the lag, predict the median response.

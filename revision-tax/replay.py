@@ -49,7 +49,11 @@ class Line:
 
 
 def fit(values):
-    x, y = values[:-1], values[1:]
+    return fit_pairs(pairwise(values))
+
+
+def fit_pairs(pairs):
+    x, y = zip(*pairs)
     mx, my = mean(x), mean(y)
     slope = sum((a-mx)*(b-my) for a, b in zip(x, y)) / sum((a-mx)**2 for a in x)
     return Line(mx, my, slope)

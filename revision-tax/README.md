@@ -115,6 +115,20 @@ With five years of training pairs, the apparent stability advantage disappears w
 
 With all months included, the ten-year forecasts moved 0.01531 points for Theil–Sen and 0.02239 for least squares. The difference was small but its bootstrap interval stayed below zero (−0.02126 to −0.00085) after a Bonferroni adjustment across three windows and two measures. All three adjusted intervals for accuracy included zero. This was an exploratory check on the same data.
 
+## How long does 2020 stay in the model?
+
+I scored only February 2021 through September 2026. For all 68 forecasts, the latest growth rate was dated after 2020. The ten-year fits still included the crash and rebound.
+
+| Mean absolute forecast movement after one release, percentage points | Least squares | Theil–Sen |
+| --- | ---: | ---: |
+| Original 120 pairs | 0.01991 | **0.01755** |
+| Drop 13 pairs with either growth rate dated 2020 | **0.00423** | 0.01086 |
+| Replace those 13 with older pairs | **0.00443** | 0.01045 |
+
+Both models became more stable. Least squares gained enough to switch places with Theil–Sen. I kept the latest input and first estimate fixed across training choices within each vintage. I formed pairs before dropping any, so December 2019 never predicts January 2021.
+
+Replacing the pairs shifted the stability gap by +0.00838 points (Theil–Sen minus least squares). The paired six-month block bootstrap interval was +0.00574 to +0.01175. For the change in the accuracy gap it was −0.01835 to +0.00631. These are separate exploratory 95% intervals. I can see a difference in sensitivity to revisions here, with little evidence of a payoff in accuracy.
+
 ## Reproduce it
 
 Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/36100491-eng.zip). Keep it compressed. The script reads the roughly 10 GB CSV in a single pass. Use Python 3.10+ with an English locale.
@@ -122,6 +136,7 @@ Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/
 ```
 python replay.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
+python training.py 36100491-eng.zip
 python -m unittest
 ```
 
