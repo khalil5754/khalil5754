@@ -17,6 +17,20 @@ That’s my biggest improvement from using revised data. I got a little closer t
 
 I picked May because it had the biggest effect. I’d keep it in the headline result. I’d also want to know if the result depended on it.
 
+## Two calls before the numbers come out
+
+On December 29, 2026 I froze these forecasts of monthly real GDP growth. I knew [Statistics Canada’s advance estimate for November](https://www150.statcan.gc.ca/n1/daily-quotidien/261223/dq261223a-eng.htm) was **−0.1%**. Both fits went the other way. December is the cleaner test because its advance estimate was still to come.
+
+| Model | November 2026 | December 2026 |
+| --- | ---: | ---: |
+| Least squares | +0.1913% | +0.1877% |
+| Theil–Sen | +0.2261% | +0.2318% |
+| Repeat October | +0.2030% | +0.2030% |
+
+I used 120 growth pairs through October from the December 23 release. Each model feeds its November prediction straight back into the same line for December. I’ll score absolute error and direction against the first official release for each month. Two calls can settle a bet, but they won’t tell me which model is better in general.
+
+[`forward.py`](forward.py) records the calls to ten decimals. Run `python forward.py 36100491-eng.zip` as the historical table catches up. It checks the original 122 GDP levels before scoring and leaves missing outcomes open. To reproduce the calls now, use `python forward.py 36100434-eng.zip` with the December 23 [current table](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610043401) (vector `v65201210`). A newer vintage won’t pass the input check.
+
 ## How I ran it
 
 I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/10.25318/3610049101-eng), all industries, seasonally adjusted, chained dollars. The November 30, 2026 download had 142 releases. Each pair of consecutive releases gave me one forecast, covering January 2015 through September 2026.
