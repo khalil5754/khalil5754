@@ -1,4 +1,4 @@
-"""Let a change in boarding counts shift the pickup time at every later stop."""
+"""Let boardings and exits shift the pickup time at every later stop."""
 
 import sys
 from collections import defaultdict
@@ -10,6 +10,12 @@ from zipfile import ZipFile
 
 from capacity import arrivals
 from recovery import gradual, timeout_trip
+
+
+# Miller et al. (2018), Surface Transit Speed Update Report, Figure 1.
+# Both buses make the same stops, so the constant cancels.
+BOARD = Fraction("1.9577")
+ALIGHT = Fraction("1.1219")
 
 
 class Result(NamedTuple):
@@ -24,33 +30,35 @@ class Result(NamedTuple):
         return fsum(self[:4]) / 60
 
 
-def simulate(gaps, delays, dwell, *, early=29, capacity=53, aboard=30, farr=39, spacing=528):
+def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
+             farr=39, spacing=528):
     """Mean seconds saved by destination and extra boardings before Farr."""
     if not 0 < aboard <= farr < len(gaps) == len(delays) or capacity < aboard:
         raise ValueError("Check load, capacity and route")
     if early is not None and not 0 < early < farr:
         raise ValueError("The first rider at stop zero must exit before Farr")
-    if spacing <= 0 or gaps[0][0] < spacing or dwell < 0 or min(delays) < 0:
+    if spacing <= 0 or gaps[0][0] < spacing or min(dwell, alight, *delays) < 0:
         raise ValueError("Need a guaranteed first rider and nonnegative delays")
 
     @cache
     def options(before, lag):
         return [(x, y, float(p)) for x, y, p in arrivals(before, lag, spacing)]
 
-    def offset(i, extra):
-        lag = Fraction(delays[i]) + Fraction(dwell) * extra
+    def offset(i, extra, exited):
+        lag = Fraction(delays[i]) + Fraction(dwell) * extra + Fraction(alight) * exited
         if not 0 <= lag < gaps[i][1]:
             raise ValueError("Boarding delay changes bus order")
         return lag
 
     # a and b are cumulative boardings after Kipling, including passengers
     # who already got off. The timetable covers the on-time bus's dwell.
-    states = {(0, 0): 1.0}
+    # exited is the difference in cumulative exits before the current stop.
+    states = {(0, 0, 0): 1.0}
     original = tagged = to_farr = beyond = extra = 0.0
     for i, (before, after) in enumerate(gaps):
         updated = defaultdict(float)
-        for (a, b), mass in states.items():
-            lag = offset(i, b - a)
+        for (a, b, exited), mass in states.items():
+            lag = offset(i, b - a, exited)
             if i < aboard:
                 original -= mass * float(lag)
             if i == early:
@@ -62,6 +70,10 @@ def simulate(gaps, delays, dwell, *, early=29, capacity=53, aboard=30, farr=39, 
             if i == len(gaps) - 1:
                 continue
 
+            # Until Farr the same original riders and tagged rider exit.
+            # At Farr and each stop after it, everyone aboard gets off.
+            # Their exit time affects the next stop, never their own arrival.
+            next_exited = 0 if i < farr else b - a
             # Freeze the queue on arrival. New dwell affects later stops only.
             for x, y, p in options(before, lag):
                 if i < farr:
@@ -72,9 +84,9 @@ def simulate(gaps, delays, dwell, *, early=29, capacity=53, aboard=30, farr=39, 
                     # From Farr onward everyone rides exactly one stop.
                     x, y = min(x, capacity), min(y, capacity)
                     u, v = a + x, b + y
-                    arrival = offset(i + 1, v - u)
+                    arrival = offset(i + 1, v - u, next_exited)
                     beyond += mass * p * ((y - x) * gaps[i+1][1] - y * float(arrival))
-                updated[u, v] += mass * p
+                updated[u, v, next_exited] += mass * p
         states = updated
     return Result(original, tagged, to_farr, beyond, extra)
 
@@ -89,3 +101,9 @@ if __name__ == "__main__":
         result = simulate(gaps, delays, seconds)
         print(float(seconds), round(result.minutes, 5), round(result.extra, 4),
               *(round(x / 60, 4) for x in result[:4]))
+    print("TTC regression: capacity / first rider exits at / boarding only / both (minutes)")
+    for cap in (52, 53, 54):
+        for early in (None, 29):
+            values = [simulate(gaps, delays, BOARD, alight=t, capacity=cap, early=early)
+                      for t in (0, ALIGHT)]
+            print(cap, stops[39 if early is None else early], *(round(r.minutes, 5) for r in values))

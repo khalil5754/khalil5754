@@ -2,7 +2,7 @@ import unittest
 from itertools import product
 from statistics import mean
 
-from dwell import simulate
+from dwell import ALIGHT, BOARD, simulate
 from early_exit import sweep
 
 
@@ -19,12 +19,13 @@ class DwellTest(unittest.TestCase):
         gaps = [(4, 40), (3, 39), (5, 38), (4, 38), (3, 39), (4, 40)]
         delays = [2, 2, 1, 0, 0, 0]
 
-        def replay(phases, cap):
+        def replay(phases, cap, alight):
             buses = [[0, 1], [0, 1]]
             extra_time = saved = 0
             for i, phase in enumerate(phases):
                 lag = delays[i] + extra_time
                 saved -= buses[1].count(i) * lag
+                exits = buses[1].count(i) - buses[0].count(i)
                 before, after = gaps[i]
                 change = 0
                 for bus, riders in enumerate(buses):
@@ -36,13 +37,26 @@ class DwellTest(unittest.TestCase):
                         riders.append(dest)
                         change += 1 if bus else -1
                         saved += gaps[dest][1] * (1 if bus else -1)
-                extra_time += 2 * change
+                extra_time += 2 * change + alight * exits
             return saved - len(buses[1]) * extra_time
 
-        for cap in (2, 3, 6):
-            expected = mean(replay(p, cap) for p in product(range(3), repeat=5))
-            result = simulate(gaps, delays, 2, capacity=cap, aboard=2, early=2, farr=3, spacing=3)
+        for cap, alight in product((2, 3, 6), (0, 1)):
+            expected = mean(replay(p, cap, alight) for p in product(range(3), repeat=5))
+            result = simulate(gaps, delays, 2, alight=alight, capacity=cap, aboard=2,
+                              early=2, farr=3, spacing=3)
             self.assertAlmostEqual(result.minutes, expected / 60)
+
+    def test_exit_time_only_matters_after_farr(self):
+        gaps = [(720, 1200)] * 6
+        delays = [27, 27, 12, 0, 0, 0]
+        args = dict(early=2, farr=3, aboard=2, capacity=6)
+        baseline = simulate(gaps, delays, BOARD, **args)
+        both = simulate(gaps, delays, BOARD, alight=ALIGHT, **args)
+        self.assertEqual(baseline[:3], both[:3])
+        self.assertEqual(baseline.extra, both.extra)
+        self.assertNotEqual(baseline.beyond, both.beyond)
+        with self.assertRaises(ValueError):
+            simulate(gaps, delays, BOARD, alight=-1, **args)
 
     def test_reject_unsupported_exit_and_overtaking_on_any_path(self):
         gaps = [(4, 10)] * 3

@@ -210,7 +210,11 @@ I changed the first arrival’s destination at one stop at a time, testing every
 
 **How much boarding time wipes out that gain?** Keep the Bloor to Taber rider. At four seconds per additional boarding the hold saves **0.21 passenger-minutes** on average. At five seconds it costs **0.70**. The extra second lets more people catch the held bus before Farr (0.962 extra riders versus 0.943 per trip), but everyone still aboard pays for the delay.
 
-I took the on-time trip as the baseline. At each stop I counted the queue on arrival, then added time for each extra boarding or gave it back for each fewer boarding. That changes who can catch the bus at later stops. The driver still makes up the original 27 seconds by Farr. Any extra boarding delay carries through. The sign changes between 4.23 and 4.24 seconds in this model. I don’t have measured boarding times. Run `python dwell.py schedule.zip`.
+I took the on-time trip as the baseline. At each stop I counted the queue on arrival, then added time for each extra boarding or gave it back for each fewer boarding. That changes who can catch the bus at later stops. The driver still makes up the original 27 seconds by Farr. Any extra boarding delay carries through. The sign changes between 4.23 and 4.24 seconds in this model.
+
+**What do TTC passenger counts suggest?** [Miller et al. (2018), Figure 1](https://tmg.utoronto.ca/files/Reports/Surface%20Transit%20Speed%20Updating%20Report_Final.pdf#page=5) estimated 1.9577 seconds per boarding and 1.1219 per exit from 89,598 observations on one day. They excluded intersection stops. I don’t have measurements for this late-night 45A.
+
+I used both estimates in `python dwell.py schedule.zip`. Both buses stop everywhere, so the fixed time per stop cancels. Different exit counts at Farr affect riders farther up the line. At 53 places, holding saves **1.92 passenger-minutes** if the Bloor rider gets off at Taber and costs **2.10** if they stay until Farr. At 52 places both trips favour leaving on time. At 54 both favour holding.
 
 ## Does Tuesday’s rule travel?
 
