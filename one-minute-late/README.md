@@ -204,6 +204,10 @@ Pairs and groups of four give the same average saving to two decimals. With grou
 
 Run `python queues.py schedule.zip`. The random cases use independent Poisson arrivals at each stop, with groups of four arriving a quarter as often as singles. Groups can split. I track both buses stop by stop on the same queues because a place opening up later can’t help someone already left behind. Rider counts are means per trip.
 
+**One rider can flip the decision.** Keep 53 places and regular arrivals. If the first person in line at Bloor gets off at Taber instead of Farr, holding goes from costing 0.87 passenger-minutes to saving **3.27** on average. That rider arrives 27 seconds late. Their seat can save someone else 20 minutes, and the held bus is more likely to need it.
+
+I changed the first arrival’s destination at one stop at a time, testing every earlier exit before Farr. Holding saved time on average in **740 of 741** cases. Only Penlea to Finch still favoured leaving on time, by 0.70 minutes. With random singles, holding stayed ahead in all 741. These are hypothetical trips, each with its own average. The counts don’t tell us how often to hold a bus. Run `python early_exit.py schedule.zip`.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.
