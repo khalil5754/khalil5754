@@ -191,6 +191,19 @@ The original riders lose 13½ minutes between them. Getting one extra person to 
 
 Run `python capacity.py schedule.zip`. To get five arrivals per minute across 44 stops, I put one rider at each stop every 528 seconds with an independent, uniformly random start. Both departures face the same arrivals and capacity. From Farr onward, everyone rides one stop. I assume the next bus has room for anyone left behind and boarding takes no extra time. The probabilities describe that arrival model. I don’t have observed queues or vehicle capacities.
 
+**Can the timing of arrivals change the answer?** At 53 places, yes. Keep the same five riders per minute on average and recover by Farr. With irregular solo arrivals the hold picks up slightly fewer extra riders, but it also leaves fewer people behind farther up Kipling. That flips the sign.
+
+| Arrivals at each stop | Riders who catch the bus thanks to the hold | Riders displaced downstream | Mean passenger-minutes saved | Chance of saving time |
+| --- | ---: | ---: | ---: | ---: |
+| Regular | 1.763 | 1.131 | −0.87 | 36.35% |
+| Random singles | 1.714 | 0.954 | +1.69 | 39.32% |
+| Random pairs | 1.669 | 0.893 | +2.03 | 29.94% |
+| Random groups of four | 1.604 | 0.828 | +2.03 | 19.48% |
+
+Pairs and groups of four give the same average saving to two decimals. With groups of four, the hold helps on only one trip in five.
+
+Run `python queues.py schedule.zip`. The random cases use independent Poisson arrivals at each stop, with groups of four arriving a quarter as often as singles. Groups can split. I track both buses stop by stop on the same queues because a place opening up later can’t help someone already left behind. Rider counts are means per trip.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.
