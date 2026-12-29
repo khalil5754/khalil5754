@@ -45,6 +45,18 @@ Updating least squares saved **22.72 points on June 2020 alone**. Take that mont
 
 I resampled paired monthly gains in six-month blocks 50,000 times, adjusting for nine comparisons across the three rules and three gains (5% Bonferroni). The intervals cover the full sample only. I’ll keep the December calls frozen.
 
+**Can I tell when to update?** I took the median of the 121 growth rates available when I made each two-step forecast. One release later I accepted the new forecast only if it was closer to that original median. I tried this after seeing the results above.
+
+| Across 140 months | Updates accepted | Picked the smaller error | Mean absolute error saved vs never updating | vs always updating | vs forecasting the median |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Least squares | 45 | 60 | +0.16044 | +0.09346 | +0.01516 |
+| Theil–Sen | 19 | 57 | −0.00301 | −0.01196 | +0.00093 |
+| Repeat last month | 79 | 88 | +0.19245 | +0.04920 | −0.03867 |
+
+With least squares I picked the worse forecast **80 times** and still came out ahead. Rejecting May 2020’s update saved 15.85 points. Without May, always updating wins. Accepting June’s saved 22.72 points. Without June, never updating wins.
+
+For repeat last month, I picked the better forecast 62.9% of the time (adjusted interval 51.4% to 74.3%). Simply forecasting the median still did better on average. That gap is uncertain. Of the nine error differences in percentage points, only the small Theil–Sen loss against never updating excluded zero (−0.00605 to −0.00048). I used the same block resampling, adjusting across those nine differences and three success rates. There were no ties.
+
 ## How I ran it
 
 I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/10.25318/3610049101-eng), all industries, seasonally adjusted, chained dollars. The November 30, 2026 download had 142 releases. Each pair of consecutive releases gave me one forecast, covering January 2015 through September 2026.
@@ -229,6 +241,7 @@ Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/
 ```
 python replay.py 36100491-eng.zip
 python refresh.py 36100491-eng.zip
+python selector.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip

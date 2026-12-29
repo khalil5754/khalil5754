@@ -38,8 +38,8 @@ def predict(model, rates, steps):
     return value
 
 
-def compare(data, pairs=120):
-    """Use consecutive releases, keeping the outcome vintage fixed across calls."""
+def windows(data, pairs=120):
+    """Keep the original growth history separate from both later releases."""
     if not isinstance(pairs, int) or pairs < 2:
         raise ValueError("Need at least two lag pairs")
     days = sorted(data)
@@ -59,7 +59,13 @@ def compare(data, pairs=120):
         calls = {name: Calls(predict(model, old, 2), predict(model, revised, 2),
                              predict(model, rolled, 1))
                  for name, model in MODELS.items()}
-        yield target, growth(truth, target), calls
+        yield target, growth(truth, target), old, calls
+
+
+def compare(data, pairs=120):
+    """Use consecutive releases, keeping the outcome vintage fixed across calls."""
+    for target, actual, _, calls in windows(data, pairs):
+        yield target, actual, calls
 
 
 def report(rows):
