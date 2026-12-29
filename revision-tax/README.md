@@ -57,6 +57,17 @@ With least squares I picked the worse forecast **80 times** and still came out a
 
 For repeat last month, I picked the better forecast 62.9% of the time (adjusted interval 51.4% to 74.3%). Simply forecasting the median still did better on average. That gap is uncertain. Of the nine error differences in percentage points, only the small Theil–Sen loss against never updating excluded zero (−0.00605 to −0.00048). I used the same block resampling, adjusting across those nine differences and three success rates. There were no ties.
 
+**What if I split GDP into goods and services?** I kept the same rule for choosing which month’s growth to repeat. Each sector got its own median and first estimates. Both matched all 142 national release dates and cutoffs.
+
+| Sector | Better choice out of 140 | Error saved vs always updating | Error saved vs forecasting the median |
+| --- | ---: | ---: | ---: |
+| Goods (T002) | 87 | +0.17607 (+0.01371 to +0.41882) | −0.11408 (−0.21821 to −0.01227) |
+| Services (T003) | 94 | +0.00005 (−0.17523 to +0.10409) | −0.03726 (−0.18015 to +0.07240) |
+
+For goods, I could use the median to decide when to update and beat always updating. I did even better just using the median as my forecast. Dropping 2020 from scoring left both gaps much the same (+0.130 and −0.112 percentage points).
+
+I paired the sectors by month. None of the differences between sectors excluded zero. The intervals use the same block method, adjusting for the success rate and three error comparisons in each sector and their four differences. The sectors share shocks and dates with the national series. This is an exploratory check.
+
 ## How I ran it
 
 I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/10.25318/3610049101-eng), all industries, seasonally adjusted, chained dollars. The November 30, 2026 download had 142 releases. Each pair of consecutive releases gave me one forecast, covering January 2015 through September 2026.
@@ -242,6 +253,7 @@ Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/
 python replay.py 36100491-eng.zip
 python refresh.py 36100491-eng.zip
 python selector.py 36100491-eng.zip
+python sectors.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip

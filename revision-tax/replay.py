@@ -13,23 +13,32 @@ from direction import report_direction
 from ranking import report_paths, report_ranking, report_sources
 
 
-def vintages(lines):
-    data = defaultdict(dict)
+ALL = "All industries [T001]"
+
+
+def industry_vintages(lines, labels=(ALL,)):
+    """Read the requested top-level GDP aggregates in one pass."""
+    data = {label: defaultdict(dict) for label in labels}
     industry = "North American Industry Classification System (NAICS)"
     # Filter before CSV parsing. The complete table expands to almost 10 GB.
     header = next(lines).decode("utf-8-sig")
-    rows = (line.decode() for line in lines if b'"All industries [T001]"' in line)
+    rows = (line.decode() for line in lines if b'[T00' in line)
     for r in csv.DictReader(rows, fieldnames=next(csv.reader([header]))):
-        if (r[industry] != "All industries [T001]" or not r["VALUE"]
+        label = r[industry]
+        if (label not in data or not r["VALUE"] or r["GEO"] != "Canada"
                 or r["Prices"] != "Chained (2017) dollars"
                 or r["Seasonal adjustment"] != "Seasonally adjusted at annual rates"):
             continue
         day = datetime.strptime(r["Release"], "%B %d, %Y").date()
         month = r["REF_DATE"]
-        if month in data[day]:
-            raise ValueError(f"Duplicate {month} for {day}")
-        data[day][month] = int(r["VALUE"])
+        if month in data[label][day]:
+            raise ValueError(f"Duplicate {label} {month} for {day}")
+        data[label][day][month] = int(r["VALUE"])
     return data
+
+
+def vintages(lines):
+    return industry_vintages(lines)[ALL]
 
 
 def growth(series, month):
