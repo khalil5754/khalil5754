@@ -31,6 +31,20 @@ I used 120 growth pairs through October from the December 23 release. Each model
 
 [`forward.py`](forward.py) records the calls to ten decimals. Run `python forward.py 36100491-eng.zip` as the historical table catches up. It checks the original 122 GDP levels before scoring and leaves missing outcomes open. To reproduce the calls now, use `python forward.py 36100434-eng.zip` with the December 23 [current table](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610043401) (vector `v65201210`). A newer vintage won’t pass the input check.
 
+### What did waiting one more release buy me?
+
+I replayed the December approach for 140 targets from February 2015 through September 2026. For each target I made a two-step forecast, then used the next release twice. First I refit on the same months to isolate revisions. Then I rolled the 120 pairs forward one month and made a one-step forecast. All three calls face the same first estimate.
+
+| Mean absolute error saved, percentage points | Revisions alone | Rolling forward after revisions | Total (adjusted interval) | Months improved |
+| --- | ---: | ---: | ---: | ---: |
+| Least squares | −0.00264 | +0.06962 | +0.06698 (−0.20985 to +0.45634) | 67/140 |
+| Theil–Sen | −0.00124 | +0.01019 | +0.00896 (−0.02102 to +0.05741) | 74/140 |
+| Repeat last month | −0.00665 | +0.14991 | +0.14326 (−0.06131 to +0.64696) | 65/140 |
+
+Updating least squares saved **22.72 points on June 2020 alone**. Take that month out of scoring and the update costs 0.096 points per forecast. I picked June because it moved the result most. Excluding all 2020 targets, updating raised average error slightly for all three rules.
+
+I resampled paired monthly gains in six-month blocks 50,000 times, adjusting for nine comparisons across the three rules and three gains (5% Bonferroni). The intervals cover the full sample only. I’ll keep the December calls frozen.
+
 ## How I ran it
 
 I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/10.25318/3610049101-eng), all industries, seasonally adjusted, chained dollars. The November 30, 2026 download had 142 releases. Each pair of consecutive releases gave me one forecast, covering January 2015 through September 2026.
@@ -214,6 +228,7 @@ Download [table 36-10-0491-01 as a ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/
 
 ```
 python replay.py 36100491-eng.zip
+python refresh.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip
