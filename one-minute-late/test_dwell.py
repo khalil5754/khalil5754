@@ -1,0 +1,54 @@
+import unittest
+from itertools import product
+from statistics import mean
+
+from dwell import simulate
+from early_exit import sweep
+
+
+class DwellTest(unittest.TestCase):
+    def test_zero_dwell_matches_single_exit_and_all_to_farr(self):
+        gaps = [(720, 1200)] * 45
+        delays = [27] * 30 + list(range(9, 0, -1)) + [0] * 6
+        base, scores = sweep(gaps, delays)
+        self.assertAlmostEqual(simulate(gaps, delays, 0, early=None).minutes, base / 60)
+        self.assertAlmostEqual(simulate(gaps, delays, 0).minutes, scores[0, 29] / 60)
+        self.assertEqual(simulate(gaps, [0]*45, 5).minutes, 0)
+
+    def test_paired_riders_with_queues_capacity_and_feedback(self):
+        gaps = [(4, 40), (3, 39), (5, 38), (4, 38), (3, 39), (4, 40)]
+        delays = [2, 2, 1, 0, 0, 0]
+
+        def replay(phases, cap):
+            buses = [[0, 1], [0, 1]]
+            extra_time = saved = 0
+            for i, phase in enumerate(phases):
+                lag = delays[i] + extra_time
+                saved -= buses[1].count(i) * lag
+                before, after = gaps[i]
+                change = 0
+                for bus, riders in enumerate(buses):
+                    riders[:] = [d for d in riders if d > i]
+                    for k, t in enumerate(range(phase - before, after, 3)):
+                        if t >= (lag if bus else 0) or len(riders) >= cap:
+                            break
+                        dest = 2 if (i, k) == (0, 0) else max(3, i + 1)
+                        riders.append(dest)
+                        change += 1 if bus else -1
+                        saved += gaps[dest][1] * (1 if bus else -1)
+                extra_time += 2 * change
+            return saved - len(buses[1]) * extra_time
+
+        for cap in (2, 3, 6):
+            expected = mean(replay(p, cap) for p in product(range(3), repeat=5))
+            result = simulate(gaps, delays, 2, capacity=cap, aboard=2, early=2, farr=3, spacing=3)
+            self.assertAlmostEqual(result.minutes, expected / 60)
+
+    def test_reject_unsupported_exit_and_overtaking_on_any_path(self):
+        gaps = [(4, 10)] * 3
+        args = dict(capacity=3, aboard=1, farr=2, spacing=3)
+        for early in (0, 2):
+            with self.assertRaises(ValueError):
+                simulate(gaps, [2, 1, 0], 1, early=early, **args)
+        with self.assertRaises(ValueError):
+            simulate(gaps, [2, 1, 0], 9, early=1, **args)

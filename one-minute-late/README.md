@@ -208,6 +208,10 @@ Run `python queues.py schedule.zip`. The random cases use independent Poisson ar
 
 I changed the first arrival’s destination at one stop at a time, testing every earlier exit before Farr. Holding saved time on average in **740 of 741** cases. Only Penlea to Finch still favoured leaving on time, by 0.70 minutes. With random singles, holding stayed ahead in all 741. These are hypothetical trips, each with its own average. The counts don’t tell us how often to hold a bus. Run `python early_exit.py schedule.zip`.
 
+**How much boarding time wipes out that gain?** Keep the Bloor to Taber rider. At four seconds per additional boarding the hold saves **0.21 passenger-minutes** on average. At five seconds it costs **0.70**. The extra second lets more people catch the held bus before Farr (0.962 extra riders versus 0.943 per trip), but everyone still aboard pays for the delay.
+
+I took the on-time trip as the baseline. At each stop I counted the queue on arrival, then added time for each extra boarding or gave it back for each fewer boarding. That changes who can catch the bus at later stops. The driver still makes up the original 27 seconds by Farr. Any extra boarding delay carries through. The sign changes between 4.23 and 4.24 seconds in this model. I don’t have measured boarding times. Run `python dwell.py schedule.zip`.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.
