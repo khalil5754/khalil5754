@@ -23,8 +23,12 @@ class Replay(NamedTuple):
         return -(self.original.vs_updated if self.revised.update else self.original.vs_frozen)
 
 
-def paths(panel, pairs=120, horizon=12):
-    """Rebuild at decision time and through horizon later releases, or just the latest."""
+def paths(panel, pairs=120, horizon=12, *, partial=False):
+    """Rebuild through a common horizon unless partial paths are requested.
+
+    None selects only the latest release. Partial paths stop at the last
+    available release without padding the missing tail.
+    """
     if horizon is not None and (not isinstance(horizon, int) or horizon < 0):
         raise ValueError("Expected a nonnegative release count")
     for label, decisions in zip((GOODS, SERVICES), matched(panel, pairs)):
@@ -36,12 +40,11 @@ def paths(panel, pairs=120, horizon=12):
             if old.month != max(data[third]):
                 raise ValueError("Mismatched first release")
             # The second release is already public at the update decision.
-            # Never shorten the path for the most recent targets.
             if horizon is None:
                 dates = days[-1:]
             else:
                 dates = days[i+1:i+2+horizon]
-                if len(dates) != horizon + 1:
+                if not partial and len(dates) != horizon + 1:
                     break
             months = sorted(data[first])[-(pairs + 1):]
             middle = max(data[second])

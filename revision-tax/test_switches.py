@@ -4,6 +4,7 @@ from refresh import Calls
 from sectors import ALL, GOODS, SERVICES
 from selector import evaluate
 from switches import Replay, compare, differences, paths
+from track_record import records
 
 
 class SwitchTest(unittest.TestCase):
@@ -50,6 +51,43 @@ class SwitchTest(unittest.TestCase):
         self.assertEqual(dict(paths(panel, pairs=2, horizon=3))[GOODS], [])
         with self.assertRaises(ValueError):
             list(paths(panel, pairs=2, horizon=-1))
+
+    def test_rebuilding_the_scorecard_stops_before_the_current_answer(self):
+        panel = self.panel()
+
+        def picks():
+            rows = dict(paths(panel, pairs=2, horizon=4, partial=True))[GOODS]
+            self.assertEqual(list(map(len, rows)), [3, 2])
+            return records(rows, 1, span=1)
+
+        initial = picks()
+        self.assertEqual(initial["as of"].lead, 0)
+        self.assertAlmostEqual(initial["latest"].lead, 90)
+        # Change both an old input and the current outcome on the next release.
+        panel[GOODS][4].update({"2022-05": 99, "2022-07": 999})
+        later = picks()
+        self.assertEqual(later["saved"], initial["saved"])
+        self.assertEqual(later["as of"], initial["as of"])
+        self.assertNotEqual(later["latest"], initial["latest"])
+
+    def test_all_past_scores_use_one_vintage_and_ties_favour_updating(self):
+        def history(month, gaps):
+            def row(gap):
+                return evaluate(month, Calls(0, 0, 10), 0, (10 - gap) / 2)
+
+            return [Replay(row(1), row(gap)) for gap in gaps]
+
+        # The as-of diagonal picks +3 at age two and -3 at age one.
+        paths_by_month = [history("2020-03", [0, 1, 3, 5]),
+                          history("2020-04", [1, -3, 1]), history("2020-05", [-9, 2])]
+        result = records(paths_by_month, 2, span=2)
+        self.assertEqual(result["saved"].lead, 2)
+        self.assertEqual(result["latest"].lead, 6)
+        self.assertEqual(result["as of"].lead, 0)
+        self.assertFalse(result["as of"].selective)
+        self.assertTrue(result["as of"].hinges_on_april)
+        with self.assertRaises(ValueError):
+            records(paths_by_month, 1, span=2)
 
     def test_latest_vintage_stops_at_each_cutoff_and_truth_stays_fixed(self):
         panel = self.panel()

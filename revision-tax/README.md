@@ -136,6 +136,20 @@ Then I capped past errors at the 90th percentile of both rules’ errors pooled 
 
 The cap saved 0.08073 points against the five-year rule but gave me nothing over sticking with selective updating. The approximate adjusted interval barely cleared zero (+0.00032 to +0.22289). Both shorter windows included zero. I resampled the resulting error differences in 12-month blocks 50,000 times, adjusting for three windows and two sectors. The windows overlap and I designed this check after seeing April’s miss. Run `python rule_memory.py 36100491-eng.zip`.
 
+**Does it matter if I save my old forecasts?** For goods, I’d have made the same call 79 times out of 80. The exception nearly doubled my error.
+
+On June 30, 2020, I could pick a rule for May using five years of saved forecasts. Or I could recreate those forecasts from the GDP history published that day, stopping at each original cutoff. I kept the first estimates as answers and gave both rules the same two forecasts for May.
+
+| Goods track record | Selective rule’s total lead over 60 months | Absolute error for May 2020 |
+| --- | ---: | ---: |
+| Saved forecasts | +4.989 | 12.53 |
+| Rebuilt on June 30 | −1.808 | 24.92 |
+| Rebuilt with November 2026 hindsight | −0.008 | 24.92 |
+
+All figures are percentage points. The first estimate on July 31 was +7.95%. Rebuilding the record with data already public cost 0.155 points of mean absolute error across the 80 months. One miss accounts for the entire difference. The approximate interval runs from 0 to 0.620 using the same block method across two sectors and two rebuilds.
+
+For services, April 2020 still decided 58 of the original 60 calls when I rebuilt the record each month. In the other two, January and April 2025, both rules gave the same forecast. Using November 2026 data throughout restored all 60. Run `python track_record.py 36100491-eng.zip`.
+
 ## How I ran it
 
 I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/10.25318/3610049101-eng), all industries, seasonally adjusted, chained dollars. The November 30, 2026 download had 142 releases. Each pair of consecutive releases gave me one forecast, covering January 2015 through September 2026.
@@ -327,6 +341,7 @@ python switch_cost.py 36100491-eng.zip
 python switch_ranks.py 36100491-eng.zip
 python error_caps.py 36100491-eng.zip
 python rule_memory.py 36100491-eng.zip
+python track_record.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip
