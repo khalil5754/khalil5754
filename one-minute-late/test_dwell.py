@@ -4,6 +4,7 @@ from statistics import mean
 
 from dwell import ALIGHT, BOARD, simulate
 from early_exit import sweep
+from transfer import outcomes
 
 
 class DwellTest(unittest.TestCase):
@@ -19,9 +20,11 @@ class DwellTest(unittest.TestCase):
         gaps = [(4, 40), (3, 39), (5, 38), (4, 38), (3, 39), (4, 40)]
         delays = [2, 2, 1, 0, 0, 0]
 
-        def replay(phases, cap, alight, exits_at):
+        def replay(phases, cap, alight, exits_at, transfers):
             buses = [list(exits_at), list(exits_at)]
-            extra_time = saved = 0
+            buses[1].extend([3] * transfers)
+            extra_time = 2 * transfers
+            saved = gaps[3][1] * transfers
             for i, phase in enumerate(phases):
                 lag = delays[i] + extra_time
                 saved -= buses[1].count(i) * lag
@@ -40,13 +43,39 @@ class DwellTest(unittest.TestCase):
                 extra_time += 2 * change + alight * exits
             return saved - len(buses[1]) * extra_time
 
-        cases = [(cap, alight, (0, 1)) for cap, alight in product((2, 3, 6), (0, 1))]
+        cases = [(cap, alight, (0, 1)) for cap, alight in product((2, 3, 4, 6), (0, 1))]
         cases.extend([(3, 1, ()), (3, 1, (1,)), (3, 1, (0, 1, 1)), (4, 1, (0, 0, 1, 1))])
         for cap, alight, exits_at in cases:
-            expected = mean(replay(p, cap, alight, exits_at) for p in product(range(3), repeat=5))
-            result = simulate(gaps, delays, 2, alight=alight, capacity=cap, aboard=len(exits_at),
-                              exit_stops=2, early=2, farr=3, spacing=3)
-            self.assertAlmostEqual(result.minutes, expected / 60)
+            for transfers in (0, 2):
+                # The tagged rider at the first stop must fit on both buses.
+                if cap < len(exits_at) + transfers + int(0 not in exits_at):
+                    continue
+                expected = mean(replay(p, cap, alight, exits_at, transfers)
+                                for p in product(range(3), repeat=5))
+                result = simulate(gaps, delays, 2, alight=alight, capacity=cap,
+                                  aboard=len(exits_at), exit_stops=2, early=2,
+                                  farr=3, spacing=3, transfers=transfers)
+                self.assertAlmostEqual(result.minutes, expected / 60)
+
+    def test_pair_displaces_two_riders_with_identical_destination(self):
+        args = dict(early=None, aboard=0, capacity=2, farr=2, spacing=5, transfers=2)
+        result = simulate([(5, 40)] * 3, [2, 1, 0], 1, **args)
+        self.assertEqual(result.extra, 0)
+        self.assertEqual(result.transfer_seconds, 80)
+        self.assertEqual(result.to_farr, -80)
+        self.assertEqual(result.minutes, 0)
+        with self.assertRaises(ValueError):
+            simulate([(5, 40)] * 3, [2, 1, 0], 1, **dict(args, aboard=1))
+
+    def test_pair_boards_only_on_fast_walk(self):
+        gaps = [(720, 1200)] * 45
+        times = list(range(0, 4500, 100))
+        miss, catch = outcomes(gaps, times, 26, 51, None)
+        self.assertEqual(miss.transfer_seconds, 0)
+        self.assertAlmostEqual(catch.transfer_seconds, 2 * (1200 - BOARD * catch.extra))
+        for wait in (6, 27):
+            with self.assertRaises(ValueError):
+                outcomes(gaps, times, wait, 51, None)
 
     def test_exit_time_only_matters_after_farr(self):
         gaps = [(720, 1200)] * 6

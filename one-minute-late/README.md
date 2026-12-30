@@ -234,6 +234,18 @@ A single yes/no alert does better. Hold if the last count was **seven or fewer**
 
 I tried every cutoff, including always holding and always leaving. For each assumed limit on the change in load from 0 to 51, the best cutoff matched a separate decision for every reading. I don’t know how stale the readings actually are. Run `python stale.py schedule.zip`.
 
+**What if we actually catch the bus?** With 30 aboard and 51 places, the two of us save almost 40 passenger-minutes getting to Farr. But if the Bloor rider goes to Farr too, an average of 1.63 fewer people board along the way than if the bus left on time. Even when we make it, everyone combined **loses 7.34 minutes**.
+
+The driver has to decide before seeing us. I gave us a 60% chance of reaching the doors 23 seconds late and a 40% chance of taking 43 seconds. At 1.9577 seconds each to board, the last whole second we can start is 26. If we’re still missing then, the bus goes. The driver makes up the wait by Farr. Extra boarding time carries through.
+
+| Places on the 2:15 | Mean passenger-minutes saved if the Bloor rider exits at Taber | At Farr |
+| ---: | ---: | ---: |
+| 51 | −4.30 | −7.93 |
+| 52 | +1.12 | −3.83 |
+| 53 | +7.60 | +1.59 |
+
+With 53 places I’d wait under either destination assumption. The missed-transfer calculation alone would have told me to leave if the Bloor rider went to Farr. Run `python transfer.py schedule.zip`. The capacities and walk odds are hypothetical. I still assume the next bus has room for everyone left behind.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.

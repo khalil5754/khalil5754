@@ -81,9 +81,15 @@ def check_neighbours(buses, bus, gaps):
                 raise ValueError("Expected the same neighbouring trips at every stop")
 
 
-def timeout_trip(archive):
+def timeout_case():
     day, bus = "20261231", 26 * 3600 + 15 * 60
     case, = [row for row in decisions() if row[0] == (day, bus)]
+    return case
+
+
+def timeout_trip(archive):
+    case = timeout_case()
+    (day, bus), _, _ = case
     _, rules = next(policies([case]))
     hold = rules["Range only"][0]
     if not 0 < hold < case[1][1] + 20:

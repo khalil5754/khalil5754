@@ -24,15 +24,20 @@ class Result(NamedTuple):
     to_farr: float
     beyond: float
     extra: float
+    transfer_seconds: float
 
     @property
     def minutes(self):
-        return fsum(self[:4]) / 60
+        return (fsum(self[:4]) + self.transfer_seconds) / 60
 
 
 def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
-             farr=39, spacing=528, exit_stops=None):
-    """Mean seconds saved by destination and extra boardings before Farr."""
+             farr=39, spacing=528, exit_stops=None, transfers=0):
+    """Mean seconds saved by destination and extra boardings including transfers.
+
+    Transfers board only the held bus at Kipling, pay dwell and ride to Farr.
+    The supplied delay profile excludes their boarding time.
+    """
     if exit_stops is None:
         exit_stops = max(1, aboard)
     if not (0 <= aboard <= capacity and 0 < exit_stops <= farr < len(gaps) == len(delays)):
@@ -41,7 +46,9 @@ def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
         raise ValueError("The first rider at stop zero must exit before Farr")
     if spacing <= 0 or gaps[0][0] < spacing or min(dwell, alight, *delays) < 0:
         raise ValueError("Need a guaranteed first rider and nonnegative delays")
-    if early is not None and capacity - aboard + aboard // exit_stops < 1:
+    if not isinstance(transfers, int) or not 0 <= transfers <= capacity - aboard:
+        raise ValueError("Transfers must fit before the first exits")
+    if early is not None and capacity - aboard - transfers + aboard // exit_stops < 1:
         raise ValueError("Need room for the first rider after the initial exits")
 
     @cache
@@ -54,11 +61,11 @@ def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
             raise ValueError("Boarding delay changes bus order")
         return lag
 
-    # a and b are cumulative boardings after Kipling, including passengers
+    # a and b are cumulative new boardings from Kipling onward, including passengers
     # who already got off. The timetable covers the on-time bus's dwell.
     # exited is the difference in cumulative exits before the current stop.
-    states = {(0, 0, 0): 1.0}
-    original = tagged = to_farr = beyond = extra = 0.0
+    states = {(0, transfers, 0): 1.0}
+    original = tagged = to_farr = beyond = extra = pair = 0.0
     remaining = aboard
     for i, (before, after) in enumerate(gaps):
         # Round cumulative exits down, leaving no original riders after
@@ -72,8 +79,9 @@ def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
             if i == early:
                 tagged -= mass * float(lag)
             if i == farr:
-                through = b - int(early is not None)
-                to_farr += mass * ((b - a) * after - through * float(lag))
+                through = b - transfers - int(early is not None)
+                pair += mass * transfers * (after - float(lag))
+                to_farr += mass * ((b - transfers - a) * after - through * float(lag))
                 extra += mass * (b - a)
             if i == len(gaps) - 1:
                 continue
@@ -96,7 +104,7 @@ def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
                     beyond += mass * p * ((y - x) * gaps[i+1][1] - y * float(arrival))
                 updated[u, v, next_exited] += mass * p
         states = updated
-    return Result(original, tagged, to_farr, beyond, extra)
+    return Result(original, tagged, to_farr, beyond, extra, pair)
 
 
 if __name__ == "__main__":
