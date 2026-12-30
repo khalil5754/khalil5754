@@ -68,6 +68,17 @@ For goods, I could use the median to decide when to update and beat always updat
 
 I paired the sectors by month. None of the differences between sectors excluded zero. The intervals use the same block method, adjusting for the success rate and three error comparisons in each sector and their four differences. The sectors share shocks and dates with the national series. This is an exploratory check.
 
+**Would hindsight change my mind?** I rebuilt each pair of forecasts from the November 2026 vintage, stopping at the same two cutoffs. I recalculated the median at the earlier cutoff and kept the first release as the answer. In both sectors the median still beat selective updating, which still beat always updating.
+
+That hides **104 changed decisions**. I tried using hindsight only to pick between the two forecasts I actually had at the time.
+
+| Sector | Changed choices | Helped | Hurt | Mean error saved across all 140 months, percentage points |
+| --- | ---: | ---: | ---: | ---: |
+| Goods | 57 | 25 | 32 | −0.01637 (−0.09714 to +0.06274) |
+| Services | 47 | 20 | 27 | −0.01198 (−0.04026 to +0.01542) |
+
+Only four switches came from 2020. I can’t tell whether the extra error would persist. I used the same block method and adjusted for six comparisons. In each sector I tested the effect of changing the choice alone and how rebuilding both forecasts changed the two error gaps in the previous table.
+
 ## How I ran it
 
 I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/10.25318/3610049101-eng), all industries, seasonally adjusted, chained dollars. The November 30, 2026 download had 142 releases. Each pair of consecutive releases gave me one forecast, covering January 2015 through September 2026.
@@ -254,6 +265,7 @@ python replay.py 36100491-eng.zip
 python refresh.py 36100491-eng.zip
 python selector.py 36100491-eng.zip
 python sectors.py 36100491-eng.zip
+python switches.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip
