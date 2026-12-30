@@ -258,6 +258,10 @@ With 52 places and a separate coin at each stop, waiting **costs 1.68 passenger-
 
 For comparison, if arrivals always last ten minutes, waiting costs 3.74 minutes. The first whole second with a gain is 10:57 after each scheduled pickup. That precision comes from the assumed regular arrivals. Run `python busy_stops.py schedule.zip`.
 
+**How many stops need to share a coin?** Ten in this simulation. I gave one stretch of neighbouring stops a common coin and kept the rest independent. I tried all 780 stretches before Farr, keeping the same 52 places and the same odds of a five or 15-minute arrival period at every stop.
+
+With nine stops, holding costs about three passenger-seconds on average in all 31 locations. With ten, it saves about 15 passenger-seconds in all 30. Moving a stretch of any fixed length changes the result by less than a tenth of a passenger-second. That’s a narrow margin on a route where I assumed identical arrival rates and a common destination. Run `python neighbours.py schedule.zip`.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.
