@@ -23,24 +23,69 @@ class Replay(NamedTuple):
         return -(self.original.vs_updated if self.revised.update else self.original.vs_frozen)
 
 
-def compare(panel, pairs=120):
+def paths(panel, pairs=120, horizon=12):
+    """Rebuild at decision time and through horizon later releases, or just the latest."""
+    if horizon is not None and (not isinstance(horizon, int) or horizon < 0):
+        raise ValueError("Expected a nonnegative release count")
     for label, decisions in zip((GOODS, SERVICES), matched(panel, pairs)):
         data = panel[label]
         days = sorted(data)
-        latest = data[days[-1]]
         rows = []
-        for first, second, third, old in zip(days[:-2], days[1:-1], days[2:], decisions, strict=True):
+        for i, old in enumerate(decisions):
+            first, second, third = days[i:i+3]
             if old.month != max(data[third]):
                 raise ValueError("Mismatched first release")
+            # The second release is already public at the update decision.
+            # Never shorten the path for the most recent targets.
+            if horizon is None:
+                dates = days[-1:]
+            else:
+                dates = days[i+1:i+2+horizon]
+                if len(dates) != horizon + 1:
+                    break
             months = sorted(data[first])[-(pairs + 1):]
-            rates = [growth(latest, m) for m in months]
-            # One fixed vintage at two different cutoffs. With no change
-            # of vintage, the revisions-only call equals the frozen one.
-            calls = Calls(rates[-1], rates[-1], growth(latest, max(data[second])))
+            middle = max(data[second])
             actual = growth(data[third], old.month)
-            new = evaluate(old.month, calls, median(rates), actual)
-            rows.append(Replay(old, new))
+            path = []
+            for day in dates:
+                vintage = data[day]
+                rates = [growth(vintage, m) for m in months]
+                # A single vintage at two cutoffs. The revisions-only
+                # call equals the frozen one within that vintage.
+                calls = Calls(rates[-1], rates[-1], growth(vintage, middle))
+                new = evaluate(old.month, calls, median(rates), actual)
+                path.append(Replay(old, new))
+            rows.append(path)
         yield label, rows
+
+
+def compare(panel, pairs=120):
+    for label, rows in paths(panel, pairs, horizon=None):
+        yield label, [path[0] for path in rows]
+
+
+def differences(path):
+    return [r.original.update != r.revised.update for r in path]
+
+
+def report_paths(panel):
+    hidden = []
+    for label, rows in paths(panel):
+        flags = [differences(path) for path in rows]
+        months = [path[0].original.month for path in rows]
+        print(label, len(rows), months[0], "through", months[-1])
+        print("Different from original, releases 0 to 12", [sum(col) for col in zip(*flags)])
+        missed = [any(row) and not row[-1] for row in flags]
+        print("Ever different / back to original at 12", sum(map(any, flags)), sum(missed))
+        for month, row, returned in zip(months, flags, missed):
+            if returned:
+                print(month, "different at releases", [i for i, changed in enumerate(row) if changed])
+        hidden.append(missed)
+    # Keep both sectors and each entire path together when resampling.
+    shares = [mean(pair) for pair in zip(*hidden, strict=True)]
+    bounds = block_interval(shares, 12, draws=50000)
+    print("Share missed by endpoint (%) and 95% interval",
+          *(round(x, 2) for x in (100 * mean(shares), *bounds)))
 
 
 def report(panel):
@@ -65,4 +110,6 @@ def report(panel):
 
 if __name__ == "__main__":
     with ZipFile(sys.argv[1]) as z, z.open("36100491.csv") as f:
-        report(industry_vintages(f, (ALL, GOODS, SERVICES)))
+        panel = industry_vintages(f, (ALL, GOODS, SERVICES))
+    report(panel)
+    report_paths(panel)

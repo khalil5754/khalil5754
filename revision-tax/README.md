@@ -79,6 +79,17 @@ That hides **104 changed decisions**. I tried using hindsight only to pick betwe
 
 Only four switches came from 2020. I can’t tell whether the extra error would persist. I used the same block method and adjusted for six comparisons. In each sector I tested the effect of changing the choice alone and how rebuilding both forecasts changed the two error gaps in the previous table.
 
+**How many changes disappear by the twelfth release?** For March 2016 goods GDP, I’d have accepted the update. Rebuilding the choice from releases 1–3 said to keep the old forecast. Releases 4–10 said to update, 11 said to keep it, and 12 said to update again.
+
+I followed the same 129 target months through October 2025 in both sectors. Release 0 is the day I could first update. Even then, rebuilding the older forecast from that day’s data can change the choice. Release 1 contains the first estimate, which I kept out of the decision.
+
+| Sector | Different on update day | Ever different through release 12 | Still different at 12 | Back to the original choice at 12 after a switch |
+| --- | ---: | ---: | ---: | ---: |
+| Goods | 14 | 69 | 47 | 22 |
+| Services | 12 | 66 | 39 | 27 |
+
+Comparing just the original choice and release 12 missed changes in **49 of 258 decisions** (19.0%, approximate 95% interval 14.7% to 23.6%). I resampled 12-month blocks of target months 50,000 times, keeping both sectors and each month’s full history together.
+
 ## How I ran it
 
 I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/10.25318/3610049101-eng), all industries, seasonally adjusted, chained dollars. The November 30, 2026 download had 142 releases. Each pair of consecutive releases gave me one forecast, covering January 2015 through September 2026.
