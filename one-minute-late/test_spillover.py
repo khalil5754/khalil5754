@@ -2,26 +2,55 @@ import unittest
 from collections import Counter
 from itertools import product
 
+from busy_stops import first_gain
 from spillover import backlog, check_tail, counts, last_misses, queues
 
 
 class SpilloverTest(unittest.TestCase):
+    def enumerate_queues(self, pair, cutoffs):
+        expected = Counter()
+        for windows in product(cutoffs, repeat=3):
+            for phases in product(range(4), repeat=3):
+                a, b, total = 0, pair, 2
+                for i, (phase, end) in enumerate(zip(phases, windows)):
+                    times = range(phase - 6, end, 4)
+                    lag = [2, 1, 0][i] + b - a
+                    limit = min(3 + i, 4)
+                    a = min(limit, a + sum(t < 0 for t in times))
+                    b = min(limit, b + sum(t < lag for t in times))
+                    total += len(times)
+                expected[a, b, total] += 1
+        return {k: v / expected.total() for k, v in expected.items()}
+
+    def test_independent_windows_match_all_combinations_of_cutoffs_and_arrivals(self):
+        def run(*windows):
+            return queues(6, [2, 1, 0], 11, 4, 2, aboard=2, spacing=4, dwell=1,
+                          windows=windows)
+
+        mixed = run(7, 11)
+        self.assertEqual(mixed, self.enumerate_queues(2, (7, 11)))
+        shared = Counter(run(7)) + Counter(run(11))
+        shared = {k: v / 2 for k, v in shared.items()}
+        self.assertNotEqual(mixed, shared)
+        for i in range(3):
+            self.assertEqual(sum(k[i] * p for k, p in mixed.items()),
+                             sum(k[i] * p for k, p in shared.items()))
+        for windows in ((), (4, 11), (7, 12)):
+            with self.assertRaises(ValueError):
+                run(*windows)
+
+    def test_first_gain_leaves_on_ties_and_requires_a_crossing(self):
+        scores = [-3, -1, 0, 0, 1, 4]
+        self.assertEqual(first_gain(scores.__getitem__, 0, 5), 4)
+        for low, high in ((0, 3), (4, 5), (3, 1)):
+            with self.assertRaises(ValueError):
+                first_gain(scores.__getitem__, low, high)
+
     def test_three_pickups_share_one_phase_at_each_stop(self):
         # Enumerate actual arrival times on a three-stop route.
         for pair in (0, 2):
-            expected = Counter()
-            for phases in product(range(4), repeat=3):
-                a, b, total = 0, pair, 2
-                for i, phase in enumerate(phases):
-                    arrivals = list(range(phase - 6, 11, 4))
-                    lag = [2, 1, 0][i] + b - a
-                    places = 3 if i == 0 else 4
-                    a = min(places, a + sum(t < 0 for t in arrivals))
-                    b = min(places, b + sum(t < lag for t in arrivals))
-                    total += len(arrivals)
-                expected[a, b, total] += 1
             states = queues(6, [2, 1, 0], 11, 4, pair, aboard=2, spacing=4, dwell=1)
-            self.assertEqual(states, {k: v / 64 for k, v in expected.items()})
+            self.assertEqual(states, self.enumerate_queues(pair, (11,)))
 
     def test_full_bus_passes_one_more_wait_to_the_queue(self):
         # One more boarding saves an additional gap after bus two, and

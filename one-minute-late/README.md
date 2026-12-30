@@ -252,6 +252,12 @@ I checked that the 2:35, 2:55 and 3:15 serve the same stops 20 minutes apart. I 
 
 What if arrivals continue through the last 45A? Even the shortest gap brings at least two new riders per stop, enough to fill each later bus. At 52 places, **113.77** people on average miss the last bus if the 2:15 leaves on time and **113.22** if it waits. I left those misses unpriced. These large numbers come from extending my assumed demand for a full hour. I don’t have counts for that night. Run `python spillover.py schedule.zip`.
 
+**Do those stops get busy together?** Give each of the 39 stops a coin flip. Heads, people keep arriving for five minutes after the scheduled pickup. Tails, they keep arriving for 15. The driver decides whether to hold the 2:15 before seeing the result.
+
+With 52 places and a separate coin at each stop, waiting **costs 1.68 passenger-minutes** on average. Use one coin for the whole route and waiting **saves 1.68**. Each stop sees exactly the same odds either way. With one coin, half the nights get 15 minutes of arrivals at every stop. A place on the 2:15 can spare someone a second 20-minute wait.
+
+For comparison, if arrivals always last ten minutes, waiting costs 3.74 minutes. The first whole second with a gain is 10:57 after each scheduled pickup. That precision comes from the assumed regular arrivals. Run `python busy_stops.py schedule.zip`.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.

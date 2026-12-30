@@ -33,18 +33,27 @@ def counts(before, lag, gap, spacing):
         yield (*(int(n) + (left < r) for n, r in parts), float((right - left) / spacing))
 
 
-def queues(before, delays, gap, capacity, transfers, *, aboard=30, spacing=528, dwell=BOARD):
+def queues(before, delays, gap, capacity, transfers, *, aboard=30, spacing=528, dwell=BOARD,
+           windows=None):
     """Joint counts on the first bus (go, hold) and demand through the second.
 
     All new riders go to Farr. One original rider exits per stop until gone.
     Both transfers arrive before the second bus even when the hold fails.
+    If given, draw an arrival cutoff independently at each stop, uniformly
+    over windows in seconds after the scheduled first pickup.
     """
     if not 0 <= aboard <= len(delays) or transfers not in (0, 2) or aboard + 2 > capacity:
         raise ValueError("Check exits and space for the pair")
+    if windows is None:
+        windows = (gap,)
+    if not windows or max(windows) > gap:
+        raise ValueError("Arrivals must end by the second bus")
 
     @cache
     def options(i, extra):
-        return list(counts(before, delays[i] + dwell * extra, gap, spacing))
+        lag = delays[i] + dwell * extra
+        return [(a, b, total, p / len(windows)) for window in windows
+                for a, b, total, p in counts(before, lag, window, spacing)]
 
     states = {(0, transfers, 2): 1.0}
     for i in range(len(delays)):
