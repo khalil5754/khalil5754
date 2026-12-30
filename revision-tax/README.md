@@ -109,6 +109,18 @@ Then I left each month out of scoring in turn. **April 2020 was the only omissio
 
 These are repeated scores on the same months. All 14 services intervals against always updating include zero. I used 50,000 draws of 12-month blocks, adjusting across both sectors and all 14 comparisons per sector. Run `python switch_ranks.py 36100491-eng.zip`.
 
+**How much should one bad forecast count?** I kept all 129 months and capped each forecast’s absolute error before comparing the two. With a one-point cap, a miss of four points costs the same as a miss of one.
+
+| Services GDP | Real-time error saved by selective updating (percentage points) | Winner across the original choices and 13 replays |
+| --- | ---: | --- |
+| Cap at 1 point | +0.03291 | Selective every time |
+| Cap at 10 points | −0.01089 | Always update every time |
+| No cap | +0.00106 | Depends on the release |
+
+In April 2020 the two errors were 9.70 points for selective updating and 1.54 for always updating. In May they were 11.55 and 13.09. A ten-point cap counts the entire April loss and wipes out the May gain. The real-time lead changes hands at **8.294 and 12.954 points** as I raise the cap from one. I found the crossings by tracing the straight lines between successive error sizes.
+
+At one point the real-time interval is +0.00383 to +0.06199, adjusting for the two sectors. I chose that example after seeing the scores. Allowing for the whole range of caps widens the services band to **±0.12043** around each estimate, enough to include zero at one point. I took the largest absolute change anywhere on each real-time curve in each of 50,000 paired 12-month block resamples and used the 97.5th percentile per sector.
+
 ## How I ran it
 
 I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/10.25318/3610049101-eng), all industries, seasonally adjusted, chained dollars. The November 30, 2026 download had 142 releases. Each pair of consecutive releases gave me one forecast, covering January 2015 through September 2026.
@@ -298,6 +310,7 @@ python sectors.py 36100491-eng.zip
 python switches.py 36100491-eng.zip
 python switch_cost.py 36100491-eng.zip
 python switch_ranks.py 36100491-eng.zip
+python error_caps.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip
