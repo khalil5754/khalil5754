@@ -216,6 +216,18 @@ I took the on-time trip as the baseline. At each stop I counted the queue on arr
 
 I used both estimates in `python dwell.py schedule.zip`. Both buses stop everywhere, so the fixed time per stop cancels. Different exit counts at Farr affect riders farther up the line. At 53 places, holding saves **1.92 passenger-minutes** if the Bloor rider gets off at Taber and costs **2.10** if they stay until Farr. At 52 places both trips favour leaving on time. At 54 both favour holding.
 
+**Would the crowding icons be enough?** [Route 45’s daily totals](https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Transparency-and-accountability/2025-Fall-Service-Hours-and-Boardings-by-Route.pdf#page=1) can’t tell me who was aboard at 2:15. I tried the [TTC’s occupancy bands](https://www.ttc.ca/en/riding-the-ttc/Real-Time-Bus-Occupancy-Info) instead. I treated its approximate 51-person standard bus capacity as a hard limit and assumed an accurate reading at departure. The guide includes 15 riders in both lower bands, so I checked both.
+
+I kept the missed transfer, spread the original riders’ exits over the first 30 stops and tried both destinations for the Bloor rider. For each reading I picked the action that gave up the fewest passenger-minutes in the worst case, compared with knowing both the load and destination. I averaged over queue arrivals before comparing actions.
+
+| Information at departure | When to hold | Worst loss from choosing wrong |
+| --- | --- | ---: |
+| None | Never | 7.69 min |
+| Occupancy band | One icon only | 2.12 min |
+| Exact count | 0–13 aboard | 1.18 min |
+
+Even a perfect count leaves a gap. At 15 aboard, holding saves 0.55 minutes if the Bloor rider exits at Taber and costs 2.12 if they ride to Farr. Run `python occupancy.py schedule.zip`. This only prices the case where the pair misses the bus despite the hold.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.

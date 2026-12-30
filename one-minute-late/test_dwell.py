@@ -19,8 +19,8 @@ class DwellTest(unittest.TestCase):
         gaps = [(4, 40), (3, 39), (5, 38), (4, 38), (3, 39), (4, 40)]
         delays = [2, 2, 1, 0, 0, 0]
 
-        def replay(phases, cap, alight):
-            buses = [[0, 1], [0, 1]]
+        def replay(phases, cap, alight, exits_at):
+            buses = [list(exits_at), list(exits_at)]
             extra_time = saved = 0
             for i, phase in enumerate(phases):
                 lag = delays[i] + extra_time
@@ -40,10 +40,12 @@ class DwellTest(unittest.TestCase):
                 extra_time += 2 * change + alight * exits
             return saved - len(buses[1]) * extra_time
 
-        for cap, alight in product((2, 3, 6), (0, 1)):
-            expected = mean(replay(p, cap, alight) for p in product(range(3), repeat=5))
-            result = simulate(gaps, delays, 2, alight=alight, capacity=cap, aboard=2,
-                              early=2, farr=3, spacing=3)
+        cases = [(cap, alight, (0, 1)) for cap, alight in product((2, 3, 6), (0, 1))]
+        cases.extend([(3, 1, ()), (3, 1, (1,)), (3, 1, (0, 1, 1)), (4, 1, (0, 0, 1, 1))])
+        for cap, alight, exits_at in cases:
+            expected = mean(replay(p, cap, alight, exits_at) for p in product(range(3), repeat=5))
+            result = simulate(gaps, delays, 2, alight=alight, capacity=cap, aboard=len(exits_at),
+                              exit_stops=2, early=2, farr=3, spacing=3)
             self.assertAlmostEqual(result.minutes, expected / 60)
 
     def test_exit_time_only_matters_after_farr(self):

@@ -31,14 +31,18 @@ class Result(NamedTuple):
 
 
 def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
-             farr=39, spacing=528):
+             farr=39, spacing=528, exit_stops=None):
     """Mean seconds saved by destination and extra boardings before Farr."""
-    if not 0 < aboard <= farr < len(gaps) == len(delays) or capacity < aboard:
+    if exit_stops is None:
+        exit_stops = max(1, aboard)
+    if not (0 <= aboard <= capacity and 0 < exit_stops <= farr < len(gaps) == len(delays)):
         raise ValueError("Check load, capacity and route")
     if early is not None and not 0 < early < farr:
         raise ValueError("The first rider at stop zero must exit before Farr")
     if spacing <= 0 or gaps[0][0] < spacing or min(dwell, alight, *delays) < 0:
         raise ValueError("Need a guaranteed first rider and nonnegative delays")
+    if early is not None and capacity - aboard + aboard // exit_stops < 1:
+        raise ValueError("Need room for the first rider after the initial exits")
 
     @cache
     def options(before, lag):
@@ -55,12 +59,16 @@ def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
     # exited is the difference in cumulative exits before the current stop.
     states = {(0, 0, 0): 1.0}
     original = tagged = to_farr = beyond = extra = 0.0
+    remaining = aboard
     for i, (before, after) in enumerate(gaps):
+        # Round cumulative exits down, leaving no original riders after
+        # exit_stops. By default one steps off at each of the first stops.
+        left = max(0, aboard - (i + 1) * aboard // exit_stops)
+        leaving, remaining = remaining - left, left
         updated = defaultdict(float)
         for (a, b, exited), mass in states.items():
             lag = offset(i, b - a, exited)
-            if i < aboard:
-                original -= mass * float(lag)
+            original -= mass * leaving * float(lag)
             if i == early:
                 tagged -= mass * float(lag)
             if i == farr:
@@ -78,7 +86,7 @@ def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
             for x, y, p in options(before, lag):
                 if i < farr:
                     released = int(early is not None and i >= early)
-                    limit = capacity - max(0, aboard - i - 1) + released
+                    limit = capacity - remaining + released
                     u, v = min(a + x, limit), min(b + y, limit)
                 else:
                     # From Farr onward everyone rides exactly one stop.
