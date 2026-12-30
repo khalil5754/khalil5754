@@ -90,6 +90,17 @@ I followed the same 129 target months through October 2025 in both sectors. Rele
 
 Comparing just the original choice and release 12 missed changes in **49 of 258 decisions** (19.0%, approximate 95% interval 14.7% to 23.6%). I resampled 12-month blocks of target months 50,000 times, keeping both sectors and each month’s full history together.
 
+**Did those 49 decisions matter?** In March 2016 alone, the temporary switches added 0.612 percentage points of absolute error in goods and saved 0.223 in services. Leave that month out and the average effect in goods changes sign.
+
+I scored each choice using the two original forecasts and the first estimate. I gave releases 0–11 equal weight, including days when the choice stayed put. Release 12 only tells me which switches disappeared. I added up the size of every change in absolute error, counting a point saved and a point lost as two points of movement. Temporary switches accounted for **17.5% of that movement in goods and 26.5% in services**.
+
+| Error from temporary switches, averaged over all 129 months (percentage points) | Saved | Added | Net saved (adjusted interval) | Net saved without March 2016 |
+| --- | ---: | ---: | ---: | ---: |
+| Goods | 0.00979 | 0.01010 | −0.00031 (−0.01646 to +0.01405) | +0.00446 |
+| Services | 0.00262 | 0.00520 | −0.00258 (−0.00811 to +0.00317) | −0.00434 |
+
+March 2016 had the largest effect in both sectors, so I picked it after seeing the results. Both net intervals include zero using the same 12-month blocks and a 5% Bonferroni adjustment across the two sectors. This measures how the score depends on which release I open. I couldn’t have known which switches would disappear when making the forecast.
+
 ## How I ran it
 
 I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/10.25318/3610049101-eng), all industries, seasonally adjusted, chained dollars. The November 30, 2026 download had 142 releases. Each pair of consecutive releases gave me one forecast, covering January 2015 through September 2026.
@@ -277,6 +288,7 @@ python refresh.py 36100491-eng.zip
 python selector.py 36100491-eng.zip
 python sectors.py 36100491-eng.zip
 python switches.py 36100491-eng.zip
+python switch_cost.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip
