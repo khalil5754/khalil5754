@@ -101,6 +101,14 @@ I scored each choice using the two original forecasts and the first estimate. I 
 
 March 2016 had the largest effect in both sectors, so I picked it after seeing the results. Both net intervals include zero using the same 12-month blocks and a 5% Bonferroni adjustment across the two sectors. This measures how the score depends on which release I open. I couldn’t have known which switches would disappear when making the forecast.
 
+**Can a month that never switched decide the winner?** In services, selective updating beat always updating by just 0.00106 percentage points of mean absolute error over the 129 months. Let revised data pick between the same two original forecasts and always updating wins at releases 2–12. The median forecast still beats both. In goods the order never changes.
+
+I split the services switches into two groups. Changing only the choices that returned to the original by release 12 flipped the ranking at releases 2–11. Changing only the choices still different at 12 flipped it at 2–12. Either group could erase that tiny lead.
+
+Then I left each month out of scoring in turn. **April 2020 was the only omission that put selective updating ahead throughout.** It lost 8.16 points that month and never changed its choice. Keeping every 2020 decision fixed still produced all 11 reversals. Removing 2020 from scoring erased them all. I kept the training histories intact either way.
+
+These are repeated scores on the same months. All 14 services intervals against always updating include zero. I used 50,000 draws of 12-month blocks, adjusting across both sectors and all 14 comparisons per sector. Run `python switch_ranks.py 36100491-eng.zip`.
+
 ## How I ran it
 
 I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/10.25318/3610049101-eng), all industries, seasonally adjusted, chained dollars. The November 30, 2026 download had 142 releases. Each pair of consecutive releases gave me one forecast, covering January 2015 through September 2026.
@@ -289,6 +297,7 @@ python selector.py 36100491-eng.zip
 python sectors.py 36100491-eng.zip
 python switches.py 36100491-eng.zip
 python switch_cost.py 36100491-eng.zip
+python switch_ranks.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip
