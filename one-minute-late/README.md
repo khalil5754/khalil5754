@@ -228,6 +228,12 @@ I kept the missed transfer, spread the original riders’ exits over the first 3
 
 Even a perfect count leaves a gap. At 15 aboard, holding saves 0.55 minutes if the Bloor rider exits at Taber and costs 2.12 if they ride to Farr. Run `python occupancy.py schedule.zip`. This only prices the case where the pair misses the bus despite the hold.
 
+**What if the count is stale?** Suppose up to 12 more people board after the reading. One icon could mean anything from an empty bus to 27 aboard at departure. The best rule using the three icons now leaves every time. Its worst loss is back to **7.69 passenger-minutes**.
+
+A single yes/no alert does better. Hold if the last count was **seven or fewer**. The worst loss drops to **4.03 minutes**, matching what I could do with the full stale count. If the load could also fall by 12, the cutoff rises to 13 and the loss to 6.87.
+
+I tried every cutoff, including always holding and always leaving. For each assumed limit on the change in load from 0 to 51, the best cutoff matched a separate decision for every reading. I don’t know how stale the readings actually are. Run `python stale.py schedule.zip`.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.
