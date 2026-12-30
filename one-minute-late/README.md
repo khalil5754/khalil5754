@@ -246,6 +246,12 @@ The driver has to decide before seeing us. I gave us a 60% chance of reaching th
 
 With 53 places I’d wait under either destination assumption. The missed-transfer calculation alone would have told me to leave if the Bloor rider went to Farr. Run `python transfer.py schedule.zip`. The capacities and walk odds are hypothetical. I still assume the next bus has room for everyone left behind.
 
+**What if the next bus fills up too?** With 52 places and the Bloor rider going to Farr, waiting goes from costing 3.83 passenger-minutes to **saving 7.18**. Holding the 2:15 leaves 0.55 fewer people waiting after the 2:35 on average. Each faces another 20 minutes. That’s almost the entire 11-minute difference.
+
+I checked that the 2:35, 2:55 and 3:15 serve the same stops 20 minutes apart. I kept the regular arrivals at all 39 stops before Farr until the 2:35 passed each one, then stopped adding riders. All of them ride to Farr. Apart from the pair if they missed the 2:15, the later buses start empty and run on schedule. Everyone gets a ride by the 3:15.
+
+What if arrivals continue through the last 45A? Even the shortest gap brings at least two new riders per stop, enough to fill each later bus. At 52 places, **113.77** people on average miss the last bus if the 2:15 leaves on time and **113.22** if it waits. I left those misses unpriced. These large numbers come from extending my assumed demand for a full hour. I don’t have counts for that night. Run `python spillover.py schedule.zip`.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.

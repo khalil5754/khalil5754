@@ -87,7 +87,7 @@ def timeout_case():
     return case
 
 
-def timeout_trip(archive):
+def timeout_schedule(archive):
     case = timeout_case()
     (day, bus), _, _ = case
     _, rules = next(policies([case]))
@@ -100,6 +100,12 @@ def timeout_trip(archive):
     if len(gaps) != 45 or len({stop for _, stop, _ in calls}) != 45:
         raise ValueError("Expected 45 distinct pickup stops")
     check_neighbours(buses, bus, gaps)
+    return hold, gaps, bus, buses, timetable
+
+
+def timeout_trip(archive):
+    hold, gaps, bus, buses, _ = timeout_schedule(archive)
+    calls = buses[bus]
     names = {r["stop_id"]: r["stop_name"] for r in rows(archive, "stops")}
     times = [t for _, _, t in calls]
     return hold, gaps, times, [names[stop] for _, stop, _ in calls]
