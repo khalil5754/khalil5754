@@ -121,6 +121,21 @@ In April 2020 the two errors were 9.70 points for selective updating and 1.54 fo
 
 At one point the real-time interval is +0.00383 to +0.06199, adjusting for the two sectors. I chose that example after seeing the scores. Allowing for the whole range of caps widens the services band to **±0.12043** around each estimate, enough to include zero at one point. I took the largest absolute change anywhere on each real-time curve in each of 50,000 paired 12-month block resamples and used the 97.5th percentile per sector.
 
+**How long does a bad forecast stay with you?** Starting in February 2020 I picked whichever rule had the lower total absolute error over the previous 60 months. Ties went to always updating. For services I switched to always updating in May 2020 and stayed there through April 2025. The moment April 2020 dropped out, I switched back.
+
+I removed one score at a time from each comparison, leaving the forecasts alone. **Only April 2020 changed any services decisions. It changed 60 of them.** With three or four years of history, the switch lasted exactly three or four years.
+
+Then I capped past errors at the 90th percentile of both rules’ errors pooled within each window. Each month I used only first estimates already public and scored the next forecast in full. Over the same 80 months through September 2026, the capped version picked selective updating every time. Only 29 of the 60 disagreements with the five-year rule produced different errors.
+
+| Services forecast | Mean absolute error (percentage points) |
+| --- | ---: |
+| Pick using five years of full errors | 0.73009 |
+| Pick using capped errors or stick with selective updating | 0.64936 |
+| Always update | 0.62864 |
+| Forecast the historical median | 0.60063 |
+
+The cap saved 0.08073 points against the five-year rule but gave me nothing over sticking with selective updating. The approximate adjusted interval barely cleared zero (+0.00032 to +0.22289). Both shorter windows included zero. I resampled the resulting error differences in 12-month blocks 50,000 times, adjusting for three windows and two sectors. The windows overlap and I designed this check after seeing April’s miss. Run `python rule_memory.py 36100491-eng.zip`.
+
 ## How I ran it
 
 I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/10.25318/3610049101-eng), all industries, seasonally adjusted, chained dollars. The November 30, 2026 download had 142 releases. Each pair of consecutive releases gave me one forecast, covering January 2015 through September 2026.
@@ -311,6 +326,7 @@ python switches.py 36100491-eng.zip
 python switch_cost.py 36100491-eng.zip
 python switch_ranks.py 36100491-eng.zip
 python error_caps.py 36100491-eng.zip
+python rule_memory.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip
