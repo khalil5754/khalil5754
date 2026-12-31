@@ -10,14 +10,14 @@ from recovery import gradual, timeout_case, timeout_trip
 DEADLINE = int(CAP - 2 * BOARD)
 
 
-def outcomes(gaps, times, wait, capacity, early):
+def outcomes(gaps, times, wait, capacity, early, *, spacing=528):
     """Score one hold decision under the two walks, with room for both riders."""
     if not 0 < wait <= DEADLINE < wait + 20:
         raise ValueError("Expected only the faster pair to make the deadline")
 
     def score(seconds, transfers):
         return simulate(gaps, gradual(times, seconds, 29, 39), BOARD, alight=ALIGHT,
-                        early=early, capacity=capacity, transfers=transfers)
+                        early=early, capacity=capacity, transfers=transfers, spacing=spacing)
 
     return score(DEADLINE, 0), score(wait, 2)
 

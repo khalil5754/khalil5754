@@ -2,11 +2,13 @@
 
 import sys
 from collections import defaultdict
+from fractions import Fraction
 from functools import cache
 from math import isclose
 from zipfile import ZipFile
 
 from busy_stops import score_windows
+from capacity import stop_spacings
 from dwell import BOARD
 from recovery import gradual, timeout_case, timeout_schedule
 from spillover import backlog, check_tail, counts
@@ -19,6 +21,7 @@ def corrections(before, delays, capacity, pair, *, windows=(300, 900), aboard=30
     n = len(delays)
     if not 0 <= aboard <= n or aboard + pair > capacity or pair not in (0, 2):
         raise ValueError("Check load and transfers")
+    intervals = stop_spacings(spacing, n)
 
     @cache
     def moves(i, a, b, window):
@@ -27,7 +30,7 @@ def corrections(before, delays, capacity, pair, *, windows=(300, 900), aboard=30
         limit = capacity - max(0, aboard - i - 1)
         lag = delays[i] + (b - a) * dwell
         return [(min(limit, a + x), min(limit, b + y), z, p / len(choices))
-                for w in choices for x, y, z, p in counts(before, lag, w, spacing)]
+                for w in choices for x, y, z, p in counts(before, lag, w, intervals[i])]
 
     def advance(states, i, window):
         updated = defaultdict(float)
@@ -62,17 +65,18 @@ def corrections(before, delays, capacity, pair, *, windows=(300, 900), aboard=30
     return result
 
 
-def sweep(gaps, times, wait):
+def sweep(gaps, times, wait, *, spacing=528):
     before, gap = gaps[0]
     cap = 52
-    reference = score_windows(gaps, times, wait)
+    intervals = stop_spacings(spacing, len(gaps) - 1)
+    reference = score_windows(gaps, times, wait, spacing=intervals)
     independent = reference(300, 900)
     shared = (reference(300) + reference(900)) / 2
-    miss, catch = outcomes(gaps, times, wait, cap, None)
+    miss, catch = outcomes(gaps, times, wait, cap, None, spacing=intervals)
     scores = defaultdict(float)
     for p, seconds, pair, trip in ((0.4, DEADLINE, 0, miss), (0.6, wait, 2, catch)):
         delays = gradual(times, seconds, 29, 39)[:39]
-        for key, extra in corrections(before, delays, cap, pair).items():
+        for key, extra in corrections(before, delays, cap, pair, spacing=intervals[:39]).items():
             scores[key] += p * (trip.minutes + extra * gap / 60)
     if not (isclose(scores[0, 38], shared, abs_tol=1e-9)
             and all(isclose(scores[i, i], independent, abs_tol=1e-9) for i in range(39))):
@@ -80,10 +84,28 @@ def sweep(gaps, times, wait):
     return scores
 
 
+def profiles():
+    """Shift arrivals to each third in turn without changing total demand."""
+    yield "Even", (528,) * 44
+    for increase in (10, 20, 50):
+        busy = Fraction(52800, 100 + increase)
+        quiet = Fraction(52800, 100 - increase // 2)
+        for third in range(3):
+            before = tuple(busy if i // 13 == third else quiet for i in range(39))
+            yield f"Third {third + 1} +{increase}%", before + (528,) * 5
+
+
 def report(archive):
     _, gaps, bus, buses, timetable = timeout_schedule(archive)
     check_tail(bus, buses, timetable, gaps[0][1])
-    scores = sweep(gaps, [t for _, _, t in buses[bus]], timeout_case()[1][1])
+    times = [t for _, _, t in buses[bus]]
+    wait = timeout_case()[1][1]
+    for label, spacing in profiles():
+        print(label)
+        summarize(sweep(gaps, times, wait, spacing=spacing))
+
+
+def summarize(scores):
     print("Size / placements / gains / min and max passenger-minutes saved")
     for size in range(1, 40):
         values = [scores[i, i + size - 1] for i in range(40 - size)]

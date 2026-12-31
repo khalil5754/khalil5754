@@ -262,6 +262,10 @@ For comparison, if arrivals always last ten minutes, waiting costs 3.74 minutes.
 
 With nine stops, holding costs about three passenger-seconds on average in all 31 locations. With ten, it saves about 15 passenger-seconds in all 30. Moving a stretch of any fixed length changes the result by less than a tenth of a passenger-second. That’s a narrow margin on a route where I assumed identical arrival rates and a common destination. Run `python neighbours.py schedule.zip`.
 
+**Would I still wait at ten?** No. I kept total demand fixed and made 13 consecutive stops 10% busier, cutting arrivals at the other 26 by 5%. I tried the first, middle and last thirds in turn. Holding now costs **18 to 37 passenger-seconds** across all 90 ways to place the busy third and the ten stops sharing a coin. At 12 stops I’d wait in 45 of 84 cases. At 13 I’d wait in all 81.
+
+Make the last third 20% busier and cut the rest by 10%, and even one coin for all 39 stops gives a virtual tie (less than a tenth of a passenger-second). At 50% busier and 25% quieter, the regular spacing itself guarantees at least two riders per busy stop and one per quiet stop in the 12-minute gap. That’s 52 riders for 52 places before counting either of us. I’d want to see how often people actually arrive that evenly before trusting a cutoff.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.

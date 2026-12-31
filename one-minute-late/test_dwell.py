@@ -20,7 +20,7 @@ class DwellTest(unittest.TestCase):
         gaps = [(4, 40), (3, 39), (5, 38), (4, 38), (3, 39), (4, 40)]
         delays = [2, 2, 1, 0, 0, 0]
 
-        def replay(phases, cap, alight, exits_at, transfers):
+        def replay(phases, cap, alight, exits_at, transfers, spacing):
             buses = [list(exits_at), list(exits_at)]
             buses[1].extend([3] * transfers)
             extra_time = 2 * transfers
@@ -33,7 +33,7 @@ class DwellTest(unittest.TestCase):
                 change = 0
                 for bus, riders in enumerate(buses):
                     riders[:] = [d for d in riders if d > i]
-                    for k, t in enumerate(range(phase - before, after, 3)):
+                    for k, t in enumerate(range(phase - before, after, spacing[i])):
                         if t >= (lag if bus else 0) or len(riders) >= cap:
                             break
                         dest = 2 if (i, k) == (0, 0) else max(3, i + 1)
@@ -46,15 +46,15 @@ class DwellTest(unittest.TestCase):
         cases = [(cap, alight, (0, 1)) for cap, alight in product((2, 3, 4, 6), (0, 1))]
         cases.extend([(3, 1, ()), (3, 1, (1,)), (3, 1, (0, 1, 1)), (4, 1, (0, 0, 1, 1))])
         for cap, alight, exits_at in cases:
-            for transfers in (0, 2):
+            for transfers, spacing in product((0, 2), ((3,) * 5, (2, 3, 5, 4, 3))):
                 # The tagged rider at the first stop must fit on both buses.
                 if cap < len(exits_at) + transfers + int(0 not in exits_at):
                     continue
-                expected = mean(replay(p, cap, alight, exits_at, transfers)
-                                for p in product(range(3), repeat=5))
+                expected = mean(replay(p, cap, alight, exits_at, transfers, spacing)
+                                for p in product(*map(range, spacing)))
                 result = simulate(gaps, delays, 2, alight=alight, capacity=cap,
                                   aboard=len(exits_at), exit_stops=2, early=2,
-                                  farr=3, spacing=3, transfers=transfers)
+                                  farr=3, spacing=spacing, transfers=transfers)
                 self.assertAlmostEqual(result.minutes, expected / 60)
 
     def test_pair_displaces_two_riders_with_identical_destination(self):

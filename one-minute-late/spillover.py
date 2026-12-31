@@ -6,6 +6,7 @@ from functools import cache
 from math import isclose
 from zipfile import ZipFile
 
+from capacity import stop_spacings
 from dwell import BOARD
 from recovery import gradual, timeout_case, timeout_schedule
 from transfer import DEADLINE, outcomes
@@ -48,12 +49,13 @@ def queues(before, delays, gap, capacity, transfers, *, aboard=30, spacing=528, 
         windows = (gap,)
     if not windows or max(windows) > gap:
         raise ValueError("Arrivals must end by the second bus")
+    intervals = stop_spacings(spacing, len(delays))
 
     @cache
     def options(i, extra):
         lag = delays[i] + dwell * extra
         return [(a, b, total, p / len(windows)) for window in windows
-                for a, b, total, p in counts(before, lag, window, spacing)]
+                for a, b, total, p in counts(before, lag, window, intervals[i])]
 
     states = {(0, transfers, 2): 1.0}
     for i in range(len(delays)):

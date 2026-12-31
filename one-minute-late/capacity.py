@@ -10,6 +10,14 @@ from zipfile import ZipFile
 from recovery import gradual, timeout_trip
 
 
+def stop_spacings(spacing, n):
+    """Seconds per arrival, either common or one value per pickup stop."""
+    values = tuple(spacing) if isinstance(spacing, (tuple, list)) else (spacing,) * n
+    if len(values) != n or any(s <= 0 for s in values):
+        raise ValueError("Need a positive arrival spacing at every pickup stop")
+    return values
+
+
 def arrivals(before, delay, spacing):
     """Paired counts for an evenly spaced stream with a uniform random start."""
     if spacing <= 0 or before < 0 or delay < 0:

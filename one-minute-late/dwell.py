@@ -8,7 +8,7 @@ from math import fsum
 from typing import NamedTuple
 from zipfile import ZipFile
 
-from capacity import arrivals
+from capacity import arrivals, stop_spacings
 from recovery import gradual, timeout_trip
 
 
@@ -44,7 +44,8 @@ def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
         raise ValueError("Check load, capacity and route")
     if early is not None and not 0 < early < farr:
         raise ValueError("The first rider at stop zero must exit before Farr")
-    if spacing <= 0 or gaps[0][0] < spacing or min(dwell, alight, *delays) < 0:
+    intervals = stop_spacings(spacing, len(gaps) - 1)
+    if gaps[0][0] < intervals[0] or min(dwell, alight, *delays) < 0:
         raise ValueError("Need a guaranteed first rider and nonnegative delays")
     if not isinstance(transfers, int) or not 0 <= transfers <= capacity - aboard:
         raise ValueError("Transfers must fit before the first exits")
@@ -52,7 +53,7 @@ def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
         raise ValueError("Need room for the first rider after the initial exits")
 
     @cache
-    def options(before, lag):
+    def options(before, lag, spacing):
         return [(x, y, float(p)) for x, y, p in arrivals(before, lag, spacing)]
 
     def offset(i, extra, exited):
@@ -91,7 +92,7 @@ def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
             # Their exit time affects the next stop, never their own arrival.
             next_exited = 0 if i < farr else b - a
             # Freeze the queue on arrival. New dwell affects later stops only.
-            for x, y, p in options(before, lag):
+            for x, y, p in options(before, lag, intervals[i]):
                 if i < farr:
                     released = int(early is not None and i >= early)
                     limit = capacity - remaining + released

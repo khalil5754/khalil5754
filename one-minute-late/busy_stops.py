@@ -4,19 +4,21 @@ import sys
 from functools import cache
 from zipfile import ZipFile
 
+from capacity import stop_spacings
 from dwell import BOARD
 from recovery import gradual, timeout_case, timeout_schedule
 from spillover import backlog, check_tail, queues
 from transfer import DEADLINE, outcomes
 
 
-def score_windows(gaps, times, wait):
+def score_windows(gaps, times, wait, *, spacing=528):
     """Keep the 02:15 decision and both walks fixed as later demand changes."""
     before, gap = gaps[0]
     if len(set(gaps)) != 1:
         raise ValueError("Need constant gaps")
     cap = 52
-    miss, catch = outcomes(gaps, times, wait, cap, None)
+    intervals = stop_spacings(spacing, len(gaps) - 1)
+    miss, catch = outcomes(gaps, times, wait, cap, None, spacing=intervals)
     cases = [(0.4, gradual(times, DEADLINE, 29, 39)[:39], 0, miss),
              (0.6, gradual(times, wait, 29, 39)[:39], 2, catch)]
 
@@ -26,7 +28,8 @@ def score_windows(gaps, times, wait):
             raise ValueError("Cutoffs must follow even the latest first pickup")
         saved = 0
         for p, delays, pair, trip in cases:
-            states = queues(before, delays, gap, cap, pair, windows=windows)
+            states = queues(before, delays, gap, cap, pair, windows=windows,
+                            spacing=intervals[:39])
             loads = backlog(states, cap)
             if loads[-1] != (0, 0):
                 raise ValueError("Cannot price a missed last bus")
