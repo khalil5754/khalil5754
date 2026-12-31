@@ -266,6 +266,17 @@ With nine stops, holding costs about three passenger-seconds on average in all 3
 
 Make the last third 20% busier and cut the rest by 10%, and even one coin for all 39 stops gives a virtual tie (less than a tenth of a passenger-second). At 50% busier and 25% quieter, the regular spacing itself guarantees at least two riders per busy stop and one per quiet stop in the 12-minute gap. That’s 52 riders for 52 places before counting either of us. I’d want to see how often people actually arrive that evenly before trusting a cutoff.
 
+**What if people arrive together?** I put the first ten stops on one coin and gave every stop before Farr the same average of one rider every 8.8 minutes. I alternated short and long gaps at each stop, starting at a random point in the cycle. Here’s what holding saves in passenger-minutes.
+
+| Gaps between riders | If everyone left behind fits on the 2:35 | Extra saving when the 2:35 can fill up | Total |
+| --- | ---: | ---: | ---: |
+| Always 8.8 minutes | −3.83 | +4.07 | +0.24 |
+| 6.6 then 11 minutes | −3.83 | +3.46 | −0.36 |
+| 4.4 then 13.2 minutes | −0.02 | +4.13 | +4.11 |
+| Pairs every 17.6 minutes | +4.25 | +6.36 | +10.61 |
+
+In the first two rows the hold gets the same 0.55 extra riders aboard on average. The decision flips because fewer people avoid another 20-minute wait. With 4.4 and 13.2 minute gaps, I’d wait even if every stop flipped its own coin. That also held when the last third was 10% or 50% busier and I scaled the gaps to preserve each stop’s rate. Nobody misses the last bus in these simulations. I don’t know the actual gaps. Run `python arrival_gaps.py schedule.zip`.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.

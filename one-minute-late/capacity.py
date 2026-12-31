@@ -31,6 +31,29 @@ def arrivals(before, delay, spacing):
         yield int(a) + (left < r), int(b) + (left < s), Fraction(right - left, spacing)
 
 
+def alternating(times, spacing, uneven):
+    """Counts before each time for alternating short and long arrival gaps.
+
+    Two streams share a random phase in a cycle of length twice the mean
+    gap. At uneven=0 they interleave evenly. At one they coincide.
+    """
+    if spacing <= 0 or not 0 <= uneven <= 1 or not times or min(times) < 0:
+        raise ValueError("Check arrival times, spacing and unevenness")
+    cycle = 2 * spacing
+    offset = spacing * (1 - uneven)
+    parts = [divmod(t, cycle) for t in times]
+    # The second stream wraps at -offset. Each count changes only at
+    # that wrap or when either stream crosses a pickup or cutoff.
+    cuts = {0, cycle, (-offset) % cycle}
+    for _, r in parts:
+        cuts.update((r, (r - offset) % cycle))
+    cuts = sorted(cuts)
+    for phase, end in zip(cuts, cuts[1:]):
+        second = (phase + offset) % cycle
+        yield (*(2 * int(n) + (phase < r) + (second < r) for n, r in parts),
+               float((end - phase) / cycle))
+
+
 def distribution(options):
     """Convolve independent stops, keeping the two departures paired."""
     total = {(0, 0): Fraction(1)}

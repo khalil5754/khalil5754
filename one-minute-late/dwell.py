@@ -8,7 +8,7 @@ from math import fsum
 from typing import NamedTuple
 from zipfile import ZipFile
 
-from capacity import arrivals, stop_spacings
+from capacity import alternating, arrivals, stop_spacings
 from recovery import gradual, timeout_trip
 
 
@@ -32,7 +32,7 @@ class Result(NamedTuple):
 
 
 def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
-             farr=39, spacing=528, exit_stops=None, transfers=0):
+             farr=39, spacing=528, exit_stops=None, transfers=0, uneven=0):
     """Mean seconds saved by destination and extra boardings including transfers.
 
     Transfers board only the held bus at Kipling, pay dwell and ride to Farr.
@@ -45,6 +45,8 @@ def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
     if early is not None and not 0 < early < farr:
         raise ValueError("The first rider at stop zero must exit before Farr")
     intervals = stop_spacings(spacing, len(gaps) - 1)
+    if uneven and early is not None:
+        raise ValueError("Alternating gaps can leave the tagged rider absent")
     if gaps[0][0] < intervals[0] or min(dwell, alight, *delays) < 0:
         raise ValueError("Need a guaranteed first rider and nonnegative delays")
     if not isinstance(transfers, int) or not 0 <= transfers <= capacity - aboard:
@@ -53,7 +55,9 @@ def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
         raise ValueError("Need room for the first rider after the initial exits")
 
     @cache
-    def options(before, lag, spacing):
+    def options(before, lag, spacing, variation):
+        if variation:
+            return list(alternating((before, before + lag), spacing, variation))
         return [(x, y, float(p)) for x, y, p in arrivals(before, lag, spacing)]
 
     def offset(i, extra, exited):
@@ -92,7 +96,7 @@ def simulate(gaps, delays, dwell, *, alight=0, early=29, capacity=53, aboard=30,
             # Their exit time affects the next stop, never their own arrival.
             next_exited = 0 if i < farr else b - a
             # Freeze the queue on arrival. New dwell affects later stops only.
-            for x, y, p in options(before, lag, intervals[i]):
+            for x, y, p in options(before, lag, intervals[i], uneven if i < farr else 0):
                 if i < farr:
                     released = int(early is not None and i >= early)
                     limit = capacity - remaining + released

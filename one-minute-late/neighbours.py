@@ -8,7 +8,7 @@ from math import isclose
 from zipfile import ZipFile
 
 from busy_stops import score_windows
-from capacity import stop_spacings
+from capacity import alternating, stop_spacings
 from dwell import BOARD
 from recovery import gradual, timeout_case, timeout_schedule
 from spillover import backlog, check_tail, counts
@@ -16,12 +16,20 @@ from transfer import DEADLINE, outcomes
 
 
 def corrections(before, delays, capacity, pair, *, windows=(300, 900), aboard=30,
-                spacing=528, dwell=BOARD):
+                spacing=528, dwell=BOARD, uneven=0, prefix_only=False):
     """Expected extra headways saved for each inclusive interval of stops."""
     n = len(delays)
     if not 0 <= aboard <= n or aboard + pair > capacity or pair not in (0, 2):
         raise ValueError("Check load and transfers")
     intervals = stop_spacings(spacing, n)
+
+    @cache
+    def arrivals(spacing, lag, window):
+        if not 0 <= lag < window:
+            raise ValueError("Arrival window must cover both pickups")
+        if uneven:
+            return list(alternating((before, before + lag, before + window), spacing, uneven))
+        return list(counts(before, lag, window, spacing))
 
     @cache
     def moves(i, a, b, window):
@@ -30,7 +38,7 @@ def corrections(before, delays, capacity, pair, *, windows=(300, 900), aboard=30
         limit = capacity - max(0, aboard - i - 1)
         lag = delays[i] + (b - a) * dwell
         return [(min(limit, a + x), min(limit, b + y), z, p / len(choices))
-                for w in choices for x, y, z, p in counts(before, lag, w, intervals[i])]
+                for w in choices for x, y, z, p in arrivals(intervals[i], lag, w)]
 
     def advance(states, i, window):
         updated = defaultdict(float)
@@ -52,7 +60,7 @@ def corrections(before, delays, capacity, pair, *, windows=(300, 900), aboard=30
 
     prefix = {(0, pair, 2): 1.0}
     result = defaultdict(float)
-    for first in range(n):
+    for first in range(1 if prefix_only else n):
         for window in windows:
             states = prefix
             for last in range(first, n):
