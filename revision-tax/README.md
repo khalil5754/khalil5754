@@ -170,6 +170,19 @@ For April 2020 services GDP, the printed figures gave selective updating a five-
 
 I checked 80 months × two sectors × three history lengths. With one decimal, either rule could lead in 96 comparisons. Another eight reached a tie only at the rounding boundary. I included both ends of each rounding interval and treated the saved decisions as fixed. These are worst cases for each comparison separately. With two decimals every interval gave the original choice. Run `python precision.py 36100491-eng.zip`.
 
+**What if I lost the decisions too?** For March 2020 goods GDP, my old forecast of 0.2164% was closer to the original median of 0.1542% than the update of 0.0868%. Round all three to two decimals and I’d update. Now 0.09 is closer to 0.15 than 0.22 is.
+
+I saved each first estimate and the median available when I made the old forecast, both rounded. Then I reconstructed the 140 monthly decisions in each sector and used them to compare selective updating with always updating.
+
+| Decimal places | Monthly decisions reconstructed incorrectly out of 280 | Rule winners I could verify out of 480 |
+| ---: | ---: | ---: |
+| 1 | 27 | 276 |
+| 2 | 5 | 480 |
+| 3 | 1 | 480 |
+| 4 | 0 | 480 |
+
+At two decimals, 16 monthly decisions could go either way. I allowed either decision wherever rounding left room for doubt, even in combinations that might be impossible together. The closest contest still had at least 0.30 percentage points of total error separating the rules. It was the four-year services comparison for March 2020. Four decimals settled every individual decision in this sample. Run `python missing_log.py 36100491-eng.zip`.
+
 ## How I ran it
 
 I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/10.25318/3610049101-eng), all industries, seasonally adjusted, chained dollars. The November 30, 2026 download had 142 releases. Each pair of consecutive releases gave me one forecast, covering January 2015 through September 2026.
@@ -364,6 +377,7 @@ python rule_memory.py 36100491-eng.zip
 python track_record.py 36100491-eng.zip
 python partial_record.py 36100491-eng.zip
 python precision.py 36100491-eng.zip
+python missing_log.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip

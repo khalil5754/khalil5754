@@ -26,13 +26,15 @@ def gain(old, new, actual, update):
     return 0 if update else abs(new - actual) - abs(old - actual)
 
 
-def bounds(printed, updates):
-    """Lead in half units of the last printed digit, holding decisions fixed.
+def bounds(printed, updates, *, unknown=()):
+    """Lead in half units of the last printed digit for a given decision log.
 
     Each rounded rate occupies a closed interval. Within a fixed ordering of
     rates the score is linear. At a vertex, each group of equal rates must
     hit an interval endpoint. Equal-width rounding cells coincide or have
     disjoint interiors, so every rate can be taken at its own endpoint.
+    For unknown decisions allow both actions independently of the rates.
+    This encloses every feasible log but can include infeasible ones.
     """
     if not updates or len(printed) != len(updates) + 2:
         raise ValueError("Need two initial rates plus one per decision")
@@ -47,9 +49,10 @@ def bounds(printed, updates):
         next_states = {}
         for (a, b), (low, high) in states.items():
             for c in ends[i+2]:
-                delta = gain(a, b, c, update)
-                lo, hi = next_states.get((b, c), (low + delta, high + delta))
-                next_states[b, c] = min(lo, low + delta), max(hi, high + delta)
+                for action in ((False, True) if i in unknown else (update,)):
+                    delta = gain(a, b, c, action)
+                    lo, hi = next_states.get((b, c), (low + delta, high + delta))
+                    next_states[b, c] = min(lo, low + delta), max(hi, high + delta)
         states = next_states
     return Lead(min(lo for lo, _ in states.values()), middle,
                 max(hi for _, hi in states.values()))
