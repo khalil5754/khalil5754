@@ -150,6 +150,18 @@ All figures are percentage points. The first estimate on July 31 was +7.95%. Reb
 
 For services, April 2020 still decided 58 of the original 60 calls when I rebuilt the record each month. In the other two, January and April 2025, both rules gave the same forecast. Using November 2026 data throughout restored all 60. Run `python track_record.py 36100491-eng.zip`.
 
+**What if I wrote down “keep” or “update” but lost the numbers?** With three years of goods GDP history, rebuilding the entire scorecard reproduced all 80 rule choices. Keeping my old decisions and rebuilding only the numbers changed seven. A “keep” in my notes could now give credit to a forecast I never made.
+
+Four of those seven changes made no difference to absolute error. The other three cost 1.21 points in November 2024, 0.82 in February 2025 and 0.22 in March 2026. I used only data public by each decision date to fill in the blanks and scored the original next forecast against the first estimate.
+
+| Goods history | Rule changes out of 80 vs a complete archive, decisions saved / nothing saved | Extra mean absolute error from saving decisions alone vs rebuilding both (points, adjusted interval) |
+| --- | ---: | ---: |
+| 3 years | 7 / 0 | +0.028 (0 to 0.105) |
+| 4 years | 11 / 1 | +0.034 (0 to 0.124) |
+| 5 years | 5 / 1 | +0.020 (0 to 0.071) |
+
+Saving just the numbers gave the same errors as rebuilding both. For services, all four approaches gave the same errors. I used 50,000 draws of 12-month blocks and adjusted across both partial archives, three windows and two sectors. Every interval includes zero. These few misses show how the records can disagree. They’re thin evidence for a lasting penalty.
+
 ## How I ran it
 
 I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/10.25318/3610049101-eng), all industries, seasonally adjusted, chained dollars. The November 30, 2026 download had 142 releases. Each pair of consecutive releases gave me one forecast, covering January 2015 through September 2026.
@@ -342,6 +354,7 @@ python switch_ranks.py 36100491-eng.zip
 python error_caps.py 36100491-eng.zip
 python rule_memory.py 36100491-eng.zip
 python track_record.py 36100491-eng.zip
+python partial_record.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip
