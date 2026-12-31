@@ -277,6 +277,17 @@ Make the last third 20% busier and cut the rest by 10%, and even one coin for al
 
 In the first two rows the hold gets the same 0.55 extra riders aboard on average. The decision flips because fewer people avoid another 20-minute wait. With 4.4 and 13.2 minute gaps, I’d wait even if every stop flipped its own coin. That also held when the last third was 10% or 50% busier and I scaled the gaps to preserve each stop’s rate. Nobody misses the last bus in these simulations. I don’t know the actual gaps. Run `python arrival_gaps.py schedule.zip`.
 
+**Would I wait if it cost people time most nights?** Yes, if the aim is to save the most passenger-minutes overall. With random solo arrivals and independent cutoffs, waiting helped on **38.75% of nights** and still saved **9.39 passenger-minutes per night** on average. With evenly spaced riders at the same rate it cost 1.68.
+
+| Random arrivals before Farr | Mean minutes saved with independent cutoffs | First ten stops share a cutoff | All 39 share one | Nights with a gain, independent cutoffs |
+| --- | ---: | ---: | ---: | ---: |
+| Singles | 9.39 | 10.57 | 15.89 | 38.75% |
+| Pairs | 13.54 | 14.13 | 18.63 | 35.62% |
+
+I ran 100,000 nights per row with independent Poisson arrivals at each stop. Pairs arrive half as often and can split. I replayed the same riders and walks under both policies. Sharing one cutoff across all stops added 6.50 minutes of savings for singles (6.28 to 6.72) and 5.09 for pairs (4.84 to 5.34). Those approximate 95% intervals cover simulation noise only, adjusted across six means and four paired differences.
+
+I stopped counting time at the last bus. Nobody missed it in these runs. Even with 15 minutes of arrivals everywhere, the model puts the chance of leaving anyone behind below one in six million per night for either group size. That bound depends on arrivals stopping. Run `python random_queues.py schedule.zip`.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.
