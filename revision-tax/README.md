@@ -183,6 +183,12 @@ I saved each first estimate and the median available when I made the old forecas
 
 At two decimals, 16 monthly decisions could go either way. I allowed either decision wherever rounding left room for doubt, even in combinations that might be impossible together. The closest contest still had at least 0.30 percentage points of total error separating the rules. It was the four-year services comparison for March 2020. Four decimals settled every individual decision in this sample. Run `python missing_log.py 36100491-eng.zip`.
 
+**Could I throw away the medians too?** For picking the next rule, yes in this sample. I kept only the first growth estimates to two decimals. At each decision date I took the GDP release then available and recalculated each old median over its original 121 months. I rounded those medians to two decimals too.
+
+Compared with keeping the original rounded medians, rebuilding them changed at least one replay of seven past months in goods and seven in services. Yet **all 480 rule winners survived**. Even if each median came from a different release between the original forecast and the decision date, the four-year services comparison for March 2020 still had at least 0.18 points to spare, down from 0.30.
+
+I used the historical archive to check that bound, allowing for rounding and every uncertain decision as above. At one decimal, the replay still matched all 480 winners but I could verify only 276. Run `python rebuilt_medians.py 36100491-eng.zip`.
+
 ## How I ran it
 
 I used Statistics Canada’s [historical monthly GDP releases](https://doi.org/10.25318/3610049101-eng), all industries, seasonally adjusted, chained dollars. The November 30, 2026 download had 142 releases. Each pair of consecutive releases gave me one forecast, covering January 2015 through September 2026.
@@ -378,6 +384,7 @@ python track_record.py 36100491-eng.zip
 python partial_record.py 36100491-eng.zip
 python precision.py 36100491-eng.zip
 python missing_log.py 36100491-eng.zip
+python rebuilt_medians.py 36100491-eng.zip
 python robust.py 36100491-eng.zip
 python training.py 36100491-eng.zip
 python leverage.py 36100491-eng.zip
