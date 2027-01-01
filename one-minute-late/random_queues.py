@@ -67,7 +67,7 @@ def finish(a, b, demand, gap, capacity):
 
 
 def night(random, gaps, delays, pair, group, *, aboard=30, capacity=52, farr=39,
-          shared=(1, 10, 39), board=float(BOARD), alight=float(ALIGHT)):
+          shared=(1, 10, 39), board=float(BOARD), alight=float(ALIGHT), observe=None):
     """Use one arrival history for both departures and all cutoff patterns."""
     before, gap = gaps[0]
     rate = 1 / (528 * group)
@@ -83,6 +83,8 @@ def night(random, gaps, delays, pair, group, *, aboard=30, capacity=52, farr=39,
             saved -= lag
         limit = capacity - max(0, aboard - i - 1)
         common = group * poisson(random, before * rate)
+        if observe is not None:
+            observe(common)
         during = group * poisson(random, lag * rate)
         a = min(limit, a + common)
         b = min(limit, b + common + during)

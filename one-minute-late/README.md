@@ -288,6 +288,17 @@ I ran 100,000 nights per row with independent Poisson arrivals at each stop. Pai
 
 I stopped counting time at the last bus. Nobody missed it in these runs. Even with 15 minutes of arrivals everywhere, the model puts the chance of leaving anyone behind below one in six million per night for either group size. That bound depends on arrivals stopping. Run `python random_queues.py schedule.zip`.
 
+**What could I count at 2:15?** The previous bus has passed just 19 of the 39 stops before Farr. Suppose I could see everyone who’s joined those queues since it passed. On 50,000 simulated nights with solo arrivals and independent cutoffs, the best threshold was to **wait if I counted 14 riders or fewer**.
+
+I froze that rule and tested it on 100,000 new nights per row. I also trained two rules that cheat by counting right up to each scheduled pickup. The table shows extra passenger-minutes saved per night over always waiting.
+
+| Arrivals | At departure, 19 stops | Future counts, same 19 stops | Future counts, all 39 stops |
+| --- | ---: | ---: | ---: |
+| Singles | +1.38 (1.26 to 1.49) | +3.18 | +8.12 |
+| Pairs | +0.59 (0.44 to 0.74) | +2.21 | +7.90 |
+
+Even at the same 19 stops, looking ahead more than doubled the apparent gain. With solo arrivals the departure rule held 71,129 times and saved time on 33,784 of those holds. Nobody missed the last bus. The approximate 95% intervals cover simulation noise on the test nights, adjusted for six comparisons. I don’t have live queue counts. Run `python queue_signal.py schedule.zip`.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.
