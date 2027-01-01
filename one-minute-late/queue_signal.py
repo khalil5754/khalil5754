@@ -41,7 +41,7 @@ def census(arrivals, fractions, group, random):
     return now, same, total
 
 
-def sample(gaps, delays, fractions, group, draws, seed):
+def sample(gaps, delays, fractions, group, draws, seed, *, counter=census):
     random = Random(seed).random
     clock = Random(seed + 1).random
     for _ in range(draws):
@@ -49,7 +49,7 @@ def sample(gaps, delays, fractions, group, draws, seed):
         arrivals = []
         (gain, go, hold), = night(random, gaps, delays[catch], 2 * catch, group,
                                   shared=(1,), observe=arrivals.append)
-        yield Trial(census(arrivals, fractions, group, clock), gain, go, hold)
+        yield Trial(counter(arrivals, fractions, group, clock), gain, go, hold)
 
 
 def fit(rows, column):

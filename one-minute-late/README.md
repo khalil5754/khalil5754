@@ -299,6 +299,15 @@ I froze that rule and tested it on 100,000 new nights per row. I also trained tw
 
 Even at the same 19 stops, looking ahead more than doubled the apparent gain. With solo arrivals the departure rule held 71,129 times and saved time on 33,784 of those holds. Nobody missed the last bus. The approximate 95% intervals cover simulation noise on the test nights, adjusted for six comparisons. I don’t have live queue counts. Run `python queue_signal.py schedule.zip`.
 
+**What if the last count came in at 2:12?** Three minutes earlier, the previous bus had passed only 15 stops. With that older count the 14-rider rule left on time just 496 times in 100,000 new solo nights. Fitting the cutoff again on the original 50,000 solo nights brought it down to 9. The whole difference comes from nights when 10 to 14 people were waiting.
+
+| Arrivals | Decisions changed per 100,000 nights | Passenger-minutes saved per night by lowering the cutoff |
+| --- | ---: | ---: |
+| Singles | 15,381 | +0.52 (0.41 to 0.63) |
+| Pairs | 23,953 | −0.43 (−0.61 to −0.24) |
+
+With pairs and the same average arrival rate, the new rule even lost 0.23 passenger-minutes a night against always waiting. Nobody missed the last bus in either simulation. I used the same arrivals for all seven readings from 0 to 11 minutes old. The approximate 95% intervals cover test simulation noise only, with a Bonferroni adjustment for 42 comparisons. Run `python queue_age.py schedule.zip`.
+
 ## Does Tuesday’s rule travel?
 
 Only one of four other timetables separated the rules. On **January 2**, counting people at later stops meant letting the 7:40 and 9:19 p.m. buses leave on time, saving another 5.67 passenger-minutes. On the other three timetables the drivers would make exactly the same decisions either way.
